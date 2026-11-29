@@ -71,9 +71,11 @@
     .no-print { display: none !important; }
     body[data-size="sm"] .label-sm { border: 1.5px solid #000; border-radius: 0; margin: 0; width: 50mm; height: 25mm; page-break-after: always; break-after: page; overflow: hidden; }
     body[data-size="sm"] .label-sm:last-child { page-break-after: auto; break-after: auto; }
+    body[data-size="sm"] .label-sm.last-label { page-break-after: auto; break-after: auto; }
     body[data-size="sm"] .label-sm .bc svg { height: 7mm; }
     body[data-size="lg"] .label-lg { border: 2px solid #000; border-radius: 0; margin: 0; padding: 5mm 6mm; width: 100mm; height: 150mm; page-break-after: always; break-after: page; overflow: hidden; }
     body[data-size="lg"] .label-lg:last-child { page-break-after: auto; break-after: auto; }
+    body[data-size="lg"] .label-lg.last-label { page-break-after: auto; break-after: auto; }
     body[data-size="lg"] .label-lg .bc svg { height: 16mm; }
     body[data-size="lg"] .label-lg .name { font-size: 24px; }
     body[data-size="lg"] .label-lg .phone { font-size: 20px; }
@@ -202,6 +204,10 @@ function render() {
     }
   });
   box.innerHTML = html;
+  var lastSm = box.querySelectorAll('.label-sm');
+  if (lastSm.length) lastSm[lastSm.length - 1].classList.add('last-label');
+  var lastLg = box.querySelectorAll('.label-lg');
+  if (lastLg.length) lastLg[lastLg.length - 1].classList.add('last-label');
   if (window.JsBarcode) {
     document.querySelectorAll('svg.barcode').forEach(function (svg) {
       try {
