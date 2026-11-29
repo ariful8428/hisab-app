@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Courier Label Print — Korean Skin Care Shop</title>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #f2f2f2; color: #111; font-family: "Optimistic AI VF", system-ui, sans-serif; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 14px 14px 40px; }
+  h1 { font-size: 20px; margin: 6px 0 2px; }
+  .sub { color: #555; font-size: 14px; margin: 0 0 14px; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  .card h2 { font-size: 16px; margin: 0 0 10px; }
+  label { display: block; font-size: 13px; color: #444; margin: 10px 0 4px; }
+  input, textarea { width: 100%; border: 1px solid #ccc; border-radius: 10px; padding: 10px 12px; font-size: 16px; font-family: inherit; background: #fff; color: #111; }
+  textarea { min-height: 120px; resize: vertical; }
+  .row { display: flex; gap: 10px; }
+  .row > div { flex: 1; }
+  .btn { display: inline-block; border: 0; border-radius: 12px; padding: 12px 18px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .btn-green { background: #14532d; color: #fff; width: 100%; }
+  .btn-dark { background: #111; color: #fff; }
+  .btn-ghost { background: #eee; color: #111; }
+  .btn-row { display: flex; gap: 10px; margin-top: 12px; }
+  .btn-row .btn { flex: 1; }
+  .hint { font-size: 13px; color: #666; margin-top: 8px; line-height: 1.5; }
+  .count { font-size: 14px; color: #444; margin: 0 0 10px; }
+  /* ---- label card (screen preview) ---- */
+  .label { background: #fff; border: 2px solid #111; border-radius: 6px; padding: 14px 16px; margin-bottom: 14px; position: relative; }
+  .label .store { font-size: 13px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; border-bottom: 2px solid #111; padding-bottom: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .label .store span:last-child { font-weight: 600; }
+  .label .bc { text-align: center; margin: 4px 0 2px; }
+  .label .bc svg { max-width: 100%; height: 56px; }
+  .label .cons { text-align: center; font-size: 15px; letter-spacing: 2px; font-weight: 700; margin-bottom: 8px; }
+  .label .cons.missing { color: #888; font-weight: 600; letter-spacing: 0; font-size: 13px; }
+  .label .to { font-size: 12px; color: #555; }
+  .label .name { font-size: 22px; font-weight: 800; line-height: 1.2; margin: 2px 0; }
+  .label .phone { font-size: 19px; font-weight: 700; }
+  .label .addr { font-size: 16px; line-height: 1.4; margin-top: 4px; }
+  .label .cod { margin-top: 10px; border-top: 2px solid #111; padding-top: 8px; font-size: 26px; font-weight: 800; }
+  .label .cod small { font-size: 14px; font-weight: 700; }
+  .label .del { position: absolute; top: 8px; right: 8px; border: 1px solid #ccc; background: #fff; border-radius: 8px; width: 30px; height: 30px; font-size: 16px; cursor: pointer; }
+  .label .edit-cons { margin-top: 8px; display: flex; gap: 8px; }
+  .label .edit-cons input { flex: 1; font-size: 15px; padding: 8px 10px; }
+  .label .edit-cons button { border: 1px solid #111; background: #111; color: #fff; border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .empty { text-align: center; color: #777; padding: 22px 10px; font-size: 15px; }
+  /* ---- print: one label per 100x150mm page ---- */
+  @media print {
+    @page { size: 100mm 150mm; margin: 0; }
+    body { background: #fff; }
+    .wrap { max-width: none; padding: 0; }
+    .no-print { display: none !important; }
+    .label { border: 2px solid #000; border-radius: 0; margin: 0; padding: 5mm 6mm; width: 100mm; height: 150mm; page-break-after: always; break-after: page; overflow: hidden; }
+    .label:last-child { page-break-after: auto; break-after: auto; }
+    .label .bc svg { height: 16mm; }
+    .label .name { font-size: 24px; }
+    .label .phone { font-size: 20px; }
+    .label .addr { font-size: 17px; }
+    .label .cod { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="no-print">
+    <h1>Courier Label Print</h1>
+    <p class="sub">Korean Skin Care Shop — Pathao-style label (barcode + COD)। Label likhe ba paste kore Print chap dao।</p>
+
+    <div class="card">
+      <h2>Label paste koro</h2>
+      <textarea id="paste" placeholder="Ami je label text pathai, seta ekhane paste koro —&#10;&#10;Milka Rema&#10;01924845015&#10;129/4, Bondhon Tower, Rangpur.&#10;Cod 1980Tk"></textarea>
+      <div class="btn-row">
+        <button class="btn btn-dark" id="btn-paste">Paste theke label banao</button>
+        <button class="btn btn-ghost" id="btn-clear-paste">Clear</button>
+      </div>
+      <p class="hint">Prottek label 4 line: Name / Phone / Address / Cod &lt;amount&gt;Tk — label gulo khali line diye alada thakbe। Consignment ID paste-e thake na, chaile prottek label-er niche bosate parba (barcode asbe)।</p>
+    </div>
+
+    <div class="card">
+      <h2>Notun label likho</h2>
+      <label>Consignment ID (thakle — barcode er jonno)</label>
+      <input id="f-cons" placeholder="যেমন: DK291126NHRKPY" autocomplete="off">
+      <label>Name</label>
+      <input id="f-name" placeholder="Customer name" autocomplete="off">
+      <label>Phone</label>
+      <input id="f-phone" placeholder="01XXXXXXXXX" autocomplete="off" inputmode="tel">
+      <label>Address</label>
+      <input id="f-addr" placeholder="Full address" autocomplete="off">
+      <div class="row">
+        <div><label>COD (Tk)</label><input id="f-cod" placeholder="যেমন: 1980" autocomplete="off" inputmode="numeric"></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-green" id="btn-add">Label jog koro</button></div>
+    </div>
+
+    <p class="count" id="count"></p>
+    <div class="btn-row" style="margin-bottom:14px">
+      <button class="btn btn-green" id="btn-print">🖨 Print</button>
+      <button class="btn btn-ghost" id="btn-clear-all">Sob delete</button>
+    </div>
+    <p class="hint">Print: prottek label alada 100×150mm page-e print hobe (thermal label size)। Normal printer-e print korle paper size 100×150mm / 4×6 inch select koro, na parle A4-e print kore kete nite parba। Label gulo ei device-e save thake।</p>
+  </div>
+
+  <div id="labels"></div>
+</div>
+
+<script>
+var KEY = 'kss_labels_v1';
+var labels = [];
+try { labels = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { labels = []; }
+if (!Array.isArray(labels)) labels = [];
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(labels)); } catch (e) {} }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function codNum(v) { var n = parseInt(String(v).replace(/[^\d]/g, ''), 10); return isNaN(n) ? 0 : n; }
+
+function render() {
+  var box = document.getElementById('labels');
+  document.getElementById('count').textContent = labels.length ? ('মোট ' + labels.length + 'টি label') : '';
+  if (!labels.length) { box.innerHTML = '<div class="label empty">Ekhono kono label nai — upore paste kore ba likhe jog koro।</div>'; return; }
+  var html = '';
+  labels.forEach(function (L, i) {
+    html += '<div class="label" data-i="' + i + '">'
+      + '<button class="del no-print" data-del="' + i + '" title="Delete">×</button>'
+      + '<div class="store"><span>Korean Skin Care Shop</span><span>Pathao</span></div>';
+    if (L.cons) {
+      html += '<div class="bc"><svg class="barcode" data-cons="' + esc(L.cons) + '"></svg></div>'
+        + '<div class="cons">' + esc(L.cons) + '</div>';
+    } else {
+      html += '<div class="cons missing">Consignment ID nai — barcode asbe na</div>';
+    }
+    html += '<div class="to">To:</div>'
+      + '<div class="name">' + esc(L.name) + '</div>'
+      + '<div class="phone">' + esc(L.phone) + '</div>'
+      + '<div class="addr">' + esc(L.addr) + '</div>'
+      + '<div class="cod"><small>COD</small> ৳' + Number(L.cod || 0).toLocaleString('en-IN') + '</div>';
+    if (!L.cons) {
+      html += '<div class="edit-cons no-print"><input placeholder="Consignment ID bosao (barcode)" data-cons-in="' + i + '"><button data-cons-set="' + i + '">Set</button></div>';
+    }
+    html += '</div>';
+  });
+  box.innerHTML = html;
+  // barcodes
+  if (window.JsBarcode) {
+    document.querySelectorAll('svg.barcode').forEach(function (svg) {
+      try { JsBarcode(svg, svg.getAttribute('data-cons'), { format: 'CODE128', width: 2, height: 56, displayValue: false, margin: 0 }); } catch (e) {}
+    });
+  }
+  // delete buttons
+  document.querySelectorAll('[data-del]').forEach(function (b) {
+    b.onclick = function () { labels.splice(parseInt(b.getAttribute('data-del'), 10), 1); save(); render(); };
+  });
+  // consignment set buttons
+  document.querySelectorAll('[data-cons-set]').forEach(function (b) {
+    b.onclick = function () {
+      var i = parseInt(b.getAttribute('data-cons-set'), 10);
+      var inp = document.querySelector('input[data-cons-in="' + i + '"]');
+      var v = inp ? inp.value.trim() : '';
+      if (!v) return;
+      labels[i].cons = v; save(); render();
+    };
+  });
+}
+
+function parsePaste(text) {
+  var blocks = text.split(/\n\s*\n/);
+  var out = [];
+  blocks.forEach(function (block) {
+    var lines = block.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    if (lines.length < 3) return;
+    var name = lines[0] || '';
+    var phone = lines[1] || '';
+    var codLine = '';
+    var addrLines = [];
+    lines.slice(2).forEach(function (ln) {
+      if (/^cod\s*\d/i.test(ln)) codLine = ln; else addrLines.push(ln);
+    });
+    var cod = codNum(codLine);
+    if (!name || !phone) return;
+    out.push({ cons: '', name: name, phone: phone, addr: addrLines.join(', '), cod: cod });
+  });
+  return out;
+}
+
+document.getElementById('btn-paste').onclick = function () {
+  var t = document.getElementById('paste').value;
+  var parsed = parsePaste(t);
+  if (!parsed.length) { alert('Kono label pelam na — format ta check koro (Name / Phone / Address / Cod XXXXTk, label gulo khali line diye alada)।'); return; }
+  labels = parsed.concat(labels);
+  save(); render();
+  document.getElementById('paste').value = '';
+  alert(parsed.length + 'টি label jog hoise।');
+};
+document.getElementById('btn-clear-paste').onclick = function () { document.getElementById('paste').value = ''; };
+document.getElementById('btn-add').onclick = function () {
+  var L = {
+    cons: document.getElementById('f-cons').value.trim(),
+    name: document.getElementById('f-name').value.trim(),
+    phone: document.getElementById('f-phone').value.trim(),
+    addr: document.getElementById('f-addr').value.trim(),
+    cod: codNum(document.getElementById('f-cod').value)
+  };
+  if (!L.name || !L.phone) { alert('Name ar Phone lagbe।'); return; }
+  labels.unshift(L);
+  ['f-cons','f-name','f-phone','f-addr','f-cod'].forEach(function (id) { document.getElementById(id).value = ''; });
+  save(); render();
+};
+document.getElementById('btn-clear-all').onclick = function () {
+  if (!labels.length) return;
+  if (confirm('Sob label delete korbo?')) { labels = []; save(); render(); }
+};
+document.getElementById('btn-print').onclick = function () {
+  if (!labels.length) { alert('Print korar moto kono label nai।'); return; }
+  window.print();
+};
+render();
+</script>
+</body>
+</html>
