@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>Courier Label Print — Korean Skin Care Shop</title>
-<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: #f2f2f2; color: #111; font-family: "Optimistic AI VF", system-ui, sans-serif; }
@@ -30,28 +29,18 @@
   .seg { display: flex; border: 1px solid #ccc; border-radius: 10px; overflow: hidden; }
   .seg button { flex: 1; border: 0; background: #fff; padding: 10px 6px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; color: #111; }
   .seg button.on { background: #14532d; color: #fff; }
-  /* ---- label: 50x25mm — top 8mm barcode, below customer details ---- */
+  /* ---- label: 50x25mm — text only (no barcode): Name / Phone / Address / COD ---- */
   .label-sm { background: #fff; border: 1.5px solid #111; border-radius: 3px; width: 50mm; height: 25mm; padding: 0; margin-bottom: 10px; position: relative; overflow: hidden; }
-  .label-sm .bc { height: 8mm; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #111; padding: 0 1mm; }
-  .label-sm .bc svg { width: 100%; height: 7mm; }
-  .label-sm .bc-none { height: 8mm; display: flex; align-items: center; justify-content: center; border-bottom: 1px dashed #999; color: #888; font-size: 8px; }
-  .label-sm .det { padding: 1mm 2mm 0; }
-  .label-sm .name { font-size: 11px; font-weight: 800; line-height: 1.15; }
-  .label-sm .phone { font-size: 10px; font-weight: 700; line-height: 1.2; }
-  .label-sm .addr { font-size: 8.5px; line-height: 1.25; margin-top: 1px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .label-sm .cod { font-size: 12px; font-weight: 800; margin-top: 1px; }
+  .label-sm .det { padding: 2mm 2mm 0; }
+  .label-sm .name { font-size: 13px; font-weight: 800; line-height: 1.15; }
+  .label-sm .phone { font-size: 11px; font-weight: 700; line-height: 1.2; }
+  .label-sm .addr { font-size: 10px; line-height: 1.25; margin-top: 1px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .label-sm .cod { font-size: 14px; font-weight: 800; margin-top: 2px; }
   .label-sm .del { position: absolute; top: 2px; right: 2px; border: 1px solid #ccc; background: #fff; border-radius: 6px; width: 20px; height: 20px; font-size: 13px; line-height: 1; cursor: pointer; z-index: 2; }
-  .label-sm .edit-cons { margin: 6px 0 10px; display: flex; gap: 8px; }
-  .label-sm .edit-cons input { flex: 1; font-size: 14px; padding: 8px 10px; }
-  .label-sm .edit-cons button { border: 1px solid #111; background: #111; color: #fff; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
   /* ---- label: 100x150mm (large, Pathao-style) ---- */
   .label-lg { background: #fff; border: 2px solid #111; border-radius: 6px; padding: 14px 16px; margin-bottom: 14px; position: relative; }
   .label-lg .store { font-size: 13px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; border-bottom: 2px solid #111; padding-bottom: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; }
   .label-lg .store span:last-child { font-weight: 600; }
-  .label-lg .bc { text-align: center; margin: 4px 0 2px; }
-  .label-lg .bc svg { max-width: 100%; height: 56px; }
-  .label-lg .cons { text-align: center; font-size: 15px; letter-spacing: 2px; font-weight: 700; margin-bottom: 8px; }
-  .label-lg .cons.missing { color: #888; font-weight: 600; letter-spacing: 0; font-size: 13px; }
   .label-lg .to { font-size: 12px; color: #555; }
   .label-lg .name { font-size: 22px; font-weight: 800; line-height: 1.2; margin: 2px 0; }
   .label-lg .phone { font-size: 19px; font-weight: 700; }
@@ -59,9 +48,6 @@
   .label-lg .cod { margin-top: 10px; border-top: 2px solid #111; padding-top: 8px; font-size: 26px; font-weight: 800; }
   .label-lg .cod small { font-size: 14px; font-weight: 700; }
   .label-lg .del { position: absolute; top: 8px; right: 8px; border: 1px solid #ccc; background: #fff; border-radius: 8px; width: 30px; height: 30px; font-size: 16px; cursor: pointer; }
-  .label-lg .edit-cons { margin-top: 8px; display: flex; gap: 8px; }
-  .label-lg .edit-cons input { flex: 1; font-size: 15px; padding: 8px 10px; }
-  .label-lg .edit-cons button { border: 1px solid #111; background: #111; color: #fff; border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
   .empty { text-align: center; color: #777; padding: 22px 10px; font-size: 15px; background: #fff; border: 1px dashed #ccc; border-radius: 12px; }
   /* ---- print ---- */
   @media print {
@@ -72,11 +58,9 @@
     body[data-size="sm"] .label-sm { border: 1.5px solid #000; border-radius: 0; margin: 0; width: 50mm; height: 25mm; page-break-after: always; break-after: page; overflow: hidden; }
     body[data-size="sm"] .label-sm:last-child { page-break-after: auto; break-after: auto; }
     body[data-size="sm"] .label-sm.last-label { page-break-after: auto; break-after: auto; }
-    body[data-size="sm"] .label-sm .bc svg { height: 7mm; }
     body[data-size="lg"] .label-lg { border: 2px solid #000; border-radius: 0; margin: 0; padding: 5mm 6mm; width: 100mm; height: 150mm; page-break-after: always; break-after: page; overflow: hidden; }
     body[data-size="lg"] .label-lg:last-child { page-break-after: auto; break-after: auto; }
     body[data-size="lg"] .label-lg.last-label { page-break-after: auto; break-after: auto; }
-    body[data-size="lg"] .label-lg .bc svg { height: 16mm; }
     body[data-size="lg"] .label-lg .name { font-size: 24px; }
     body[data-size="lg"] .label-lg .phone { font-size: 20px; }
     body[data-size="lg"] .label-lg .addr { font-size: 17px; }
@@ -96,7 +80,7 @@
         <button data-size="sm" class="on">50×25mm (choto — PixPos)</button>
         <button data-size="lg">100×150mm (boro — Pathao style)</button>
       </div>
-      <p class="hint">50×25mm label: prothom 8mm-te Pathao consignment ID-r barcode, tar niche Name / Number / Address / COD। Barcode ashte hole prottek label-e consignment ID bosate hobe (niche bosanor jayga ache)।</p>
+      <p class="hint">50×25mm label: shudhu Name / Number / Address / COD — kono barcode nai।</p>
     </div>
 
     <div class="card">
@@ -106,13 +90,11 @@
         <button class="btn btn-dark" id="btn-paste">Paste theke label banao</button>
         <button class="btn btn-ghost" id="btn-clear-paste">Clear</button>
       </div>
-      <p class="hint">Prottek label 4 line: Name / Phone / Address / Cod &lt;amount&gt;Tk — label gulo khali line diye alada thakbe। Consignment ID (DK...) thakle alada line-e dile barcode-o asbe।</p>
+      <p class="hint">Prottek label 4 line: Name / Phone / Address / Cod &lt;amount&gt;Tk — label gulo khali line diye alada thakbe।</p>
     </div>
 
     <div class="card">
       <h2>Notun label likho</h2>
-      <label>Consignment ID (barcode er jonno)</label>
-      <input id="f-cons" placeholder="যেমন: DK291126NHRKPY" autocomplete="off">
       <label>Name</label>
       <input id="f-name" placeholder="Customer name" autocomplete="off">
       <label>Phone</label>
@@ -148,7 +130,6 @@ if (size !== 'sm' && size !== 'lg') size = 'sm';
 function save() { try { localStorage.setItem(KEY, JSON.stringify(labels)); } catch (e) {} }
 function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function codNum(v) { var n = parseInt(String(v).replace(/[^\d]/g, ''), 10); return isNaN(n) ? 0 : n; }
-function isCons(v) { return /^DK[A-Z0-9]{6,}$/i.test(String(v).trim()); }
 
 function applySize() {
   document.body.setAttribute('data-size', size);
@@ -167,40 +148,23 @@ function render() {
   labels.forEach(function (L, i) {
     if (size === 'sm') {
       html += '<div class="label-sm" data-i="' + i + '">'
-        + '<button class="del no-print" data-del="' + i + '" title="Delete">×</button>';
-      if (L.cons) {
-        html += '<div class="bc"><svg class="barcode" data-cons="' + esc(L.cons) + '"></svg></div>';
-      } else {
-        html += '<div class="bc-none">Barcode nai — consignment ID bosao</div>';
-      }
-      html += '<div class="det">'
+        + '<button class="del no-print" data-del="' + i + '" title="Delete">×</button>'
+        + '<div class="det">'
         + '<div class="name">' + esc(L.name) + '</div>'
         + '<div class="phone">' + esc(L.phone) + '</div>'
         + '<div class="addr">' + esc(L.addr) + '</div>'
         + '<div class="cod">COD ৳' + Number(L.cod || 0).toLocaleString('en-IN') + '</div>'
         + '</div></div>';
-      if (!L.cons) {
-        html += '<div class="edit-cons no-print" style="margin:-2px 0 10px"><input placeholder="Consignment ID bosao (barcode asbe)" data-cons-in="' + i + '"><button data-cons-set="' + i + '">Set</button></div>';
-      }
     } else {
       html += '<div class="label-lg" data-i="' + i + '">'
         + '<button class="del no-print" data-del="' + i + '" title="Delete">×</button>'
-        + '<div class="store"><span>Korean Skin Care Shop</span><span>Pathao</span></div>';
-      if (L.cons) {
-        html += '<div class="bc"><svg class="barcode" data-cons="' + esc(L.cons) + '"></svg></div>'
-          + '<div class="cons">' + esc(L.cons) + '</div>';
-      } else {
-        html += '<div class="cons missing">Consignment ID nai — barcode asbe na</div>';
-      }
-      html += '<div class="to">To:</div>'
+        + '<div class="store"><span>Korean Skin Care Shop</span><span>Pathao</span></div>'
+        + '<div class="to">To:</div>'
         + '<div class="name">' + esc(L.name) + '</div>'
         + '<div class="phone">' + esc(L.phone) + '</div>'
         + '<div class="addr">' + esc(L.addr) + '</div>'
-        + '<div class="cod"><small>COD</small> ৳' + Number(L.cod || 0).toLocaleString('en-IN') + '</div>';
-      if (!L.cons) {
-        html += '<div class="edit-cons no-print"><input placeholder="Consignment ID bosao (barcode)" data-cons-in="' + i + '"><button data-cons-set="' + i + '">Set</button></div>';
-      }
-      html += '</div>';
+        + '<div class="cod"><small>COD</small> ৳' + Number(L.cod || 0).toLocaleString('en-IN') + '</div>'
+        + '</div>';
     }
   });
   box.innerHTML = html;
@@ -208,28 +172,8 @@ function render() {
   if (lastSm.length) lastSm[lastSm.length - 1].classList.add('last-label');
   var lastLg = box.querySelectorAll('.label-lg');
   if (lastLg.length) lastLg[lastLg.length - 1].classList.add('last-label');
-  if (window.JsBarcode) {
-    document.querySelectorAll('svg.barcode').forEach(function (svg) {
-      try {
-        if (size === 'sm') {
-          JsBarcode(svg, svg.getAttribute('data-cons'), { format: 'CODE128', width: 1, height: 18, displayValue: true, fontSize: 9, textMargin: 1, margin: 0 });
-        } else {
-          JsBarcode(svg, svg.getAttribute('data-cons'), { format: 'CODE128', width: 2, height: 56, displayValue: false, margin: 0 });
-        }
-      } catch (e) {}
-    });
-  }
   document.querySelectorAll('[data-del]').forEach(function (b) {
     b.onclick = function () { labels.splice(parseInt(b.getAttribute('data-del'), 10), 1); save(); render(); };
-  });
-  document.querySelectorAll('[data-cons-set]').forEach(function (b) {
-    b.onclick = function () {
-      var i = parseInt(b.getAttribute('data-cons-set'), 10);
-      var inp = document.querySelector('input[data-cons-in="' + i + '"]');
-      var v = inp ? inp.value.trim() : '';
-      if (!v) return;
-      labels[i].cons = v; save(); render();
-    };
   });
 }
 
@@ -241,17 +185,16 @@ function parsePaste(text) {
     if (lines.length < 3) return;
     var name = lines[0] || '';
     var phone = lines[1] || '';
-    var cons = '';
     var codLine = '';
     var addrLines = [];
     lines.slice(2).forEach(function (ln) {
       if (/^cod\s*\d/i.test(ln)) codLine = ln;
-      else if (isCons(ln)) cons = ln.toUpperCase();
+      else if (/^DK[A-Z0-9]{6,}$/i.test(ln)) { /* consignment ID line — ignore, no barcode */ }
       else addrLines.push(ln);
     });
     var cod = codNum(codLine);
     if (!name || !phone) return;
-    out.push({ cons: cons, name: name, phone: phone, addr: addrLines.join(', '), cod: cod });
+    out.push({ name: name, phone: phone, addr: addrLines.join(', '), cod: cod });
   });
   return out;
 }
@@ -271,7 +214,6 @@ document.getElementById('btn-paste').onclick = function () {
 document.getElementById('btn-clear-paste').onclick = function () { document.getElementById('paste').value = ''; };
 document.getElementById('btn-add').onclick = function () {
   var L = {
-    cons: document.getElementById('f-cons').value.trim(),
     name: document.getElementById('f-name').value.trim(),
     phone: document.getElementById('f-phone').value.trim(),
     addr: document.getElementById('f-addr').value.trim(),
@@ -279,7 +221,7 @@ document.getElementById('btn-add').onclick = function () {
   };
   if (!L.name || !L.phone) { alert('Name ar Phone lagbe।'); return; }
   labels.unshift(L);
-  ['f-cons','f-name','f-phone','f-addr','f-cod'].forEach(function (id) { document.getElementById(id).value = ''; });
+  ['f-name','f-phone','f-addr','f-cod'].forEach(function (id) { document.getElementById(id).value = ''; });
   save(); render();
 };
 document.getElementById('btn-clear-all').onclick = function () {
@@ -288,6 +230,10 @@ document.getElementById('btn-clear-all').onclick = function () {
 };
 document.getElementById('btn-print').onclick = function () {
   if (!labels.length) { alert('Print korar moto kono label nai।'); return; }
+  if (window.AndroidPrinter && typeof window.AndroidPrinter.printLabels === 'function') {
+    try { window.AndroidPrinter.printLabels(JSON.stringify(labels)); return; }
+    catch (e) { /* fall through to browser print */ }
+  }
   window.print();
 };
 applySize();
