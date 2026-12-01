@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-26 (Nargis Sultana + Mony + Shagufta Rabbani + Tanjina Akter Mim + Farhana Akter orders) + Sidratul Muntaha Aqua Fresh return -1400 + Jesmin Cosrx 150ml return -1100 + Saima Web #7944 1950 (Saima order change 27 Nov: Anua x3, Saem bad) + 2026-11-27 (Poppy + Rabeya + Aymuna Chowdhury + Farjana Niko + Moskan orders) 5850 + 2026-11-27 Anua Oil transfer (LB SL119 -> KSS SL399 x3) + 2026-11-27 Web #7947 Maisura Glow Deep Serum 1550 + 2026-11-28 (Monisha Islam + Sanjida Hossain Chowdhury orders) 6200 + 2026-11-29 (Milka Rema + Ashia Mahmud + Afroza Parvin + Sumon orders) 10800 + Saima Web #7944 qty 3->2 (1950->1300) + 2026-11-30 (Md. Shamim Mia Web #7950) 1050",
+ "generated": "2026-11-26 (Nargis Sultana + Mony + Shagufta Rabbani + Tanjina Akter Mim + Farhana Akter orders) + Sidratul Muntaha Aqua Fresh return -1400 + Jesmin Cosrx 150ml return -1100 + Saima Web #7944 1950 (Saima order change 27 Nov: Anua x3, Saem bad) + 2026-11-27 (Poppy + Rabeya + Aymuna Chowdhury + Farjana Niko + Moskan orders) 5850 + 2026-11-27 Anua Oil transfer (LB SL119 -> KSS SL399 x3) + 2026-11-27 Web #7947 Maisura Glow Deep Serum 1550 + 2026-11-28 (Monisha Islam + Sanjida Hossain Chowdhury orders) 6200 + 2026-11-29 (Milka Rema + Ashia Mahmud + Afroza Parvin + Sumon orders) 10800 + Saima Web #7944 qty 3->2 (1950->1300) + 2026-11-30 (Md. Shamim Mia Web #7950) 1050 + 2026-12-01 (Rakib Hossain Dabo 1100 + Rashidul vai er wife Personal use Dabo 0)",
  "kss": {
   "products": [
    {
@@ -2318,8 +2318,8 @@
     "sl": 290,
     "name": "Dabo All in One Black Snail Repair Cream (100ml)",
     "sale": 1050.0,
-    "opening": 10.0,
-    "current": 0.0,
+    "opening": 13.0,
+    "current": 1.0,
     "expiry": "Exp: 22-3-29"
    },
    {
@@ -3692,10 +3692,10 @@
    }
   ],
   "count": 461,
-  "out": 48,
-  "low": 257,
-  "total_current": 2285.0,
-  "stock_value": 2657860.0
+  "out": 47,
+  "low": 258,
+  "total_current": 2286.0,
+  "stock_value": 2658910.0
  },
  "lovebirds": {
   "products": [
@@ -6307,23 +6307,22 @@
   "sales_total": 522037,
   "note": "Product total (delivery charge chara). KSS November sell sheet-e 136 order / 374,227 — DSR theke 6 order beshi (lag/return row); app DSR number dekhabe."
  },
+ "december": {
+  "kss_orders": 2,
+  "kss_sales": 1100,
+  "lb_orders": 0,
+  "lb_sales": 0,
+  "orders": 2,
+  "sales_total": 1100,
+  "note": "Product total (delivery charge chara). KSS December sell sheet-e 2 order / 1,100 (Rakib Hossain 1100 + Rashidul vai er wife 0 Personal use)."
+ },
  "today": {
-  "date": "2026-11-30",
-  "orders": 4,
-  "total": 7200,
-  "note": "Product total (delivery chara): Mehejabin 1350 + Farjana 3750 + Sumi Shaikh 1050 + Md. Shamim Mia 1050"
+  "date": "2026-12-01",
+  "orders": 2,
+  "total": 1100,
+  "note": "Product total (delivery chara): Rakib Hossain 1100 + Rashidul vai er wife 0 (Personal use)"
  },
  "last7days": [
-  {
-   "date": "2026-11-23",
-   "total": 8800,
-   "orders": 5
-  },
-  {
-   "date": "2026-11-24",
-   "total": 10320,
-   "orders": 6
-  },
   {
    "date": "2026-11-25",
    "total": 7620,
@@ -6331,13 +6330,13 @@
   },
   {
    "date": "2026-11-26",
-   "total": 10540,
-   "orders": 5
+   "total": 9340,
+   "orders": 6
   },
   {
    "date": "2026-11-27",
-   "total": 7400,
-   "orders": 6
+   "total": 5850,
+   "orders": 5
   },
   {
    "date": "2026-11-28",
@@ -6348,9 +6347,51 @@
    "date": "2026-11-29",
    "total": 10800,
    "orders": 4
+  },
+  {
+   "date": "2026-11-30",
+   "total": 7200,
+   "orders": 4
+  },
+  {
+   "date": "2026-12-01",
+   "total": 1100,
+   "orders": 2
   }
  ],
  "recent_orders": [
+  {
+   "date": "2026-12-01",
+   "customer": "Rakib Hossain",
+   "phone": "01728021320",
+   "city": "Envoy Textile Limited, Square Master Bari, Bhaluka, Mymensingh",
+   "items": [
+    {
+     "product": "Dabo All in One Black Snail Repair Cream (100ml)",
+     "price": 1100,
+     "qty": 1,
+     "total": 1100
+    }
+   ],
+   "shop": "KSS",
+   "total": 1100
+  },
+  {
+   "date": "2026-12-01",
+   "customer": "Rashidul vai er wife",
+   "phone": "",
+   "city": "",
+   "items": [
+    {
+     "product": "Dabo All in One Black Snail Repair Cream (100ml)",
+     "price": 0,
+     "qty": 1,
+     "total": 0
+    }
+   ],
+   "shop": "KSS",
+   "total": 0
+  },
   {
    "date": "2026-11-30",
    "customer": "Md. Shamim Mia",
@@ -7031,11 +7072,18 @@
     "lb": 0,
     "total": 7200,
     "orders": 4
+   },
+   {
+    "date": "2026-12-01",
+    "kss": 1100,
+    "lb": 0,
+    "total": 1100,
+    "orders": 2
    }
   ],
-  "total_income": 522037,
+  "total_income": 523137,
   "total_expense": 0,
-  "net": 522037
+  "net": 523137
  },
  "loyalty": {
   "rule": "1 order = 1 stamp (phone diye), 5 order-e VIP free delivery, 10 stamp-e gift box"
