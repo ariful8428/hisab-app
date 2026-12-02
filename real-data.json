@@ -239,7 +239,7 @@
         "name": "Medicube TXA Niacinamide Capsule Cream",
         "sale": 2300.0,
         "opening": 61.0,
-        "current": 55.0,
+        "current": 54.0,
         "expiry": "Exp: 05-11-2028; 55g"
       },
       {
@@ -775,7 +775,7 @@
         "name": "Beauty of Joseon Relief Sun  Rice + Niacinamide 50ml",
         "sale": 1450.0,
         "opening": 15.0,
-        "current": 11.0,
+        "current": 10.0,
         "expiry": "Exp: 20-04-29 (5 pcs) + 14-8-29 (10 pcs)"
       },
       {
@@ -1839,7 +1839,7 @@
         "name": "COSRX Advanced Snail 92 All in One Cream (100ml)",
         "sale": 1500.0,
         "opening": 10.0,
-        "current": 8.0,
+        "current": 7.0,
         "expiry": "Exp: 11-08-27"
       },
       {
@@ -2391,7 +2391,7 @@
         "name": "Tenzero 24K Gold Toner 90ml",
         "sale": 2200.0,
         "opening": 2.0,
-        "current": 2.0,
+        "current": 1.0,
         "expiry": "Exp: 11-3-28"
       },
       {
@@ -2823,7 +2823,7 @@
         "name": "Beyond Deep Moisture Signature Body Emulsion 100ml",
         "sale": 350.0,
         "opening": 1.0,
-        "current": 1.0,
+        "current": 0.0,
         "expiry": "Exp: 07-09-28"
       },
       {
@@ -3007,7 +3007,7 @@
         "name": "Anua Niacinamide 10% + TXA 4% Serum 30ml",
         "sale": 2050.0,
         "opening": 8.0,
-        "current": 6.0,
+        "current": 5.0,
         "expiry": "Exp: 05-07-29 (3 pcs) + 23-07-29 (5 pcs)"
       },
       {
@@ -3692,10 +3692,10 @@
       }
     ],
     "count": 461,
-    "out": 43,
-    "low": 258,
-    "total_current": 2316.0,
-    "stock_value": 2689310.0
+    "out": 44,
+    "low": 257,
+    "total_current": 2310.0,
+    "stock_value": 2679460.0
   },
   "lovebirds": {
     "products": [
@@ -6308,19 +6308,19 @@
     "note": "Product total (delivery charge chara). KSS November sell sheet-e 136 order / 374,227 — DSR theke 6 order beshi (lag/return row); app DSR number dekhabe."
   },
   "december": {
-    "kss_orders": 2,
-    "kss_sales": 1100,
+    "kss_orders": 7,
+    "kss_sales": 11150,
     "lb_orders": 0,
     "lb_sales": 0,
-    "orders": 2,
-    "sales_total": 1100,
-    "note": "Product total (delivery charge chara). KSS December sell sheet-e 2 order / 1,100 (Rakib Hossain 1100 + Rashidul vai er wife 0 Personal use)."
+    "orders": 7,
+    "sales_total": 11150,
+    "note": "Product total (delivery charge chara). KSS December sell sheet-e 7 order / 11,150 (Rakib Hossain 1100 + Ariful's wife 0 Personal use + Shirin Akter Anne 2300 + Aysha Mouly 2050 + Farhana 500 + Sanu Islam 2900 + Toma 2300)."
   },
   "today": {
-    "date": "2026-12-01",
-    "orders": 2,
-    "total": 1100,
-    "note": "Product total (delivery chara): Rakib Hossain 1100 + Rashidul vai er wife 0 (Personal use)"
+    "date": "2026-12-02",
+    "orders": 5,
+    "total": 10050,
+    "note": "Product total (delivery chara): Shirin Akter Anne 2300 (Medicube TXA Niacinamide Capsule Cream) + Aysha Mouly 2050 (Anua Niacinamide 10% + TXA 4% Serum 30ml) + Farhana 500 (Beyond Deep Moisture Signature Body Emulsion 100ml) + Sanu Islam 2900 (BOJ Relief Sun Rice + Niacinamide 50ml + COSRX Advanced Snail 92 All in One Cream 100ml) + Toma 2300 (Tenzero 24K Gold Toner 90ml)"
   },
   "last7days": [
     {
@@ -6361,6 +6361,92 @@
   ],
   "recent_orders": [
     {
+      "date": "2026-12-02",
+      "customer": "Toma",
+      "phone": "01345581181",
+      "city": "ঝিলটুলি খন্দকার সেলিম সড়ক, ফরিদপুর সদর",
+      "items": [
+        {
+          "product": "Tenzero 24K Gold Toner 90ml",
+          "price": 2300,
+          "qty": 1,
+          "total": 2300
+        }
+      ],
+      "shop": "KSS",
+      "total": 2300
+    },
+    {
+      "date": "2026-12-02",
+      "customer": "Sanu Islam",
+      "phone": "01896125013",
+      "city": "Kazi Mansion, Hamjakha Lane, Hamjarbag, Chittagong",
+      "items": [
+        {
+          "product": "Beauty of Joseon Relief Sun  Rice + Niacinamide 50ml",
+          "price": 1450,
+          "qty": 1,
+          "total": 1450
+        },
+        {
+          "product": "COSRX Advanced Snail 92 All in One Cream (100ml)",
+          "price": 1450,
+          "qty": 1,
+          "total": 1450
+        }
+      ],
+      "shop": "KSS",
+      "total": 2900
+    },
+    {
+      "date": "2026-12-02",
+      "customer": "Farhana",
+      "phone": "01689905176",
+      "city": "1639 Bankcoloni, Nurpur, Dhonia, Dhaka 1236",
+      "items": [
+        {
+          "product": "Beyond Deep Moisture Signature Body Emulsion 100ml",
+          "price": 500,
+          "qty": 1,
+          "total": 500
+        }
+      ],
+      "shop": "KSS",
+      "total": 500
+    },
+    {
+      "date": "2026-12-02",
+      "customer": "Aysha Mouly",
+      "phone": "01732936674",
+      "city": "House No. 818, Road 12, Avenue 6, Mirpur DOHS, Dhaka",
+      "items": [
+        {
+          "product": "Anua Niacinamide 10% + TXA 4% Serum 30ml",
+          "price": 2050,
+          "qty": 1,
+          "total": 2050
+        }
+      ],
+      "shop": "KSS",
+      "total": 2050
+    },
+    {
+      "date": "2026-12-02",
+      "customer": "Shirin Akter Anne",
+      "phone": "01779182842",
+      "city": "Divisional Forest Employees Quarter, Plot 112, Road 1, Block C, Pachlaish Residential Area, Chittagong",
+      "items": [
+        {
+          "product": "Medicube TXA Niacinamide Capsule Cream",
+          "price": 2300,
+          "qty": 1,
+          "total": 2300
+        }
+      ],
+      "shop": "KSS",
+      "total": 2300
+    },
+    {
       "date": "2026-12-01",
       "customer": "Rakib Hossain",
       "phone": "01728021320",
@@ -6378,7 +6464,7 @@
     },
     {
       "date": "2026-12-01",
-      "customer": "Rashidul vai er wife",
+      "customer": "Ariful's wife",
       "phone": "",
       "city": "",
       "items": [
@@ -7079,11 +7165,18 @@
         "lb": 0,
         "total": 1100,
         "orders": 2
+      },
+      {
+        "date": "2026-12-02",
+        "kss": 10050,
+        "lb": 0,
+        "total": 10050,
+        "orders": 5
       }
     ],
-    "total_income": 523137,
+    "total_income": 533187,
     "total_expense": 0,
-    "net": 523137
+    "net": 533187
   },
   "loyalty": {
     "rule": "1 order = 1 stamp (phone diye), 5 order-e VIP free delivery, 10 stamp-e gift box"
