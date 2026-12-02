@@ -271,7 +271,7 @@
     "name": "The Face Shop Rice Water Bright Cleansing Foam 150ml",
     "sale": 999.0,
     "opening": 69.0,
-    "current": 48.0,
+    "current": 47.0,
     "expiry": "Exp: 04-01-29 (59 pcs) + 20-06-29 (10 pcs); khata te: Foaming Cleanser"
    },
    {
@@ -2319,7 +2319,7 @@
     "name": "Dabo All in One Black Snail Repair Cream (100ml)",
     "sale": 1050.0,
     "opening": 13.0,
-    "current": 1.0,
+    "current": 0.0,
     "expiry": "Exp: 22-3-29"
    },
    {
@@ -2407,7 +2407,7 @@
     "name": "Skin1004 Centella Light Cleansing Oil 30ml",
     "sale": 650.0,
     "opening": 14.0,
-    "current": 12.0,
+    "current": 11.0,
     "expiry": "Exp: 3-7-28"
    },
    {
@@ -2943,7 +2943,7 @@
     "name": "SKIN1004 Madagascar Centella Tone Brightening Ampoule 30ml",
     "sale": 850.0,
     "opening": 30.0,
-    "current": 13.0,
+    "current": 12.0,
     "expiry": "Exp; 29-06-29"
    },
    {
@@ -3692,10 +3692,10 @@
    }
   ],
   "count": 461,
-  "out": 42,
-  "low": 259,
-  "total_current": 2313.0,
-  "stock_value": 2684410.0
+  "out": 43,
+  "low": 258,
+  "total_current": 2309.0,
+  "stock_value": 2680861.0
  },
  "lovebirds": {
   "products": [
@@ -6308,19 +6308,19 @@
   "note": "Product total (delivery charge chara). KSS November sell sheet-e 136 order / 370,827 (Sanjida return 3400, Nov 30, shoho) - DSR theke 6 order beshi (lag/return row); app DSR number dekhabe. NOTE: app-er November kss_sales (371,277) sheet-er 370,827 theke 450 beshi - ager thekei gap chilo."
  },
  "december": {
-  "kss_orders": 7,
-  "kss_sales": 9600,
+  "kss_orders": 8,
+  "kss_sales": 13149,
   "lb_orders": 0,
   "lb_sales": 0,
-  "orders": 7,
-  "sales_total": 9600,
-  "note": "Product total (delivery charge chara). KSS December sell sheet-e 7 order / 9,600 (Rakib Hossain 1100 + Ariful's wife 0 Personal use + Shirin Akter Anne 2300 + Aysha Mouly 2050 + Farhana 500 + Sanu Islam 2900 + Toma 2300 - Maisura return 1550, Dec 1)."
+  "orders": 8,
+  "sales_total": 13149,
+  "note": "Product total (delivery charge chara). KSS December sell sheet-e 8 order / 13,149 (Rakib Hossain 1100 + Ariful's wife 0 Personal use + Shirin Akter Anne 2300 + Aysha Mouly 2050 + Farhana 500 + Sanu Islam 2900 + Toma 2300 + Maysha 3549 - Maisura return 1550, Dec 1)."
  },
  "today": {
   "date": "2026-12-02",
-  "orders": 5,
-  "total": 10050,
-  "note": "Product total (delivery chara): Shirin Akter Anne 2300 (Medicube TXA Niacinamide Capsule Cream) + Aysha Mouly 2050 (Anua Niacinamide 10% + TXA 4% Serum 30ml) + Farhana 500 (Beyond Deep Moisture Signature Body Emulsion 100ml) + Sanu Islam 2900 (BOJ Relief Sun Rice + Niacinamide 50ml + COSRX Advanced Snail 92 All in One Cream 100ml) + Toma 2300 (Tenzero 24K Gold Toner 90ml)"
+  "orders": 6,
+  "total": 13599,
+  "note": "Product total (delivery chara): Shirin Akter Anne 2300 (Medicube TXA Niacinamide Capsule Cream) + Aysha Mouly 2050 (Anua Niacinamide 10% + TXA 4% Serum 30ml) + Farhana 500 (Beyond Deep Moisture Signature Body Emulsion 100ml) + Sanu Islam 2900 (BOJ Relief Sun Rice + Niacinamide 50ml + COSRX Advanced Snail 92 All in One Cream 100ml) + Toma 2300 (Tenzero 24K Gold Toner 90ml) + Maysha 3549 (The Face Shop Rice Water Bright Cleansing Foam 150ml + Dabo All in One Black Snail Repair Cream 100ml + SKIN1004 Tone Brightening Ampoule 30ml + Skin1004 Centella Light Cleansing Oil 30ml)"
  },
  "last7days": [
   {
@@ -7168,15 +7168,15 @@
    },
    {
     "date": "2026-12-02",
-    "kss": 10050,
+    "kss": 13599,
     "lb": 0,
-    "total": 10050,
-    "orders": 5
+    "total": 13599,
+    "orders": 6
    }
   ],
-  "total_income": 528237,
+  "total_income": 531786,
   "total_expense": 0,
-  "net": 528237
+  "net": 531786
  },
  "loyalty": {
   "rule": "1 order = 1 stamp (phone diye), 5 order-e VIP free delivery, 10 stamp-e gift box"
