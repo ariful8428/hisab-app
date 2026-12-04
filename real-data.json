@@ -1719,7 +1719,7 @@
         "name": "COSRX Advanced Snail 96 Mucin Power Essence 100ml",
         "sale": 1350.0,
         "opening": 83.0,
-        "current": 75.0,
+        "current": 74.0,
         "expiry": "Exp: 09-11-28  32 pcs , 29-10-28 13pcs, 23-07-27 38 pcs"
       },
       {
@@ -2183,7 +2183,7 @@
         "name": "COSRX Advanced Snail 92 All in One Cream 100g Tube Type",
         "sale": 1500.0,
         "opening": 5.0,
-        "current": 4.0,
+        "current": 3.0,
         "expiry": "Exp: 12-28"
       },
       {
@@ -3693,9 +3693,9 @@
     ],
     "count": 461,
     "out": 43,
-    "low": 258,
-    "total_current": 2308.0,
-    "stock_value": 2679661.0
+    "low": 259,
+    "total_current": 2306.0,
+    "stock_value": 2676811.0
   },
   "lovebirds": {
     "products": [
@@ -6308,19 +6308,19 @@
     "note": "Product total (delivery charge chara). KSS November sell sheet-e 136 order / 370,827 (Sanjida return 3400, Nov 30, shoho) - DSR theke 6 order beshi (lag/return row); app DSR number dekhabe. NOTE: app-er November kss_sales (371,277) sheet-er 370,827 theke 450 beshi - ager thekei gap chilo."
   },
   "december": {
-    "kss_orders": 9,
-    "kss_sales": 14349,
+    "kss_orders": 10,
+    "kss_sales": 17199,
     "lb_orders": 0,
     "lb_sales": 0,
-    "orders": 9,
-    "sales_total": 14349,
-    "note": "Product total (delivery charge chara). KSS December sell sheet-e 9 order / 14,349 (Rakib Hossain 1100 + Ariful's wife 0 Personal use + Shirin Akter Anne 2300 + Aysha Mouly 2050 + Farhana 500 + Sanu Islam 2900 + Toma 2300 + Maysha 3549 + Sultana Razia 1200 - Maisura return 1550, Dec 1)."
+    "orders": 10,
+    "sales_total": 17199,
+    "note": "Product total (delivery charge chara). KSS December sell sheet-e 10 order / 17,199 (Rakib Hossain 1100 + Ariful's wife 0 Personal use + Shirin Akter Anne 2300 + Aysha Mouly 2050 + Farhana 500 + Sanu Islam 2900 + Toma 2300 + Maysha 3549 + Sultana Razia 1200 + Brishti 2850 - Maisura return 1550, Dec 1)."
   },
   "today": {
-    "date": "2026-12-03",
+    "date": "2026-12-04",
     "orders": 1,
-    "total": 1200,
-    "note": "Product total (delivery chara): Sultana Razia 1200 (Iunik Centella Calming Daily Sunscreen 60ml)"
+    "total": 2850,
+    "note": "Product total (delivery chara): Brishti 2850 (COSRX Snail 96 Essence 100ml 1350 + COSRX Snail 92 Cream 100g 1500)"
   },
   "last7days": [
     {
@@ -7179,11 +7179,18 @@
         "lb": 0,
         "total": 1200,
         "orders": 1
+      },
+      {
+        "date": "2026-12-04",
+        "kss": 2850,
+        "lb": 0,
+        "total": 2850,
+        "orders": 1
       }
     ],
-    "total_income": 532986,
+    "total_income": 535836,
     "total_expense": 0,
-    "net": 532986
+    "net": 535836
   },
   "loyalty": {
     "rule": "1 order = 1 stamp (phone diye), 5 order-e VIP free delivery, 10 stamp-e gift box"
