@@ -610,12 +610,6 @@
         </div>
 <div class="fblock" id="fb-stock-table">
         <h2 class="sec">স্টক — KSS + Lovebirds একসাথে</h2>
-        <div class="kpis" style="margin-top:0">
-          <div class="kpi"><p class="label">মোট পণ্য (এই তালিকায়)</p><p class="value" id="st-count">–</p><p class="note">Master Stock অনুযায়ী দুই দোকান মিলিয়ে</p></div>
-          <div class="kpi"><p class="label">মোট পিস</p><p class="value" id="st-pcs">–</p><p class="note">দুই দোকানের Current Stock যোগ</p></div>
-          <div class="kpi warnk"><p class="label">কম স্টক (1–3 পিস)</p><p class="value" id="st-low">–</p><p class="note">রিস্টক দরকার</p></div>
-          <div class="kpi warnk"><p class="label">স্টক আউট</p><p class="value" id="st-out">–</p><p class="note">এই তালিকায়</p></div>
-        </div>
         <div class="search-card">
           <p class="search-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> খুঁজুন</p>
           <div class="stock-tools">
@@ -629,6 +623,12 @@
             <option value="expnone">মেয়াদের তারিখ শিটে নেই</option>
           </select>
         </div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><p class="label">মোট পণ্য (এই তালিকায়)</p><p class="value" id="st-count">–</p><p class="note">Master Stock অনুযায়ী দুই দোকান মিলিয়ে</p></div>
+          <div class="kpi"><p class="label">মোট পিস</p><p class="value" id="st-pcs">–</p><p class="note">দুই দোকানের Current Stock যোগ</p></div>
+          <div class="kpi warnk"><p class="label">কম স্টক (1–3 পিস)</p><p class="value" id="st-low">–</p><p class="note">রিস্টক দরকার</p></div>
+          <div class="kpi warnk"><p class="label">স্টক আউট</p><p class="value" id="st-out">–</p><p class="note">এই তালিকায়</p></div>
         </div>
         <table class="stock" aria-label="স্টক তালিকা">
           <thead><tr><th>পণ্য</th><th>দোকান</th><th class="num">বিক্রয় দাম</th><th class="num">স্টক (পিস)</th><th>মেয়াদ শেষ (Expiry)</th><th>অবস্থা</th></tr></thead>
