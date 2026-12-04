@@ -624,12 +624,6 @@
           </select>
         </div>
         </div>
-        <div class="kpis">
-          <div class="kpi"><p class="label">মোট পণ্য (এই তালিকায়)</p><p class="value" id="st-count">–</p><p class="note">Master Stock অনুযায়ী দুই দোকান মিলিয়ে</p></div>
-          <div class="kpi"><p class="label">মোট পিস</p><p class="value" id="st-pcs">–</p><p class="note">দুই দোকানের Current Stock যোগ</p></div>
-          <div class="kpi warnk"><p class="label">কম স্টক (1–3 পিস)</p><p class="value" id="st-low">–</p><p class="note">রিস্টক দরকার</p></div>
-          <div class="kpi warnk"><p class="label">স্টক আউট</p><p class="value" id="st-out">–</p><p class="note">এই তালিকায়</p></div>
-        </div>
         <table class="stock" aria-label="স্টক তালিকা">
           <thead><tr><th>পণ্য</th><th>দোকান</th><th class="num">বিক্রয় দাম</th><th class="num">স্টক (পিস)</th><th>মেয়াদ শেষ (Expiry)</th><th>অবস্থা</th></tr></thead>
           <tbody id="stock-body"></tbody>
@@ -637,6 +631,12 @@
         <p class="muted" id="stock-empty" style="display:none;margin-top:10px">এই ফিল্টারে কোনো পণ্য পাওয়া যায়নি।</p>
         <p class="muted" style="margin-top:8px">মেয়াদের তারিখ স্টক শিটের Expiry কলাম থেকে নেওয়া। যেসব পণ্যের তারিখ শিটে লেখা নেই, সেখানে “শিটে তারিখ নেই” দেখাবে।</p>
 
+        <div class="kpis">
+          <div class="kpi"><p class="label">মোট পণ্য (এই তালিকায়)</p><p class="value" id="st-count">–</p><p class="note">Master Stock অনুযায়ী দুই দোকান মিলিয়ে</p></div>
+          <div class="kpi"><p class="label">মোট পিস</p><p class="value" id="st-pcs">–</p><p class="note">দুই দোকানের Current Stock যোগ</p></div>
+          <div class="kpi warnk"><p class="label">কম স্টক (1–3 পিস)</p><p class="value" id="st-low">–</p><p class="note">রিস্টক দরকার</p></div>
+          <div class="kpi warnk"><p class="label">স্টক আউট</p><p class="value" id="st-out">–</p><p class="note">এই তালিকায়</p></div>
+        </div>
         </div>
 <div class="fblock" id="fb-reorder">
         <h3 class="sub" id="reorder-card">কিনতে হবে — কম স্টক ও স্টক আউট</h3>
