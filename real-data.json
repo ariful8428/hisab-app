@@ -1455,7 +1455,7 @@
         "name": "Numbuzin Glutathione Vitamin Concentrated Serum 30ml",
         "sale": 1850.0,
         "opening": 33.0,
-        "current": 32.0,
+        "current": 31.0,
         "expiry": "Exp: 20-09-28; qty 23+10"
       },
       {
@@ -3694,8 +3694,8 @@
     "count": 461,
     "out": 43,
     "low": 259,
-    "total_current": 2306.0,
-    "stock_value": 2676811.0
+    "total_current": 2305.0,
+    "stock_value": 2674961.0
   },
   "lovebirds": {
     "products": [
@@ -6308,19 +6308,19 @@
     "note": "Product total (delivery charge chara). KSS November sell sheet-e 136 order / 370,827 (Sanjida return 3400, Nov 30, shoho) - DSR theke 6 order beshi (lag/return row); app DSR number dekhabe. NOTE: app-er November kss_sales (371,277) sheet-er 370,827 theke 450 beshi - ager thekei gap chilo."
   },
   "december": {
-    "kss_orders": 10,
-    "kss_sales": 17199,
+    "kss_orders": 11,
+    "kss_sales": 19049,
     "lb_orders": 0,
     "lb_sales": 0,
-    "orders": 10,
-    "sales_total": 17199,
-    "note": "Product total (delivery charge chara). KSS December sell sheet-e 10 order / 17,199 (Rakib Hossain 1100 + Ariful's wife 0 Personal use + Shirin Akter Anne 2300 + Aysha Mouly 2050 + Farhana 500 + Sanu Islam 2900 + Toma 2300 + Maysha 3549 + Sultana Razia 1200 + Brishti 2850 - Maisura return 1550, Dec 1)."
+    "orders": 11,
+    "sales_total": 19049,
+    "note": "Product total (delivery charge chara). KSS December sell sheet-e 10 order / 17,199 (Rakib Hossain 1100 + Ariful's wife 0 Personal use + Shirin Akter Anne 2300 + Aysha Mouly 2050 + Farhana 500 + Sanu Islam 2900 + Toma 2300 + Maysha 3549 + Sultana Razia 1200 + Brishti 2850 - Maisura return 1550, Dec 1). + Naasheeta Hakim 1850"
   },
   "today": {
     "date": "2026-12-04",
-    "orders": 1,
-    "total": 2850,
-    "note": "Product total (delivery chara): Brishti 2850 (COSRX Snail 96 Essence 100ml 1350 + COSRX Snail 92 Cream 100g 1500)"
+    "orders": 2,
+    "total": 4700,
+    "note": "Product total (delivery chara): Brishti 2850 (COSRX Snail 96 Essence 100ml 1350 + COSRX Snail 92 Cream 100g 1500) + Naasheeta Hakim 1850 (Numbuzin Glutathione Vitamin Concentrated Serum 30ml 1850)"
   },
   "last7days": [
     {
@@ -7182,15 +7182,15 @@
       },
       {
         "date": "2026-12-04",
-        "kss": 2850,
+        "kss": 4700,
         "lb": 0,
-        "total": 2850,
-        "orders": 1
+        "total": 4700,
+        "orders": 2
       }
     ],
-    "total_income": 535836,
+    "total_income": 537686,
     "total_expense": 0,
-    "net": 535836
+    "net": 537686
   },
   "loyalty": {
     "rule": "1 order = 1 stamp (phone diye), 5 order-e VIP free delivery, 10 stamp-e gift box"
