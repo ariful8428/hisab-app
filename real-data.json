@@ -807,7 +807,7 @@
         "name": "Missha Soft Finish Sun Milk SPF50+ (70ml)",
         "sale": 1150.0,
         "opening": 40.0,
-        "current": 37.0,
+        "current": 36.0,
         "expiry": "Exp: 20-11-28; qty 13+27"
       },
       {
@@ -3694,8 +3694,8 @@
     "count": 461,
     "out": 43,
     "low": 261,
-    "total_current": 2292,
-    "stock_value": 2660062
+    "total_current": 2291,
+    "stock_value": 2658912
   },
   "lovebirds": {
     "products": [
@@ -6308,19 +6308,19 @@
     "note": "Product total (delivery charge chara). KSS November sell sheet-e 136 order / 370,827 (Sanjida return 3400, Nov 30, shoho) - DSR theke 6 order beshi (lag/return row); app DSR number dekhabe. NOTE: app-er November kss_sales (371,277) sheet-er 370,827 theke 450 beshi - ager thekei gap chilo."
   },
   "december": {
-    "kss_orders": 21,
-    "kss_sales": 39049,
+    "kss_orders": 22,
+    "kss_sales": 40199,
     "lb_orders": 0,
     "lb_sales": 0,
-    "orders": 21,
-    "sales_total": 39049,
-    "note": "Product total (delivery charge chara). December: Rakib Hossain 1100 + Ariful's wife 0 Personal use + Shirin Akter Anne 2300 + Aysha Mouly 2050 + Farhana 500 + Sanu Islam 2900 + Toma 2300 + Maysha 3549 + Sultana Razia 1200 + Brishti 2850 + Naasheeta Hakim 1850 + Dalia Akter 850 + Esrat Jahan Ridhi 1650 + Mehrima Sultan 1400 + Samia Islam 1400 + Rupok 4000 + Jakia Sultana 2950 + Khadiza 1850 + Abeda Sultana 1800 + Daigy 2300 + Sabrina 1800 = 40599 - Maisura return 1550 = 39049."
+    "orders": 22,
+    "sales_total": 40199,
+    "note": "Product total (delivery charge chara). December: Rakib Hossain 1100 + Ariful's wife 0 Personal use + Shirin Akter Anne 2300 + Aysha Mouly 2050 + Farhana 500 + Sanu Islam 2900 + Toma 2300 + Maysha 3549 + Sultana Razia 1200 + Brishti 2850 + Naasheeta Hakim 1850 + Dalia Akter 850 + Esrat Jahan Ridhi 1650 + Mehrima Sultan 1400 + Samia Islam 1400 + Rupok 4000 + Jakia Sultana 2950 + Khadiza 1850 + Abeda Sultana 1800 + Daigy 2300 + Sabrina 1800 + Mousumi Rahman 1150 = 41749 - Maisura return 1550 = 40199."
   },
   "today": {
     "date": "2026-12-06",
-    "orders": 6,
-    "total": 14700,
-    "note": "Product total (delivery chara): Rupok 4000 (Medicube TXA Niacinamide Capsule Cream 2200 + Medicube TXA Niacinamide 15 Serum 30ml 1800) + Jakia Sultana 2950 (SKIN1004 Centella Hyalu-Cica Water-Fit Sun Serum 50ml 1300 + Dr. Althea Vitamin C Boosting Serum 30ml 1650) + Khadiza 1850 (Dr. Althea 345 Relief Cream New Version) + Abeda Sultana 1800 (SKIN1004 Madagascar Centella Light Cleansing Oil 200ml) + Daigy 2300 (Medicube TXA Niacinamide Capsule Cream) + Sabrina 1800 (APLB Glutathione Niacinamide Facial Cream 55ml + W. Skin Lab Triple Care Sun Cream 60ml)"
+    "orders": 7,
+    "total": 15850,
+    "note": "Product total (delivery chara): Rupok 4000 (Medicube TXA Niacinamide Capsule Cream 2200 + Medicube TXA Niacinamide 15 Serum 30ml 1800) + Jakia Sultana 2950 (SKIN1004 Centella Hyalu-Cica Water-Fit Sun Serum 50ml 1300 + Dr. Althea Vitamin C Boosting Serum 30ml 1650) + Khadiza 1850 (Dr. Althea 345 Relief Cream New Version) + Abeda Sultana 1800 (SKIN1004 Madagascar Centella Light Cleansing Oil 200ml) + Daigy 2300 (Medicube TXA Niacinamide Capsule Cream) + Sabrina 1800 (APLB Glutathione Niacinamide Facial Cream 55ml + W. Skin Lab Triple Care Sun Cream 60ml) + Mousumi Rahman 1150 (Missha Soft Finish Sun Milk SPF50+ (70ml))"
   },
   "last7days": [
     {
@@ -6360,6 +6360,22 @@
     }
   ],
   "recent_orders": [
+    {
+      "date": "2026-12-06",
+      "customer": "Mousumi Rahman",
+      "phone": "01735931147",
+      "city": "বাসা ৩২, রোড ২, ব্লক জি, রামপুরা বনশ্রী, ঢাকা",
+      "items": [
+        {
+          "product": "Missha Soft Finish Sun Milk SPF50+ (70ml)",
+          "price": 1150,
+          "qty": 1,
+          "total": 1150
+        }
+      ],
+      "shop": "KSS",
+      "total": 1150
+    },
     {
       "date": "2026-12-06",
       "customer": "Daigy",
@@ -6883,28 +6899,6 @@
       ],
       "shop": "KSS",
       "total": 2300.0
-    },
-    {
-      "date": "2026-11-26",
-      "customer": "Tanjina Akter Mim",
-      "phone": "01880248545",
-      "city": "Uttara House Building, Faidabad Police Fari More, Auto Station, Dhaka",
-      "items": [
-        {
-          "product": "Cosrx Salicylic Acid Daily Gentle Cleanser 50ml",
-          "price": 600.0,
-          "qty": 1.0,
-          "total": 600.0
-        },
-        {
-          "product": "Laneige Lip Sleeping Mask 3g",
-          "price": 350.0,
-          "qty": 1.0,
-          "total": 350.0
-        }
-      ],
-      "shop": "KSS",
-      "total": 950.0
     }
   ],
   "expiry": {
@@ -7253,15 +7247,15 @@
       },
       {
         "date": "2026-12-06",
-        "kss": 14700,
+        "kss": 15850,
         "lb": 0,
-        "total": 14700,
-        "orders": 6
+        "total": 15850,
+        "orders": 7
       }
     ],
-    "total_income": 557686,
+    "total_income": 558836,
     "total_expense": 0,
-    "net": 557686
+    "net": 558836
   },
   "loyalty": {
     "rule": "1 order = 1 stamp (phone diye), 5 order-e VIP free delivery, 10 stamp-e gift box"
