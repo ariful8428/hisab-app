@@ -335,7 +335,7 @@
         "name": "Nature Skin Jeju Green Tea Cica Hydrating Facial Foam 152ml",
         "sale": 750.0,
         "opening": 3.0,
-        "current": 3.0,
+        "current": 2.0,
         "expiry": "Exp: 29-03-29"
       },
       {
@@ -1319,7 +1319,7 @@
         "name": "Iunik Centella Calming Daily Sunscreen 60ml",
         "sale": 1200.0,
         "opening": 10.0,
-        "current": 9.0,
+        "current": 8.0,
         "expiry": "Exp: 08-03-29"
       },
       {
@@ -2199,7 +2199,7 @@
         "name": "Axis-Y Dark Spot Correcting Glow Serum 50ml",
         "sale": 1199.0,
         "opening": 46.0,
-        "current": 45.0,
+        "current": 44.0,
         "expiry": "Exp: 6-11-26 (35 pcs) + 14-06-29 (11 pcs)"
       },
       {
@@ -3694,8 +3694,8 @@
     "count": 461,
     "out": 44,
     "low": 261,
-    "total_current": 2285,
-    "stock_value": 2644972
+    "total_current": 2282,
+    "stock_value": 2641823
   },
   "lovebirds": {
     "products": [
@@ -6308,19 +6308,19 @@
     "note": "Product total (delivery charge chara). KSS November sell sheet-e 136 order / 370,827 (Sanjida return 3400, Nov 30, shoho) - DSR theke 6 order beshi (lag/return row); app DSR number dekhabe. NOTE: app-er November kss_sales (371,277) sheet-er 370,827 theke 450 beshi - ager thekei gap chilo."
   },
   "december": {
-    "kss_orders": 26,
-    "kss_sales": 54339,
+    "kss_orders": 27,
+    "kss_sales": 57539,
     "lb_orders": 0,
     "lb_sales": 0,
-    "orders": 26,
-    "sales_total": 54339,
-    "note": "Product total (delivery charge chara). December: Rakib Hossain 1100 + Ariful's wife 0 Personal use + Shirin Akter Anne 2300 + Aysha Mouly 2050 + Farhana 500 + Sanu Islam 2900 + Toma 2300 + Maysha 3549 + Sultana Razia 1200 + Brishti 2850 + Naasheeta Hakim 1850 + Dalia Akter 850 + Esrat Jahan Ridhi 1650 + Mehrima Sultan 1400 + Samia Islam 1400 + Rupok 4000 + Jakia Sultana 2950 + Khadiza 1850 + Abeda Sultana 1800 + Daigy 2300 + Sabrina 1800 + Mousumi Rahman 2200 + Ina Chakma 8490 + Md Nur E Alam Rahul 1450 + Tuma Akter 1900 + kamrun nahar 1250 = 55889 - Maisura return 1550 = 54339."
+    "orders": 27,
+    "sales_total": 57539,
+    "note": "Product total (delivery charge chara). December: Rakib Hossain 1100 + Ariful's wife 0 Personal use + Shirin Akter Anne 2300 + Aysha Mouly 2050 + Farhana 500 + Sanu Islam 2900 + Toma 2300 + Maysha 3549 + Sultana Razia 1200 + Brishti 2850 + Naasheeta Hakim 1850 + Dalia Akter 850 + Esrat Jahan Ridhi 1650 + Mehrima Sultan 1400 + Samia Islam 1400 + Rupok 4000 + Jakia Sultana 2950 + Khadiza 1850 + Abeda Sultana 1800 + Daigy 2300 + Sabrina 1800 + Mousumi Rahman 2200 + Ina Chakma 8490 + Md Nur E Alam Rahul 1450 + Tuma Akter 1900 + kamrun nahar 1250 = 55889 - Maisura return 1550 + Md Rahat 3200 = 59089 - Maisura return 1550 = 57539."
   },
   "today": {
-    "date": "2026-12-07",
-    "orders": 4,
-    "total": 13090,
-    "note": "Product total (delivery chara): Ina Chakma 8490 (Isaknox Mela Care For All Clean Solution 100ml 4990 + Tonymoly Gimiya Whitening Cream 50ml 3500) + Md Nur E Alam Rahul 1450 (Beauty of Joseon Relief Sun Rice + Niacinamide 50ml) + Tuma Akter 1900 (Medicube AGE-R Glutathione Glow Capsule Cream 50ml) + kamrun nahar 1250 (The Face Shop Rich Hand V Hand & Foot Total Treatment 120ml)"
+    "date": "2026-12-08",
+    "orders": 1,
+    "total": 3200,
+    "note": "Product total (delivery chara): Md Rahat 3200 (Nature Skin Jeju Green Tea Cica Hydrating Facial Foam 152ml 800 + Axis-Y Dark Spot Correcting Glow Serum 50ml 1200 + Iunik Centella Calming Daily Sunscreen 60ml 1200)"
   },
   "last7days": [
     {
@@ -6360,6 +6360,34 @@
     }
   ],
   "recent_orders": [
+    {
+      "date": "2026-12-08",
+      "customer": "Md Rahat",
+      "phone": "01796510350",
+      "city": "Mymensingh",
+      "items": [
+        {
+          "product": "Nature Skin Jeju Green Tea Cica Hydrating Facial Foam 152ml",
+          "price": 800,
+          "qty": 1,
+          "total": 800
+        },
+        {
+          "product": "Axis-Y Dark Spot Correcting Glow Serum 50ml",
+          "price": 1200,
+          "qty": 1,
+          "total": 1200
+        },
+        {
+          "product": "Iunik Centella Calming Daily Sunscreen 60ml",
+          "price": 1200,
+          "qty": 1,
+          "total": 1200
+        }
+      ],
+      "shop": "KSS",
+      "total": 3200
+    },
     {
       "date": "2026-12-07",
       "customer": "kamrun nahar",
@@ -6883,22 +6911,6 @@
       ],
       "shop": "KSS",
       "total": 1700
-    },
-    {
-      "date": "2026-11-29",
-      "customer": "Milka Rema",
-      "phone": "01924845015",
-      "city": "129/4, Bondhon Tower, Road No. 2, Circuit House Lane, Rangpur.",
-      "items": [
-        {
-          "product": "Medicube PDRN Pink Niacinamide Milky Toner 150ml",
-          "price": 1850,
-          "qty": 1,
-          "total": 1850
-        }
-      ],
-      "shop": "KSS",
-      "total": 1850
     }
   ],
   "expiry": {
@@ -7258,11 +7270,18 @@
         "lb": 0,
         "total": 13090,
         "orders": 4
+      },
+      {
+        "date": "2026-12-08",
+        "kss": 3200,
+        "lb": 0,
+        "total": 3200,
+        "orders": 1
       }
     ],
-    "total_income": 572976,
+    "total_income": 576176,
     "total_expense": 0,
-    "net": 572976
+    "net": 576176
   },
   "loyalty": {
     "rule": "1 order = 1 stamp (phone diye), 5 order-e VIP free delivery, 10 stamp-e gift box"
