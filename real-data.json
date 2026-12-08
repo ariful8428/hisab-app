@@ -2351,7 +2351,7 @@
         "name": "I'm From Rice Toner 150ml",
         "sale": 1500.0,
         "opening": 33.0,
-        "current": 23.0,
+        "current": 22.0,
         "expiry": "Old Version; Exp: 08-08-27"
       },
       {
@@ -3694,8 +3694,8 @@
     "count": 461,
     "out": 44,
     "low": 261,
-    "total_current": 2282,
-    "stock_value": 2641823
+    "total_current": 2281,
+    "stock_value": 2640323
   },
   "lovebirds": {
     "products": [
@@ -6308,19 +6308,19 @@
     "note": "Product total (delivery charge chara). KSS November sell sheet-e 136 order / 370,827 (Sanjida return 3400, Nov 30, shoho) - DSR theke 6 order beshi (lag/return row); app DSR number dekhabe. NOTE: app-er November kss_sales (371,277) sheet-er 370,827 theke 450 beshi - ager thekei gap chilo."
   },
   "december": {
-    "kss_orders": 27,
-    "kss_sales": 57539,
+    "kss_orders": 28,
+    "kss_sales": 59139,
     "lb_orders": 0,
     "lb_sales": 0,
-    "orders": 27,
-    "sales_total": 57539,
-    "note": "Product total (delivery charge chara). December: Rakib Hossain 1100 + Ariful's wife 0 Personal use + Shirin Akter Anne 2300 + Aysha Mouly 2050 + Farhana 500 + Sanu Islam 2900 + Toma 2300 + Maysha 3549 + Sultana Razia 1200 + Brishti 2850 + Naasheeta Hakim 1850 + Dalia Akter 850 + Esrat Jahan Ridhi 1650 + Mehrima Sultan 1400 + Samia Islam 1400 + Rupok 4000 + Jakia Sultana 2950 + Khadiza 1850 + Abeda Sultana 1800 + Daigy 2300 + Sabrina 1800 + Mousumi Rahman 2200 + Ina Chakma 8490 + Md Nur E Alam Rahul 1450 + Tuma Akter 1900 + kamrun nahar 1250 = 55889 - Maisura return 1550 + Md Rahat 3200 = 59089 - Maisura return 1550 = 57539."
+    "orders": 28,
+    "sales_total": 59139,
+    "note": "Product total (delivery charge chara). December: Rakib Hossain 1100 + Ariful's wife 0 Personal use + Shirin Akter Anne 2300 + Aysha Mouly 2050 + Farhana 500 + Sanu Islam 2900 + Toma 2300 + Maysha 3549 + Sultana Razia 1200 + Brishti 2850 + Naasheeta Hakim 1850 + Dalia Akter 850 + Esrat Jahan Ridhi 1650 + Mehrima Sultan 1400 + Samia Islam 1400 + Rupok 4000 + Jakia Sultana 2950 + Khadiza 1850 + Abeda Sultana 1800 + Daigy 2300 + Sabrina 1800 + Mousumi Rahman 2200 + Ina Chakma 8490 + Md Nur E Alam Rahul 1450 + Tuma Akter 1900 + kamrun nahar 1250 = 55889 - Maisura return 1550 + Md Rahat 3200 = 59089 + Smriti Hasan 1600 = 60689 - Maisura return 1550 = 59139."
   },
   "today": {
     "date": "2026-12-08",
-    "orders": 1,
-    "total": 3200,
-    "note": "Product total (delivery chara): Md Rahat 3200 (Nature Skin Jeju Green Tea Cica Hydrating Facial Foam 152ml 800 + Axis-Y Dark Spot Correcting Glow Serum 50ml 1200 + Iunik Centella Calming Daily Sunscreen 60ml 1200)"
+    "orders": 2,
+    "total": 4800,
+    "note": "Product total (delivery chara): Md Rahat 3200 (Nature Skin Jeju Green Tea Cica Hydrating Facial Foam 152ml 800 + Axis-Y Dark Spot Correcting Glow Serum 50ml 1200 + Iunik Centella Calming Daily Sunscreen 60ml 1200) + Smriti Hasan 1600 (I'm From Rice Toner 150ml 1600)"
   },
   "last7days": [
     {
@@ -6360,6 +6360,22 @@
     }
   ],
   "recent_orders": [
+    {
+      "date": "2026-12-08",
+      "customer": "Smriti Hasan",
+      "phone": "01749074340",
+      "city": "Dhaka",
+      "items": [
+        {
+          "product": "I'm From Rice Toner 150ml",
+          "price": 1600,
+          "qty": 1,
+          "total": 1600
+        }
+      ],
+      "shop": "KSS",
+      "total": 1600
+    },
     {
       "date": "2026-12-08",
       "customer": "Md Rahat",
@@ -6895,22 +6911,6 @@
       ],
       "shop": "KSS",
       "total": 6400
-    },
-    {
-      "date": "2026-11-29",
-      "customer": "Ashia Mahmud",
-      "phone": "01726176837",
-      "city": "House 213, Road 2, Baridhara DOHS, Dhaka",
-      "items": [
-        {
-          "product": "Holidays Premium Quality Collagen White 500mg",
-          "price": 1700,
-          "qty": 1,
-          "total": 1700
-        }
-      ],
-      "shop": "KSS",
-      "total": 1700
     }
   ],
   "expiry": {
@@ -7273,15 +7273,15 @@
       },
       {
         "date": "2026-12-08",
-        "kss": 3200,
+        "kss": 4800,
         "lb": 0,
-        "total": 3200,
-        "orders": 1
+        "total": 4800,
+        "orders": 2
       }
     ],
-    "total_income": 576176,
+    "total_income": 577776,
     "total_expense": 0,
-    "net": 576176
+    "net": 577776
   },
   "loyalty": {
     "rule": "1 order = 1 stamp (phone diye), 5 order-e VIP free delivery, 10 stamp-e gift box"
