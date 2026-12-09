@@ -1799,7 +1799,7 @@
         "name": "Cosrx The Alpha Arbutin 2 Discoloration Care Serum 50ml",
         "sale": 2100.0,
         "opening": 7.0,
-        "current": 7.0,
+        "current": 6.0,
         "expiry": "Exp: 08-28"
       },
       {
@@ -2191,7 +2191,7 @@
         "name": "Carenel Anti Melasma Cica Cream 40ml",
         "sale": 1100.0,
         "opening": 35.0,
-        "current": 32.0,
+        "current": 31.0,
         "expiry": "Exp: 25-3-29"
       },
       {
@@ -3031,7 +3031,7 @@
         "name": "SKIN1004 Centella Hyalu-Cica Water-Fit Sun Serum 50ml",
         "sale": 1350.0,
         "opening": 6.0,
-        "current": 3.0,
+        "current": 2.0,
         "expiry": "Exp: 24-5-29 (5 pcs) + 2 pcs leftover singles from broken twin-pack sets (Zakiya 8-11-26 + 10-11-26)"
       },
       {
@@ -3694,8 +3694,8 @@
     "count": 461,
     "out": 44,
     "low": 261,
-    "total_current": 2281,
-    "stock_value": 2640323
+    "total_current": 2278,
+    "stock_value": 2635773
   },
   "lovebirds": {
     "products": [
@@ -6308,19 +6308,19 @@
     "note": "Product total (delivery charge chara). KSS November sell sheet-e 136 order / 370,827 (Sanjida return 3400, Nov 30, shoho) - DSR theke 6 order beshi (lag/return row); app DSR number dekhabe. NOTE: app-er November kss_sales (371,277) sheet-er 370,827 theke 450 beshi - ager thekei gap chilo."
   },
   "december": {
-    "kss_orders": 28,
-    "kss_sales": 59139,
+    "kss_orders": 29,
+    "kss_sales": 63689,
     "lb_orders": 0,
     "lb_sales": 0,
-    "orders": 28,
-    "sales_total": 59139,
-    "note": "Product total (delivery charge chara). December: Rakib Hossain 1100 + Ariful's wife 0 Personal use + Shirin Akter Anne 2300 + Aysha Mouly 2050 + Farhana 500 + Sanu Islam 2900 + Toma 2300 + Maysha 3549 + Sultana Razia 1200 + Brishti 2850 + Naasheeta Hakim 1850 + Dalia Akter 850 + Esrat Jahan Ridhi 1650 + Mehrima Sultan 1400 + Samia Islam 1400 + Rupok 4000 + Jakia Sultana 2950 + Khadiza 1850 + Abeda Sultana 1800 + Daigy 2300 + Sabrina 1800 + Mousumi Rahman 2200 + Ina Chakma 8490 + Md Nur E Alam Rahul 1450 + Tuma Akter 1900 + kamrun nahar 1250 = 55889 - Maisura return 1550 + Md Rahat 3200 = 59089 + Smriti Hasan 1600 = 60689 - Maisura return 1550 = 59139."
+    "orders": 29,
+    "sales_total": 63689,
+    "note": "Product total (delivery charge chara). December: Rakib Hossain 1100 + Ariful's wife 0 Personal use + Shirin Akter Anne 2300 + Aysha Mouly 2050 + Farhana 500 + Sanu Islam 2900 + Toma 2300 + Maysha 3549 + Sultana Razia 1200 + Brishti 2850 + Naasheeta Hakim 1850 + Dalia Akter 850 + Esrat Jahan Ridhi 1650 + Mehrima Sultan 1400 + Samia Islam 1400 + Rupok 4000 + Jakia Sultana 2950 + Khadiza 1850 + Abeda Sultana 1800 + Daigy 2300 + Sabrina 1800 + Mousumi Rahman 2200 + Ina Chakma 8490 + Md Nur E Alam Rahul 1450 + Tuma Akter 1900 + kamrun nahar 1250 = 55889 - Maisura return 1550 + Md Rahat 3200 = 59089 + Smriti Hasan 1600 = 60689 - Maisura return 1550 = 59139. + TOHOMINA Trishna 4550 = 63689."
   },
   "today": {
-    "date": "2026-12-08",
-    "orders": 2,
-    "total": 4800,
-    "note": "Product total (delivery chara): Md Rahat 3200 (Nature Skin Jeju Green Tea Cica Hydrating Facial Foam 152ml 800 + Axis-Y Dark Spot Correcting Glow Serum 50ml 1200 + Iunik Centella Calming Daily Sunscreen 60ml 1200) + Smriti Hasan 1600 (I'm From Rice Toner 150ml 1600)"
+    "date": "2026-12-09",
+    "orders": 1,
+    "total": 4550,
+    "note": "Product total (delivery chara): TOHOMINA Trishna 4550 (Cosrx The Alpha Arbutin 2 Discoloration Care Serum 50ml 2100 + Carenel Anti Melasma Cica Cream 40ml 1100 + SKIN1004 Centella Hyalu-Cica Water-Fit Sun Serum 50ml 1350)"
   },
   "last7days": [
     {
@@ -6360,6 +6360,34 @@
     }
   ],
   "recent_orders": [
+    {
+      "date": "2026-12-09",
+      "customer": "TOHOMINA Trishna",
+      "phone": "01916055702",
+      "city": "Jashore",
+      "items": [
+        {
+          "product": "Cosrx The Alpha Arbutin 2 Discoloration Care Serum 50ml",
+          "price": 2100,
+          "qty": 1,
+          "total": 2100
+        },
+        {
+          "product": "Carenel Anti Melasma Cica Cream 40ml",
+          "price": 1100,
+          "qty": 1,
+          "total": 1100
+        },
+        {
+          "product": "SKIN1004 Centella Hyalu-Cica Water-Fit Sun Serum 50ml",
+          "price": 1350,
+          "qty": 1,
+          "total": 1350
+        }
+      ],
+      "shop": "KSS",
+      "total": 4550
+    },
     {
       "date": "2026-12-08",
       "customer": "Smriti Hasan",
@@ -6871,46 +6899,6 @@
       ],
       "shop": "KSS",
       "total": 850
-    },
-    {
-      "date": "2026-11-29",
-      "customer": "Afroza Parvin",
-      "phone": "01712272598",
-      "city": "House 5A, Road 5, Block I, Banani, Dhaka",
-      "items": [
-        {
-          "product": "The Face Shop Rice Water Bright Cleansing Foam 150ml",
-          "price": 750,
-          "qty": 1,
-          "total": 750
-        },
-        {
-          "product": "Beauty of Joseon Relief Sun  Rice + Niacinamide 50ml",
-          "price": 1450,
-          "qty": 1,
-          "total": 1450
-        },
-        {
-          "product": "The Face Shop Rice Ceramide Moisturizer Cream 50ml",
-          "price": 1200,
-          "qty": 1,
-          "total": 1200
-        },
-        {
-          "product": "I'm From Rice Toner 30ml",
-          "price": 800,
-          "qty": 1,
-          "total": 800
-        },
-        {
-          "product": "Medicube TXA Niacinamide Capsule Cream",
-          "price": 2200,
-          "qty": 1,
-          "total": 2200
-        }
-      ],
-      "shop": "KSS",
-      "total": 6400
     }
   ],
   "expiry": {
@@ -7277,11 +7265,18 @@
         "lb": 0,
         "total": 4800,
         "orders": 2
+      },
+      {
+        "date": "2026-12-09",
+        "kss": 4550,
+        "lb": 0,
+        "total": 4550,
+        "orders": 1
       }
     ],
-    "total_income": 577776,
+    "total_income": 582326,
     "total_expense": 0,
-    "net": 577776
+    "net": 582326
   },
   "loyalty": {
     "rule": "1 order = 1 stamp (phone diye), 5 order-e VIP free delivery, 10 stamp-e gift box"
