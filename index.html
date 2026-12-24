@@ -490,7 +490,7 @@
         </div>
         <div class="alert ok">
           <span class="dot"></span>
-          <p><strong>ফ্রি ডেলিভারি অফার চলছে:</strong> ৳3,000+ অর্ডারে ডেলিভারি সম্পূর্ণ ফ্রি · ৳5,000+ অর্ডারে ফ্রি শিট মাস্ক উপহার · Medicube TXA Capsule Cream থাকলেই ডেলিভারি ফ্রি।</p>
+          <p><strong>ফ্রি ডেলিভারি অফার চলছে:</strong> ৳5,000+ অর্ডারে ফ্রি শিট মাস্ক উপহার · Medicube TXA Capsule Cream থাকলেই ডেলিভারি ফ্রি।</p>
         </div>
         </div>
 
@@ -627,7 +627,7 @@
               <button type="submit" class="btn">বিক্রি যোগ করুন — স্টক অটো কমবে</button>
             </div>
           </form>
-          <p class="muted" style="margin-top:10px">নিয়ম: অর্ডার ৳3,000+ হলে বা Medicube TXA Capsule Cream থাকলে ডেলিভারি ফ্রি বেছে নিন। ৳5,000+ হলে পার্সেলে ফ্রি শিট মাস্ক দিতে ভুলবেন না।</p>
+          <p class="muted" style="margin-top:10px">নিয়ম: Medicube TXA Capsule Cream থাকলে ডেলিভারি ফ্রি বেছে নিন। ৳5,000+ হলে পার্সেলে ফ্রি শিট মাস্ক দিতে ভুলবেন না।</p>
         </div>
         </div>
 <div class="fblock" id="fb-stock-table">
@@ -781,7 +781,6 @@
           <h3 class="sub" style="margin-top:0">ডেলিভারির নিয়ম</h3>
           <ul class="rules">
             <li>ঢাকার ভিতরে ডেলিভারি চার্জ <strong>৳80</strong>, ঢাকার বাইরে <strong>৳130</strong> (খুচরা)।</li>
-            <li>অর্ডার <strong>৳3,000+</strong> হলে ডেলিভারি চার্জ সম্পূর্ণ ফ্রি।</li>
             <li>অর্ডার <strong>৳5,000+</strong> হলে ফ্রি শিট মাস্ক উপহার — পার্সেলে অবশ্যই দিতে হবে।</li>
             <li>অর্ডারে <strong>Medicube TXA Capsule Cream</strong> থাকলেই ডেলিভারি ফ্রি।</li>
             <li>পাইকারি (koreasourcebd.com) ডেলিভারি সারা দেশে ফ্ল্যাট <strong>৳150</strong>।</li>
@@ -3558,7 +3557,6 @@
         var allNames = out.products.map(function(p){ return p.name; }).join(' ');
         if (/txa/i.test(allNames) && /capsule\s*cream/i.test(allNames)) out.markers.push('TXA Capsule Cream — ডেলিভারি ফ্রি অফার');
         var base = out.productTotal != null ? out.productTotal : out.cod;
-        if (base != null && base >= 3000) out.markers.push('3000+ অর্ডার — ডেলিভারি ফ্রি অফার যাচাই করুন');
         if (base != null && base >= 5000) out.markers.push('5000+ অর্ডার — ফ্রি শিট মাস্ক গিফট প্যাক করতে হবে');
         return out;
       }
