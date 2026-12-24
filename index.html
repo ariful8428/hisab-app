@@ -3224,25 +3224,28 @@
       }
       function ordClean(s){ return String(s||'').replace(/^[^A-Za-z0-9\u0980-\u09FF]+|[\s|]+$/g,'').trim(); }
       function ordIsGreeting(s){
-        return /(ইনশাআল্লাহ|ধন্যবাদ|পেয়েছি|ঘণ্টার মধ্যে|অর্ডারটি কনফার্ম|অর্ডার কনফার্মেশন|বুক করা হচ্ছে|ডেলিভারি পেয়ে যাবেন|ডেলিভারি হয়)/.test(String(s||''));
+        return /(ইনশাআল্লাহ|ধন্যবাদ|পেয়েছি|ঘণ্টার মধ্যে|অর্ডারটি কনফার্ম|অর্ডার কনফার্মেশন|বুক করা হচ্ছে|ডেলিভারি পেয়ে যাবেন|ডেলিভারি হয়|হাতে পেয়ে|হাতে পেয়ে|ছবি শেয়ার|ছবি শেয়ার|সাধারণত|অনুগ্রহ করে|ডেলিভারিম্যানের সামনে|ডেলিভারি ম্যানের সামনে|ডেলিভারিম্যানের|কর্মদিবস|কার্যদিবস|টিম শীঘ্রই|কলটি রিসিভ|ফোনটা কাছে|check করে|পেমেন্ট করবেন|পেমেন্ট সম্পন্ন|টাকা দেবেন|পৌঁছে যাবে|সম্পন্ন করা হবে|সম্পন্ন হবে|যোগাযোগ করে|নিশ্চিত করবে|সাজানো হবে|শেয়ার করা হয়েছে|পাঠানো হয়েছে|একই পার্সেলে|ডেলিভারি পেতে|নোট করে রাখা|ফোন নাম্বার চেঞ্জ|ঠিকানাটা পেয়ে|ঠিকানাটা একটু|বিস্তারিত দিলে|প্রিয় গ্রাহক|সফলভাবে গ্রহণ|প্রক্রিয়াধীন)/i.test(String(s||''));
       }
       var ORD_LABELS = [
-        ['price', /^(প্রোডাক্টের\s*মোট(?:\s*মূল্য)?|পণ্যের\s*মোট(?:\s*মূল্য)?|প্রোডাক্ট\s*মোট|পণ্য\s*মোট|মোট\s*মূল্য|product\s*total|subtotal|দাম|মূল্য|price|amount|পণ্যের\s*দাম)(?=[\s:：\-–—=]|$)/i],
-        ['name', /^(নাম|ক্রেতা|কাস্টমার|customer(?:\s*name)?|name|nam)(?=[\s:：\-–—=]|$)/i],
-        ['phone', /^(মোবাইল|ফোন|নম্বর|নাম্বার|phone|mobile|number|contact|phn|mob)(?=[\s:：\-–—=]|$)/i],
-        ['address', /^(ডেলিভারি\s*ঠিকানা|ঠিকানা|address|thikana|addr|location|এলাকা)(?=[\s:：\-–—=]|$)/i],
-        ['product', /^(পণ্য|প্রোডাক্ট|product(?:\s*details?)?|products|item|items|order|অর্ডার|ponno)(?=[\s:：\-–—=]|$)/i],
-        ['delivery', /^(ডেলিভারি(?:\s*চার্জ)?|delivery(?:\s*charge)?|charge|dc|courier)(?=[\s:：\-–—=]|$)/i],
-        ['cod', /^(cod|ক্যাশ\s*অন|মোট|সর্বমোট|total|grand\s*total|collect|পরিশোধ|bill|বিল)(?=[\s:：\-–—=]|$)/i],
-        ['qty', /^(পরিমাণ|qty|quantity|pcs|পিস)(?=[\s:：\-–—=]|$)/i],
-        ['note', /^(পেমেন্ট|payment|নোট|note|memo|মেমো|remark)(?=[\s:：\-–—=]|$)/i]
+        ['price', /^(প্রোডাক্টের\s*মোট(?:\s*মূল্য)?|পণ্যের\s*মোট(?:\s*মূল্য)?|প্রোডাক্ট\s*মোট|পণ্য\s*মোট|product\s*total|subtotal|পণ্যের\s*দাম)(?=[\s:：ঃ\-–—=]|$)/i],
+        ['discount', /^(ডিসকাউন্ট|discount|ছাড়)(?=[\s:：ঃ\-–—=]|$)/i],
+        ['advance', /^(advance|অগ্রিম|বায়না|বুকিং\s*মানি)(?=[\s:：ঃ\-–—=]|$)/i],
+        ['name', /^(full\s*name|customer\s*name|নাম|ক্রেতা|কাস্টমার|customer|name|nam)(?=[\s:：ঃ\-–—=]|$)/i],
+        ['phone', /^(মোবাইল\s*(?:নম্বর|নাম্বার|নং)?|ফোন|নম্বর|নাম্বার|phone|mobile|number|contact|phn|mob)(?=[\s:：ঃ\-–—=]|$)/i],
+        ['address', /^(full\s*address|ডেলিভারি\s*ঠিকানা|ঠিকানা|address|thikana|addr|location|এলাকা)(?=[\s:：ঃ\-–—=]|$)/i],
+        ['addradd', /^(গ্রাম|থানা|জেলা|ইউনিয়ন|ইউনিয়ন|district|upazila|thana|zilla)(?=[\s:：ঃ\-–—=]|$)/i],
+        ['product', /^(অর্ডার\s*(?:বিস্তারিত|ডিটেইলস|details?)|আপনার\s*অর্ডার|পণ্য|প্রোডাক্ট|product(?:\s*details?)?|products|item|items|order|অর্ডার|ponno)(?=[\s:：ঃ\-–—=]|$)/i],
+        ['delivery', /^(ডেলিভারি(?:\s*চার্জ)?|delivery(?:\s*charge)?|charge|dc|courier)(?=[\s:：ঃ\-–—=]|$)/i],
+        ['cod', /^(ডেলিভারিসহ\s*সর্বমোট|সর্বমোট|মোট\s*মূল্য|cod|ক্যাশ\s*অন|মোট|total|totak|grand\s*total|collect|পরিশোধ|bill|বিল)(?=[\s:：ঃ\-–—=]|$)/i],
+        ['qty', /^(পরিমাণ|qty|quantity|pcs|পিস)(?=[\s:：ঃ\-–—=]|$)/i],
+        ['note', /^(পেমেন্ট|payment|নোট|note|memo|মেমো|remark)(?=[\s:：ঃ\-–—=]|$)/i]
       ];
       function ordLabelOf(line){
-        var t = ordClean(line).replace(/^[\d০-৯]+[.)]\s*/,'');
+        var t = ordClean(line).replace(/\*/g,'').replace(/^[\d০-৯]+[.)]\s*/,'').trim();
         for (var i=0;i<ORD_LABELS.length;i++){
           var m = t.match(ORD_LABELS[i][1]);
           if (m){
-            var rest = t.slice(m[0].length).replace(/^[\s:：\-–—=]+/,'').trim();
+            var rest = t.slice(m[0].length).replace(/^[\s:：ঃ\-–—=]+/,'').trim();
             return { key: ORD_LABELS[i][0], value: rest };
           }
         }
@@ -3252,17 +3255,24 @@
         var line = ordClean(ordBnDigits(raw)).replace(/^[\d]+[.)]\s*/,'').replace(/^[-•*]\s*/,'');
         if (!line) return null;
         var qty = 1, price = null, name = line;
-        var pm = name.match(/(?:অফার\s*)?(?:প্রাইস|মূল্য|দাম|offer\s*price|price)\s*[:\-–—]?\s*(?:৳|tk\.?|taka|টাকা)?\s*([\d,]{2,})\s*(?:৳|tk\.?|taka|টাকা)?\s*$/i) ||
-                 name.match(/(?:=|-|–|—|:)\s*(?:৳|tk\.?|taka|টাকা)?\s*([\d,]{3,})\s*(?:৳|tk\.?|taka|টাকা)?\s*$/i) ||
-                 name.match(/\s(?:৳|tk\.?)\s*([\d,]{2,})\s*$/i) ||
-                 name.match(/\s([\d,]{2,})\s*(?:tk\.?|taka|টাকা)\s*$/i);
+        /* "– 550 × 2 পিস = 1100 টাকা" unit price x qty = line total */
+        var um = name.match(/[-–—]\s*([\d,]{2,})\s*(?:x|×)\s*(\d+)\s*(?:pcs|pc|টি|টা|পিস)?\s*=\s*(?:৳)?\s*([\d,]{2,})\s*(?:tk\.?|taka|টাকা)?\s*$/i);
+        if (um){ qty = parseInt(um[2],10) || 1; price = parseInt(um[3].replace(/,/g,''),10); name = ordClean(name.replace(um[0],' ')); }
+        var pm = price != null ? null :
+                 name.match(/(?:অফার\s*)?(?:প্রাইস|মূল্য|দাম|offer\s*price|price)\s*[:\-–—]?\s*(?:৳|tk\.?|taka|টাকা)?\s*([\d,]{2,})\s*(?:৳|tk\.?|taka|টাকা)?\s*(?:\([^)]*\))?\s*$/i) ||
+                 name.match(/(?:=|-|–|—|:)\s*(?:৳|tk\.?|taka|টাকা)?\s*([\d,]{3,})\s*(?:৳|tk\.?|taka|টাকা)?\s*(?:\([^)]*\))?\s*$/i) ||
+                 name.match(/\s(?:৳|tk\.?)\s*([\d,]{2,})\s*(?:\([^)]*\))?\s*$/i) ||
+                 name.match(/\s([\d,]{2,})\s*(?:tk\.?|taka|টাকা)\s*(?:\([^)]*\))?\s*$/i) ||
+                 name.match(/([\d,]{3,})(?:tk\.?|taka|টাকা)\s*$/i) ||
+                 name.match(/\s([\d,]{3,})\s*$/);
         if (pm){ price = parseInt(pm[1].replace(/,/g,''),10); name = ordClean(name.replace(pm[0],' ')); }
-        var qm = name.match(/(?:x|×|\*)\s*(\d+)\s*(?:pcs|pc|ta|ti|টি|টা|পিস)?\s*$/i) ||
+        var qm = name.match(/\(\s*(?:x|×)\s*(\d+)\s*\)\s*$/i) ||
+                 name.match(/(?:x|×|\*)\s*(\d+)\s*(?:pcs|pc|ta|ti|টি|টা|পিস)?\s*$/i) ||
                  name.match(/[-–—]\s*(\d+)\s*(?:pcs|pc|ta|ti|টি|টা|পিস)(?=[\s,]|$)/i) ||
                  name.match(/\b(\d+)\s*(?:pcs|pc|ta|ti|টি|টা|পিস)(?=[\s,]|$)/i) ||
                  name.match(/\bqty[:\s]*(\d+)\b/i);
         if (qm){ qty = parseInt(qm[1],10) || 1; name = ordClean(name.replace(qm[0],' ')); }
-        name = name.replace(/\s{2,}/g,' ').trim();
+        name = name.replace(/\s{2,}/g,' ').replace(/[\s\-–—:]+$/,'').trim();
         if (!name) return null;
         return { raw: raw, name: name, qty: qty, price: price };
       }
@@ -3298,32 +3308,84 @@
         return scored.slice(0,3);
       }
       function ordParseMsg(text, list){
-        var raw = String(text||'');
+        var raw = String(text||'').replace(/\[image:[^\]]*\]/g,' ');
         var norm = ordBnDigits(raw);
         var lines = norm.split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean);
         var out = { name:'', phone:'', address:'', products:[], delivery:null, deliveryFree:false,
-                    cod:null, productTotal:null, note:'', warnings:[], markers:[] };
+                    cod:null, productTotal:null, discount:null, advance:null, note:'', warnings:[], markers:[] };
         var phones = norm.replace(/[\s\-()]/g,'').match(/(?:\+?880|0)1[3-9]\d{8}/g) || [];
         phones = phones.map(function(p){ return p.replace(/^\+?880/,'0'); });
         phones = phones.filter(function(p,i){ return phones.indexOf(p) === i; });
         if (phones.length) out.phone = phones[0];
         if (phones.length > 1) out.warnings.push('একাধিক ফোন নম্বর পাওয়া গেছে: ' + phones.join(', ') + ' — কোনটা ঠিক দেখুন।');
-        var inProducts = false, addrExtra = [], seenProduct = false, preAddr = [];
+        var inProducts = false, addrExtra = [], seenProduct = false, preAddr = [], tail = [], pendingName = '';
+        function addProduct(seg){
+          var p = ordParseProductLine(seg);
+          if (p && /[A-Za-z]{3,}/.test(p.name)){ out.products.push(p); seenProduct = true; return true; }
+          return false;
+        }
+        function addProductLine(line){
+          /* several products on one line separated by • */
+          var parts = line.split('•').map(function(s){ return s.trim(); }).filter(Boolean);
+          if (parts.length > 1 && parts.filter(function(s){ return /\d{3,}/.test(s); }).length > 1){
+            var ok = false;
+            parts.forEach(function(s){ if (addProduct(s)) ok = true; });
+            return ok;
+          }
+          return addProduct(line);
+        }
         lines.forEach(function(line){
-          if (ordIsGreeting(line)) return;
+          var clean = ordClean(line).replace(/\*/g,'').trim();
+          /* combined: মোট 2199 + ডেলিভারি চার্জ 130 = 2329 */
+          var combo = clean.match(/মোট\s*(?:৳)?\s*([\d,]{3,})\s*\+\s*ডেলিভারি\s*চার্জ\s*(?:৳)?\s*([\d,]{2,})\s*=\s*(?:৳)?\s*([\d,]{3,})/);
+          if (combo){ out.productTotal = parseInt(combo[1].replace(/,/g,''),10);
+                      out.delivery = parseInt(combo[2].replace(/,/g,''),10);
+                      out.cod = parseInt(combo[3].replace(/,/g,''),10); inProducts = false; return; }
+          /* combined: ডেলিভারি চার্জ 130সহ সর্বমোট 1830 */
+          var combo2 = clean.match(/ডেলিভারি\s*চার্জ\s*(?:৳)?\s*([\d,]{2,})\s*সহ\s*সর্বমোট\s*(?:৳)?\s*([\d,]{3,})/);
+          if (combo2){ out.delivery = parseInt(combo2[1].replace(/,/g,''),10);
+                       out.cod = parseInt(combo2[2].replace(/,/g,''),10); inProducts = false; return; }
+          /* inline: নাম/ঠিকানা/মোবাইল: নাম: স্বপ্না খাতুন 01340500505 খেজুর বাগান... */
+          var inline1 = clean.match(/নাম\/ঠিকানা\/মোবাইল\s*[:ঃ]?\s*নাম\s*[:ঃ]\s*(.+?)\s+(?:\+?880)?(01[3-9]\d{8})\s+(.+)$/);
+          if (inline1){ out.name = ordClean(inline1[1]); out.address = ordClean(inline1[3]); return; }
+          /* inline: নাম: মুনিয়া, ফোন: 017..., ঠিকানা: ... */
+          var inline2 = clean.match(/নাম\s*[:ঃ]\s*(.+?),\s*(?:ফোন|মোবাইল)\s*[:ঃ]\s*(?:\+?880)?01[3-9]\d{8}\s*,\s*ঠিকানা\s*[:ঃ]\s*(.+)$/);
+          if (inline2){ out.name = ordClean(inline2[1]); out.address = ordClean(inline2[2]); return; }
+          if (ordIsGreeting(line)){
+            /* trailing Latin name after greeting sentence, e.g. "...রাখবেন Mira ahmed" */
+            var tn = clean.match(/([A-Z][a-z]+(?:\s+[A-Za-z]+){0,2})\s*$/);
+            if (!out.name && tn && !/Cash|Delivery|Product|Sale|Year|End/i.test(tn[1]) &&
+                /[\u0980-\u09FF]/.test(clean.slice(0, clean.length - tn[1].length))) out.name = tn[1];
+            return;
+          }
+          /* price-only line attaches to pending product name, e.g. "Year End Sale অফার প্রাইস ৳855" */
+          if (pendingName && /(?:অফার\s*)?প্রাইস|offer\s*price/i.test(clean) && /\d{3,}/.test(clean) &&
+              !/[A-Za-z]{4,}\s+[A-Za-z]{4,}\s+[A-Za-z]{4,}/.test(clean.replace(/Year End Sale|offer price/gi,''))){
+            var pv2 = ordAmount(clean.replace(/^.*?প্রাইস/i,''));
+            if (pv2 != null){ out.products.push({ raw: pendingName, name: pendingName, qty: 1, price: pv2 });
+                              seenProduct = true; pendingName = ''; return; }
+          }
           var lab = ordLabelOf(line);
           if (lab){
             inProducts = (lab.key === 'product'); if (lab.key === 'product') seenProduct = true;
             if (lab.key === 'name' && lab.value) out.name = ordClean(lab.value.split(/,\s*(?:phone|mobile|মোবাইল|ফোন)\b/i)[0]);
             else if (lab.key === 'address' && lab.value) out.address = lab.value;
+            else if (lab.key === 'addradd' && lab.value)
+              out.address = out.address ? out.address + ', ' + lab.value : lab.value;
             else if (lab.key === 'note' && lab.value && !/cash on delivery|^cod$/i.test(lab.value)) out.note = lab.value;
-            else if (lab.key === 'product' && lab.value){ var pp = ordParseProductLine(lab.value); if (pp) out.products.push(pp); }
+            else if (lab.key === 'product' && lab.value) addProductLine(lab.value);
             else if (lab.key === 'delivery'){
               if (/free|ফ্রি/i.test(lab.value)){ out.delivery = 0; out.deliveryFree = true; }
               else { var dv = ordAmount(lab.value); if (dv != null) out.delivery = dv; }
             }
-            else if (lab.key === 'cod'){ var cv = ordAmount(lab.value); if (cv != null) out.cod = cv; }
+            else if (lab.key === 'cod'){
+              var cv = ordAmount(lab.value); if (cv != null) out.cod = cv;
+              var dIn = lab.value.match(/ডেলিভারি\s*(?:৳)?\s*([\d,]{2,})/);
+              if (dIn && out.delivery == null) out.delivery = parseInt(dIn[1].replace(/,/g,''),10);
+            }
             else if (lab.key === 'price'){ var pv = ordAmount(lab.value); if (pv != null) out.productTotal = pv; }
+            else if (lab.key === 'discount'){ var xv = ordAmount(lab.value); if (xv != null) out.discount = xv; }
+            else if (lab.key === 'advance'){ var av = ordAmount(lab.value); if (av != null) out.advance = av; }
             else if (lab.key === 'qty' && out.products.length) out.products[out.products.length-1].qty = ordAmount(lab.value) || 1;
             return;
           }
@@ -3335,11 +3397,18 @@
             inProducts = false; return;
           }
           if (inProducts){
-            if (/^(cod|মোট|সর্বমোট|total|ডেলিভারি|delivery)/i.test(ordClean(line))){ inProducts = false; }
-            else { var p2 = ordParseProductLine(line); if (p2){ out.products.push(p2); return; } }
+            if (/^(cod|মোট|সর্বমোট|total|ডেলিভারি|delivery)/i.test(clean)){ inProducts = false; }
+            else if (addProductLine(line)) return;
           }
-          /* unlabeled product line: Latin name + price at end (— 1215 টাকা / অফার প্রাইস ৳810) */
-          if (/[A-Za-z]{3,}/.test(line) && /(টাকা|৳|\btk\b)/i.test(line) &&
+          /* product embedded in Bangla sentence: "... DABO Speed Whitening Ex Tone-Up Cream-এর অফার প্রাইস ৳1,035 ..." */
+          var emb = clean.match(/([A-Z][A-Za-z0-9&+%'.\- ]{8,}?)(?:-এর| এর)?\s*অফার\s*প্রাইস\s*(?:৳)?\s*([\d,]{3,})/);
+          if (emb && ordMatchProducts(emb[1], list).length){
+            out.products.push({ raw: line, name: ordClean(emb[1]), qty: 1,
+                                price: parseInt(emb[2].replace(/,/g,''),10) });
+            seenProduct = true; return;
+          }
+          /* unlabeled product line: Latin name + price (— 1215 টাকা / 1300Tk / bare 1215) */
+          if (/[A-Za-z]{3,}/.test(line) && /\d{3,}/.test(line) &&
               !/(সর্বমোট|মোট|ডেলিভারি|delivery|cod|ক্যাশ)/i.test(line)){
             var p3 = ordParseProductLine(line);
             if (p3 && p3.price != null && /[A-Za-z]{3,}/.test(p3.name) &&
@@ -3347,6 +3416,13 @@
               out.products.push(p3); seenProduct = true; return;
             }
           }
+          /* product name alone, price on next line */
+          if (/^[A-Za-z][A-Za-z0-9&+%'.\- ()]+$/.test(clean) && clean.split(/\s+/).length >= 3 &&
+              ordMatchProducts(clean, list).length && !out.address){
+            pendingName = clean; return;
+          }
+          /* phone-only line */
+          if (/^(?:phn|phone|mobile|মোবাইল|ফোন)?\s*[:\-]?\s*(?:\+?880)?01[3-9]\d{8}$/i.test(clean.replace(/[\s\-()]/g,''))) return;
           /* unlabeled address with phone inside, e.g. Level: 09, House: 109, ..., phn:019... */
           if (/(?:phn|phone|mobile|মোবাইল|ফোন)\s*[:\-]?\s*(?:\+?880|0)1[3-9]\d{8}/i.test(line.replace(/[\s\-()]/g,'')) ||
               (/,/.test(line) && /(?:\+?880|0)1[3-9]\d{8}/.test(line.replace(/[\s\-()]/g,'')))){
@@ -3354,37 +3430,48 @@
             if (addrPart && !out.address) out.address = addrPart;
             return;
           }
-          if (!seenProduct && !out.address && line !== out.name &&
+          if (!seenProduct && !out.address && clean !== out.name &&
               !/01[3-9]\d{8}/.test(line.replace(/[\s\-]/g,'')) &&
-              !/(cod|tk|টাকা|৳)/i.test(line) && line.length > 3){ preAddr.push(ordClean(line)); return; }
+              !/(cod|tk|টাকা|৳)/i.test(line) && clean.length > 3){ preAddr.push(clean); return; }
+          /* trailing unlabeled block (name/address lines after totals) */
+          if (seenProduct && !/01[3-9]\d{8}/.test(line.replace(/[\s\-]/g,'')) &&
+              !/(cod|tk|টাকা|৳)/i.test(line) && clean.length > 2 && clean !== out.name){
+            tail.push(clean); return;
+          }
           if (out.address && !out.cod && !/01[3-9]\d{8}/.test(line.replace(/[\s\-]/g,'')) &&
-              !/^(cod|মোট|total|ডেলিভারি|delivery|পণ্য|product)/i.test(ordClean(line)) && line !== out.name){
-            addrExtra.push(ordClean(line));
+              !/^(cod|মোট|total|ডেলিভারি|delivery|পণ্য|product)/i.test(clean) && clean !== out.name){
+            addrExtra.push(clean);
           }
         });
+        if (pendingName && !out.products.some(function(p){ return p.name === pendingName; }))
+          out.products.push({ raw: pendingName, name: pendingName, qty: 1, price: null });
+        /* assign trailing block: short Latin/Bangla first line = name if name missing, rest = address */
+        tail = tail.filter(function(l){ return l !== out.name && l !== out.address; });
+        if (tail.length && !out.name && tail[0].split(/\s+/).length <= 4 &&
+            !/\d/.test(tail[0]) && !/,/.test(tail[0])) out.name = tail.shift();
+        if (tail.length && !out.address) out.address = tail.join(', ');
+        else if (tail.length && out.address && !out.cod) addrExtra = addrExtra.concat(tail);
         preAddr = preAddr.filter(function(l){ return l !== out.name; });
-        if (!out.address && preAddr.length) out.address = preAddr.join(', ');
+        if (!out.address && preAddr.length){
+          /* name may sit inside pre-address block (address lines, phone, name) */
+          var nameIdx = -1;
+          preAddr.forEach(function(l,i){
+            if (!out.name && /^[A-Za-z][A-Za-z .'-]{2,40}$/.test(l) && l.split(/\s+/).length <= 4) nameIdx = i;
+          });
+          if (nameIdx >= 0){ out.name = preAddr[nameIdx]; preAddr.splice(nameIdx,1); }
+          out.address = preAddr.join(', ');
+        }
         if (addrExtra.length && out.address) out.address += ', ' + addrExtra.join(', ');
         /* fallbacks: label-less msgs */
         if (!out.name && lines.length){
-          var first = lines[0];
-          if (!ordLabelOf(first) && !ordIsGreeting(first) && !/01[3-9]/.test(first.replace(/[\s\-]/g,'')) && first.length <= 40 &&
-              !/(cod|tk|টাকা|৳)/i.test(first)) out.name = ordClean(first);
-        }
-        if (!out.name && lines.length){
-          /* unlabeled name as last line, e.g. Nishat jahan after address+phone line */
-          var last = ordClean(lines[lines.length-1]);
+          var last = ordClean(lines[lines.length-1]).replace(/\*/g,'').trim();
           if (/^[A-Za-z][A-Za-z .'-]{2,40}$/.test(last) && last.split(/\s+/).length <= 4 &&
-              !ordLabelOf(last) && last !== out.address) out.name = last;
+              !ordLabelOf(last) && last !== out.address && !ordIsGreeting(last)) out.name = last;
         }
         if (out.address && out.name && out.address.slice(-(out.name.length + 2)) === ', ' + out.name)
           out.address = out.address.slice(0, -(out.name.length + 2));
         if (out.address && out.name && out.address.indexOf(out.name + ', ') === 0)
           out.address = out.address.slice(out.name.length + 2);
-        if (out.cod == null){
-          var cm = norm.match(/\bcod\b[^\d]{0,12}([\d,]{3,})/i) || norm.match(/([\d,]{3,})\s*(?:tk|টাকা)\b[^\n]*$/im);
-          if (cm) out.cod = parseInt(cm[1].replace(/,/g,''),10);
-        }
         if (out.delivery == null && /delivery\s*(?:charge)?\s*(?:free|ফ্রি)|ডেলিভারি\s*ফ্রি|free\s*delivery/i.test(norm)){
           out.delivery = 0; out.deliveryFree = true;
         }
@@ -3401,15 +3488,24 @@
           else if (p.matches[0].stock <= 3) out.warnings.push('কম স্টক (' + p.matches[0].stock + '): ' + p.matches[0].name);
         });
         if (out.productTotal == null && havePrice) out.productTotal = lineSum;
+        if (out.cod == null && out.productTotal != null && out.delivery != null){
+          out.cod = out.productTotal + out.delivery - (out.discount || 0) - (out.advance || 0);
+          out.warnings.push('COD লেখা ছিল না — পণ্য + ডেলিভারি ধরে হিসাব করা হয়েছে, যাচাই করুন।');
+        }
         if (!out.name) out.warnings.push('নাম পাওয়া যায়নি।');
         if (!out.phone) out.warnings.push('ফোন নম্বর পাওয়া যায়নি (01xxxxxxxxx)।');
         if (!out.address) out.warnings.push('ঠিকানা পাওয়া যায়নি।');
         if (!out.products.length) out.warnings.push('পণ্য পাওয়া যায়নি — "Product:" / "পণ্য:" লিখে দিলে ভালো বুঝবে।');
         if (out.cod == null) out.warnings.push('COD / মোট টাকা পাওয়া যায়নি।');
+        if (out.advance != null) out.markers.push('অগ্রিম দেওয়া: ৳' + out.advance + ' — COD থেকে বাদ দেওয়া হয়েছে কিনা যাচাই করুন');
+        if (out.discount != null) out.markers.push('ডিসকাউন্ট: ৳' + out.discount);
         if (out.cod != null && out.productTotal != null && out.delivery != null &&
-            out.productTotal + out.delivery !== out.cod){
+            out.productTotal + out.delivery - (out.discount || 0) - (out.advance || 0) !== out.cod){
           out.warnings.push('হিসাব মিলছে না: পণ্য ' + out.productTotal + ' + ডেলিভারি ' + out.delivery +
-                            ' = ' + (out.productTotal + out.delivery) + ', কিন্তু COD ' + out.cod + '।');
+                            (out.discount ? ' − ডিসকাউন্ট ' + out.discount : '') +
+                            (out.advance ? ' − অগ্রিম ' + out.advance : '') +
+                            ' = ' + (out.productTotal + out.delivery - (out.discount || 0) - (out.advance || 0)) +
+                            ', কিন্তু COD ' + out.cod + '।');
         }
         var allNames = out.products.map(function(p){ return p.name; }).join(' ');
         if (/txa/i.test(allNames) && /capsule\s*cream/i.test(allNames)) out.markers.push('TXA Capsule Cream — ডেলিভারি ফ্রি অফার');
