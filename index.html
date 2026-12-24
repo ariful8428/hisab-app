@@ -338,7 +338,7 @@
       .ord-label-btns .btn,.ord-q-item .btn,.ord-q-btns .btn{padding:6px 8px;font-size:13.5px;min-height:34px;border-radius:6px}
       .ord-q-item{gap:6px;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
       .ord-q-label{border:1px dashed #bbb;border-radius:6px;padding:8px 10px;font-size:14.5px;line-height:1.38}
-      .ord-q-btns{gap:6px;margin-top:10px}
+      .ord-q-btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
       #ord-print-area{display:none}
       @media print{
         @page{size:50mm 25mm;margin:0}
@@ -1031,7 +1031,7 @@
           <label class="f" for="ord-input">Order confirm msg এখানে paste করুন</label>
           <textarea id="ord-input" placeholder="Name: ...&#10;Phone: 01...&#10;Address: ...&#10;Product: ... x1 - ...tk&#10;Delivery charge: 80tk&#10;Cod: ...tk"></textarea>
           <div class="ord-btns">
-            <button type="button" class="btn" id="ord-parse-btn">Preview দেখুন</button>
+            <button type="button" class="btn" id="ord-parse-btn">Preview</button>
             <button type="button" class="btn ghost" id="ord-sample-btn">Sample</button>
             <button type="button" class="btn ghost" id="ord-clear-btn">মুছুন</button>
           </div>
@@ -3877,7 +3877,7 @@
                  '" aria-label="Label muche felun">✕</button></div>';
           });
           h += '<div class="ord-q-btns">' +
-               '<button type="button" class="btn" id="ord-q-pathao-all">Sob pickup dau</button>' +
+               '<button type="button" class="btn" id="ord-q-pathao-all">Sob pickup</button>' +
                '<button type="button" class="btn" id="ord-q-print">Print all (' + q.length + ')</button>' +
                '<button type="button" class="btn ghost" id="ord-q-copy">Copy all</button>' +
                '<button type="button" class="btn ghost" id="ord-q-clear">Clear all</button></div>' +
