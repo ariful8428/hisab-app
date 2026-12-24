@@ -3859,6 +3859,7 @@
                  (x.consignment ? '<div class="ord-q-date">Pathao: ' + ordEsc(x.consignment) + ' ✓</div>' : '') +
                  (x.pathaoError ? '<div class="ord-status err">' + ordEsc(x.pathaoError) + '</div>' : '') +
                  (x.candidates && x.candidates.length ?
+                   '<input type="search" class="ord-q-cand-search" data-ord-q-cand-search="' + i + '" placeholder="Area khujun..." autocomplete="off">' +
                    '<div class="ord-q-cands">' + x.candidates.map(function(c){
                      return '<button type="button" class="btn ghost ord-q-cand" data-ord-q-cand="' + i +
                             '" data-cand-id="' + ordEsc(c.id) + '">' + ordEsc(c.name) + '</button>';
@@ -3910,6 +3911,16 @@
             if (it.city_id) extra.city_id = it.city_id;
             if (it.zone_id) extra.zone_id = it.zone_id;
             ordPathaoPickup(i2, extra);
+          });
+        });
+        Array.prototype.forEach.call(box.querySelectorAll('[data-ord-q-cand-search]'), function(inp){
+          inp.addEventListener('input', function(){
+            var v = inp.value.toLowerCase();
+            var wrap = inp.nextElementSibling;
+            if (!wrap) return;
+            Array.prototype.forEach.call(wrap.querySelectorAll('button'), function(b){
+              b.style.display = b.textContent.toLowerCase().indexOf(v) >= 0 ? '' : 'none';
+            });
           });
         });
         var qpa = el('ord-q-pathao-all');
