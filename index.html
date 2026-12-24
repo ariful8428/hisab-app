@@ -3700,7 +3700,10 @@
         if (!ordLabelText(r)) return { added: false, count: ordLabelQueueLoad().length };
         var item = { name: ordBnDigits(r.name), phone: ordBnDigits(r.phone),
                      address: ordBnDigits(r.address), cod: Number(ordBnDigits(r.cod)),
-                     date: ordToday() };
+                     date: ordToday(),
+                     items: (r.products || []).map(function(p){
+                       return { name: (p.matches && p.matches[0] && p.matches[0].name) || p.name,
+                                qty: p.qty || 1 }; }) };
         var q = ordLabelQueueLoad();
         for (var i = 0; i < q.length; i++){
           if (String(q[i].phone) === item.phone && Number(q[i].cod) === item.cod &&
@@ -3744,6 +3747,48 @@
         setTimeout(cleanup, 3000);
         window.print();
       }
+      function ordCurrentUser(){
+        return (typeof currentUser !== 'undefined' && currentUser) || 'owner';
+      }
+      function ordPathaoPickup(i, extra, done){
+        var q = ordLabelQueueLoad(); var x = q[i];
+        if (!x || x.consignment){ if (done) done(); return; }
+        var token = '';
+        try { token = localStorage.getItem('ordAppToken') || ''; } catch(e){}
+        if (!token){ token = prompt('Entry code-ta bosan (ekbar-i):') || '';
+          try { localStorage.setItem('ordAppToken', token); } catch(e){} }
+        var qty = (x.items || []).reduce(function(s, p){ return s + (p.qty || 1); }, 0) || 1;
+        var payload = { token: token, user: ordCurrentUser(), action: 'pathao',
+          name: x.name, phone: x.phone, address: x.address, cod: x.cod, date: x.date,
+          item_quantity: qty,
+          item_description: (x.items || []).map(function(p){ return p.name + ' x' + (p.qty || 1); }).join(', ') };
+        if (extra) for (var k in extra) payload[k] = extra[k];
+        x.pathaoError = 'Pickup hocche...'; x.candidates = null;
+        ordLabelQueueSave(q); ordRenderLabelQueue();
+        fetch(ORD_BACKEND_URL, { method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload) })
+        .then(function(res){ return res.json(); })
+        .then(function(data){
+          var q2 = ordLabelQueueLoad(); var y = q2[i]; if (!y){ if (done) done(); return; }
+          if (data && data.ok){
+            y.consignment = data.consignment; y.pathaoError = ''; y.candidates = null;
+          } else if (data && data.needs){
+            y.needs = data.needs; y.candidates = data.candidates || [];
+            y.city_id = data.city_id || y.city_id; y.zone_id = data.zone_id || y.zone_id;
+            y.pathaoError = data.error || 'Area bachun:';
+          } else {
+            y.pathaoError = 'Pickup hoyni: ' + ((data && data.error) || 'unknown');
+            if (data && data.consignment) y.consignment = data.consignment;
+          }
+          ordLabelQueueSave(q2); ordRenderLabelQueue();
+          if (done) done();
+        })
+        .catch(function(err){
+          var q2 = ordLabelQueueLoad(); if (q2[i]){ q2[i].pathaoError = 'Network error — abar try korar age Pathao panel check korun, duplicate hote pare.'; ordLabelQueueSave(q2); ordRenderLabelQueue(); }
+          if (done) done();
+        });
+      }
       function ordRenderLabelQueue(){
         var box = el('ord-label-queue'); if (!box) return;
         var q = ordLabelQueueLoad();
@@ -3753,11 +3798,22 @@
         } else {
           q.forEach(function(x, i){
             h += '<div class="ord-q-item"><div class="ord-q-label">' + ordLabelBlockHtml(x) +
-                 (x.date ? '<div class="ord-q-date">' + ordEsc(x.date) + '</div>' : '') + '</div>' +
+                 (x.date ? '<div class="ord-q-date">' + ordEsc(x.date) + '</div>' : '') +
+                 (x.consignment ? '<div class="ord-q-date">Pathao: ' + ordEsc(x.consignment) + ' ✓</div>' : '') +
+                 (x.pathaoError ? '<div class="ord-status err">' + ordEsc(x.pathaoError) + '</div>' : '') +
+                 (x.candidates && x.candidates.length ?
+                   '<div class="ord-q-cands">' + x.candidates.map(function(c){
+                     return '<button type="button" class="btn ghost ord-q-cand" data-ord-q-cand="' + i +
+                            '" data-cand-id="' + ordEsc(c.id) + '">' + ordEsc(c.name) + '</button>';
+                   }).join('') + '</div>' : '') +
+                 '</div>' +
+                 (x.consignment ? '' :
+                   '<button type="button" class="btn ord-q-pathao" data-ord-q-pathao="' + i + '">Pathao pickup</button>') +
                  '<button type="button" class="btn ghost ord-q-remove" data-ord-q-remove="' + i +
                  '" aria-label="Label muche felun">✕</button></div>';
           });
           h += '<div class="ord-q-btns">' +
+               '<button type="button" class="btn" id="ord-q-pathao-all">Sob pickup dau</button>' +
                '<button type="button" class="btn" id="ord-q-print">Print all (' + q.length + ')</button>' +
                '<button type="button" class="btn ghost" id="ord-q-copy">Copy all</button>' +
                '<button type="button" class="btn ghost" id="ord-q-clear">Clear all</button></div>' +
@@ -3770,6 +3826,28 @@
             q2.splice(Number(b.getAttribute('data-ord-q-remove')), 1);
             ordLabelQueueSave(q2); ordRenderLabelQueue();
           });
+        });
+        Array.prototype.forEach.call(box.querySelectorAll('[data-ord-q-pathao]'), function(b){
+          b.addEventListener('click', function(){ ordPathaoPickup(Number(b.getAttribute('data-ord-q-pathao'))); });
+        });
+        Array.prototype.forEach.call(box.querySelectorAll('[data-ord-q-cand]'), function(b){
+          b.addEventListener('click', function(){
+            var i2 = Number(b.getAttribute('data-ord-q-cand'));
+            var q3 = ordLabelQueueLoad(); var it = q3[i2]; if (!it) return;
+            var extra = {}; extra[it.needs + '_id'] = Number(b.getAttribute('data-cand-id'));
+            if (it.city_id) extra.city_id = it.city_id;
+            if (it.zone_id) extra.zone_id = it.zone_id;
+            ordPathaoPickup(i2, extra);
+          });
+        });
+        var qpa = el('ord-q-pathao-all');
+        if (qpa) qpa.addEventListener('click', function(){
+          var idx = ordLabelQueueLoad().map(function(x, i){ return x.consignment ? -1 : i; })
+                                       .filter(function(i){ return i >= 0; });
+          (function next(n){
+            if (n >= idx.length) return;
+            ordPathaoPickup(idx[n], null, function(){ next(n + 1); });
+          })(0);
         });
         var qp = el('ord-q-print'), qc = el('ord-q-copy'), qcl = el('ord-q-clear');
         if (qp) qp.addEventListener('click', ordPrintAllLabels);
