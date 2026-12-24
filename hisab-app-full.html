@@ -1010,7 +1010,7 @@
         </div>
 <div class="fblock" id="fb-order">
         <h2 class="sec">Order — msg paste করে preview</h2>
-        <p class="ord-test" id="ord-mode-note">Test mode: শুধু preview দেখাবে। শিটে entry এখনো চালু হয়নি — backend setup হলে "Sheet-e entry dau" button চালু হবে।</p>
+        <p class="ord-test" id="ord-mode-note">Test mode: শুধু preview দেখাবে। শিটে entry এখনো চালু হয়নি — backend setup হলে "Sheet + Pathao entry dau" button চালু হবে।</p>
         <div class="card">
           <label class="f" for="ord-input">Order confirm msg এখানে paste করুন</label>
           <textarea id="ord-input" placeholder="Name: ...&#10;Phone: 01...&#10;Address: ...&#10;Product: ... x1 - ...tk&#10;Delivery charge: 80tk&#10;Cod: ...tk"></textarea>
@@ -3629,18 +3629,18 @@
           if (!token) return;
           try { localStorage.setItem('ordAppToken', token); } catch(e){}
         }
-        ordSubmitting = true; btn.disabled = true; btn.textContent = 'Entry hocche...';
-        st.textContent = ''; st.className = 'ord-status';
+        ordSubmitting = true; btn.disabled = true; btn.textContent = 'Sheet-e entry hocche...';
+        st.textContent = '1/2 Sheet-e entry hocche...'; st.className = 'ord-status';
         var payload = {
-          token: token, user: currentUser || '',
+          token: token, user: ordCurrentUser(),
           name: r.name, phone: r.phone, address: r.address,
           delivery: r.deliveryFree ? 0 : (r.delivery || 0), cod: r.cod,
           advance: r.advance || 0, discount: r.discount || 0,
           products: r.products.map(function(p){
             return { sheetName: p.matches[0].name, qty: p.qty, price: p.price }; })
         };
-        /* Apps Script backend: text/plain avoids CORS preflight (no OPTIONS).
-           ORD_BACKEND_URL = full /exec URL. Token/user ride in the JSON body. */
+        /* One click: sheet entry first, then Pathao pickup automatically.
+           Apps Script backend: text/plain avoids CORS preflight. */
         fetch(ORD_BACKEND_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -3648,28 +3648,75 @@
         }).then(function(res){
           return res.json().then(function(data){ return { status: res.status, data: data }; });
         }).then(function(out){
-          ordSubmitting = false;
           if (out.data && out.data.ok){
             ordSubmittedFor = el('ord-input').value;
-            btn.textContent = 'Entry hoye geche ✓';
-            st.className = 'ord-status ok';
             var qa = ordQueueAdd(r);
-            st.textContent = 'Sheet-e entry hoyeche ✓ COD ' + money(out.data.cod) +
-              (qa.added ? ' | Label list-e rakha hoyeche (' + qa.count + ') ✓'
+            var sheetMsg = 'Sheet-e entry hoyeche \u2713 COD ' + money(out.data.cod) +
+              (qa.added ? ' | Label list-e rakha hoyeche (' + qa.count + ') \u2713'
                         : qa.duplicate ? ' | Label list-e agei ache (' + qa.count + ')'
-                        : ' | Label rakha hoyni — naam/phone/thikana/COD purata nai.') +
+                        : ' | Label rakha hoyni \u2014 naam/phone/thikana/COD purata nai.') +
               (out.data.warnings && out.data.warnings.length
                 ? ' | Sotorkota: ' + out.data.warnings.join(' ') : '');
-          } else {
-            btn.disabled = false; btn.textContent = 'Sheet-e entry dau';
+            if (qa.index == null){
+              ordSubmitting = false;
+              btn.textContent = 'Sheet entry hoyeche \u2713';
+              st.className = 'ord-status err';
+              st.textContent = sheetMsg + ' | Pathao pickup hoyni \u2014 thikana nai.';
+              return;
+            }
+            var qItem = ordLabelQueueLoad()[qa.index];
+            if (qItem && qItem.consignment){
+              ordSubmitting = false;
+              btn.textContent = 'Sheet + Pathao hoye geche \u2713';
+              st.className = 'ord-status ok';
+              st.textContent = sheetMsg + ' | Pathao pickup agei deya: ' + qItem.consignment + ' \u2713';
+              return;
+            }
+            btn.textContent = 'Pathao pickup hocche...';
+            st.className = 'ord-status';
+            st.textContent = sheetMsg + ' | 2/2 Pathao pickup hocche...';
+            ordPathaoPickup(qa.index, null, function(pr){
+              ordSubmitting = false;
+              if (pr && pr.ok){
+                btn.textContent = 'Sheet + Pathao hoye geche \u2713';
+                st.className = 'ord-status ok';
+                st.textContent = sheetMsg + ' | Pathao pickup hoyeche \u2713 ' + (pr.consignment || '');
+              } else if (pr && pr.needs){
+                btn.textContent = 'Sheet hoyeche \u2014 Pathao area bachun';
+                st.className = 'ord-status err';
+                st.textContent = sheetMsg + ' | Pathao: ' + (pr.error || 'city/zone/area bachun') +
+                  ' Label list-e niche theke bachun \u2014 sheet entry abar hobe na.';
+              } else {
+                btn.textContent = 'Sheet hoyeche \u2014 Pathao baki';
+                st.className = 'ord-status err';
+                st.textContent = sheetMsg + ' | Pathao pickup hoyni: ' +
+                  ((pr && pr.error) || 'unknown') +
+                  ' Label list theke abar pickup dau \u2014 sheet entry abar hobe na.';
+              }
+            });
+          } else if (out.data && (out.data.duplicate || out.data.status === 409)){
+            ordSubmitting = false;
+            ordSubmittedFor = el('ord-input').value;
+            var qa2 = ordQueueAdd(r);
+            btn.textContent = 'Duplicate \u2014 label list theke pickup dau';
             st.className = 'ord-status err';
-            st.textContent = 'Entry hoyni: ' + ((out.data && out.data.error) || ('HTTP ' + out.status));
+            st.textContent = 'Sheet-e duplicate entry \u2014 notun entry hoyni. ' +
+              ((out.data && out.data.error) || '') +
+              (qa2.index != null
+                ? ' Label list-e ache (' + qa2.count + ') \u2014 Pathao pickup sekhan theke manual dau.'
+                : ' Label rakha hoyni \u2014 thikana nai, Pathao pickup-o hobe na.');
+          } else {
+            ordSubmitting = false;
+            btn.disabled = false; btn.textContent = 'Sheet + Pathao entry dau';
+            st.className = 'ord-status err';
+            st.textContent = 'Sheet entry hoyni: ' + ((out.data && out.data.error) || ('HTTP ' + out.status)) +
+              ' \u2014 Pathao pickup-o deya hoyni.';
             if (out.status === 401 || (out.data && out.data.status === 401)){ try { localStorage.removeItem('ordAppToken'); } catch(e){} }
           }
         }).catch(function(err){
-          ordSubmitting = false; btn.disabled = false; btn.textContent = 'Sheet-e entry dau';
+          ordSubmitting = false; btn.disabled = false; btn.textContent = 'Sheet + Pathao entry dau';
           st.className = 'ord-status err';
-          st.textContent = 'Entry hoyni (network): ' + err.message + ' — abar try korar age sheet check korun, duplicate hote pare.';
+          st.textContent = 'Sheet entry hoyni (network): ' + err.message + ' \u2014 abar try korar age sheet check korun, duplicate hote pare. Pathao pickup deya hoyni.';
         });
       }
       /* parcel label: Name / Phone / Address / Cod <amount>Tk, English digits.
@@ -3708,10 +3755,10 @@
         for (var i = 0; i < q.length; i++){
           if (String(q[i].phone) === item.phone && Number(q[i].cod) === item.cod &&
               q[i].date === item.date)
-            return { added: false, duplicate: true, count: q.length };
+            return { added: false, duplicate: true, count: q.length, index: i };
         }
         q.push(item); ordLabelQueueSave(q); ordRenderLabelQueue();
-        return { added: true, count: q.length };
+        return { added: true, count: q.length, index: q.length - 1 };
       }
       function ordCopyText(txt, done){
         if (navigator.clipboard && navigator.clipboard.writeText){
@@ -3752,7 +3799,7 @@
       }
       function ordPathaoPickup(i, extra, done){
         var q = ordLabelQueueLoad(); var x = q[i];
-        if (!x || x.consignment){ if (done) done(); return; }
+        if (!x || x.consignment){ if (done) done({ ok: !!x, consignment: x && x.consignment, already: true }); return; }
         var token = '';
         try { token = localStorage.getItem('ordAppToken') || ''; } catch(e){}
         if (!token){ token = prompt('Entry code-ta bosan (ekbar-i):') || '';
@@ -3770,7 +3817,7 @@
           body: JSON.stringify(payload) })
         .then(function(res){ return res.json(); })
         .then(function(data){
-          var q2 = ordLabelQueueLoad(); var y = q2[i]; if (!y){ if (done) done(); return; }
+          var q2 = ordLabelQueueLoad(); var y = q2[i]; if (!y){ if (done) done({ ok: false, error: 'Label list-e pawa jayni.' }); return; }
           if (data && data.ok){
             y.consignment = data.consignment; y.pathaoError = ''; y.candidates = null;
           } else if (data && data.needs){
@@ -3782,11 +3829,11 @@
             if (data && data.consignment) y.consignment = data.consignment;
           }
           ordLabelQueueSave(q2); ordRenderLabelQueue();
-          if (done) done();
+          if (done) done(data || { ok: false, error: 'unknown' });
         })
         .catch(function(err){
           var q2 = ordLabelQueueLoad(); if (q2[i]){ q2[i].pathaoError = 'Network error — abar try korar age Pathao panel check korun, duplicate hote pare.'; ordLabelQueueSave(q2); ordRenderLabelQueue(); }
-          if (done) done();
+          if (done) done({ ok: false, error: 'Network error — Pathao panel check korun.' });
         });
       }
       function ordRenderLabelQueue(){
@@ -3912,7 +3959,6 @@
                '<div class="ord-label-btns">' +
                '<button type="button" class="btn ghost" id="ord-label-copy">Copy label</button>' +
                '<button type="button" class="btn" id="ord-label-print">Print label</button></div>' +
-               '<button type="button" class="btn ghost ord-queue-add" id="ord-label-queue-add">Label queue-te rakho</button>' +
                '<div class="ord-status" id="ord-label-status" aria-live="polite"></div>';
         }
         if (r.note) h += row('নোট', r.note);
@@ -3927,22 +3973,22 @@
         var block = ordBlockReason(r);
         var already = ordSubmittedFor && ordSubmittedFor === el('ord-input').value;
         if (!ORD_BACKEND_URL){
-          h += '<button type="button" class="btn ord-confirm" id="ord-confirm-btn" disabled>Sheet-e entry dau</button>' +
+          h += '<button type="button" class="btn ord-confirm" id="ord-confirm-btn" disabled>Sheet + Pathao entry dau</button>' +
                '<p class="muted" style="margin:8px 0 0">Backend setup baki — setup hole ei button chalu hobe. Ekhon sudhu preview.</p>';
         } else if (block){
-          h += '<button type="button" class="btn ord-confirm" id="ord-confirm-btn" disabled>Sheet-e entry dau</button>' +
+          h += '<button type="button" class="btn ord-confirm" id="ord-confirm-btn" disabled>Sheet + Pathao entry dau</button>' +
                '<p class="ord-status err">' + ordEsc(block) + '</p>';
         } else if (already){
-          h += '<button type="button" class="btn ord-confirm" id="ord-confirm-btn" disabled>Entry hoye geche ✓</button>';
+          h += '<button type="button" class="btn ord-confirm" id="ord-confirm-btn" disabled>Sheet + Pathao hoye geche ✓</button>';
         } else {
-          h += '<button type="button" class="btn ord-confirm" id="ord-confirm-btn">Sheet-e entry dau</button>';
+          h += '<button type="button" class="btn ord-confirm" id="ord-confirm-btn">Sheet + Pathao entry dau</button>';
         }
         h += '<div class="ord-status" id="ord-status" aria-live="polite"></div>';
         box.innerHTML = h;
         box.style.display = 'block';
         var cb = el('ord-confirm-btn');
         if (cb && !cb.disabled) cb.addEventListener('click', ordSubmit);
-        var lc = el('ord-label-copy'), lp = el('ord-label-print'), lq = el('ord-label-queue-add');
+        var lc = el('ord-label-copy'), lp = el('ord-label-print');
         if (lc) lc.addEventListener('click', function(){
           var lst = el('ord-label-status');
           ordCopyText(ordLabelText(ordLastPreview), function(ok){
@@ -3953,14 +3999,6 @@
           });
         });
         if (lp) lp.addEventListener('click', function(){ window.print(); });
-        if (lq) lq.addEventListener('click', function(){
-          var qa = ordQueueAdd(ordLastPreview), lst2 = el('ord-label-status');
-          if (!lst2) return;
-          lst2.className = 'ord-status ' + (qa.added || qa.duplicate ? 'ok' : 'err');
-          lst2.textContent = qa.added ? 'Label queue-te rakha hoyeche (' + qa.count + ') \u2713'
-            : qa.duplicate ? 'Ei label queue-te agei ache (' + qa.count + ').'
-            : 'Label rakha hoyni \u2014 naam/phone/thikana/COD purata nai.';
-        });
       }
       (function(){
         ordRenderLabelQueue();
