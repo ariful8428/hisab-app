@@ -3956,10 +3956,11 @@
           if (p.matches.length){
             /* confident match: show only the matched product; ambiguous/weak: top-3 to pick from */
             var confident = !p.ambiguous && p.matches[0].score >= 0.65;
-            var shown = confident ? p.matches.slice(0,1) : p.matches;
-            h += '<div class="ord-matches">' + (confident ? 'স্টকে মিল:' : 'কাছের মিল (নিজে বাছুন):') + '<ul>' +
-              shown.map(function(m){ return '<li>' + ordEsc(m.name) + ' — স্টক ' + m.stock +
-                (m.price ? ', দাম ' + money(m.price) : '') + '</li>'; }).join('') + '</ul></div>';
+            if (!confident){
+              h += '<div class="ord-matches">কাছের মিল (নিজে বাছুন):<ul>' +
+                p.matches.map(function(m){ return '<li>' + ordEsc(m.name) + ' — স্টক ' + m.stock +
+                  (m.price ? ', দাম ' + money(m.price) : '') + '</li>'; }).join('') + '</ul></div>';
+            }
           }
           h += '</div>';
         });
