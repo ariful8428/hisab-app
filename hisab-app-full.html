@@ -3223,8 +3223,12 @@
         return m ? Math.round(parseFloat(m[1])) : null;
       }
       function ordClean(s){ return String(s||'').replace(/^[^A-Za-z0-9\u0980-\u09FF]+|[\s|]+$/g,'').trim(); }
+      function ordNormBn(s){
+        /* Messenger often sends য়/ড়/ঢ় decomposed (য+়) — fold to composed so patterns match */
+        return String(s||'').replace(/\u09af\u09bc/g,'\u09df').replace(/\u09a1\u09bc/g,'\u09dc').replace(/\u09a2\u09bc/g,'\u09dd');
+      }
       function ordIsGreeting(s){
-        return /(ইনশাআল্লাহ|ধন্যবাদ|পেয়েছি|ঘণ্টার মধ্যে|অর্ডারটি কনফার্ম|অর্ডার কনফার্মেশন|বুক করা হচ্ছে|ডেলিভারি পেয়ে যাবেন|ডেলিভারি হয়|হাতে পেয়ে|হাতে পেয়ে|ছবি শেয়ার|ছবি শেয়ার|সাধারণত|অনুগ্রহ করে|ডেলিভারিম্যানের সামনে|ডেলিভারি ম্যানের সামনে|ডেলিভারিম্যানের|কর্মদিবস|কার্যদিবস|টিম শীঘ্রই|কলটি রিসিভ|ফোনটা কাছে|check করে|পেমেন্ট করবেন|পেমেন্ট সম্পন্ন|টাকা দেবেন|পৌঁছে যাবে|সম্পন্ন করা হবে|সম্পন্ন হবে|যোগাযোগ করে|নিশ্চিত করবে|সাজানো হবে|শেয়ার করা হয়েছে|পাঠানো হয়েছে|একই পার্সেলে|ডেলিভারি পেতে|নোট করে রাখা|ফোন নাম্বার চেঞ্জ|ঠিকানাটা পেয়ে|ঠিকানাটা একটু|বিস্তারিত দিলে|প্রিয় গ্রাহক|সফলভাবে গ্রহণ|প্রক্রিয়াধীন)/i.test(String(s||''));
+        return /(ছবি শেয়ার|ছবি শেয়ার|খুশি হবো|খুশি হব|শেয়ার করলে|শেয়ার করলে|ইনশাআল্লাহ|ধন্যবাদ|পেয়েছি|ঘণ্টার মধ্যে|অর্ডারটি কনফার্ম|অর্ডারটা কনফার্ম|কনফার্ম করা হলো|অর্ডার কনফার্মেশন|বুক করা হচ্ছে|ডেলিভারি পেয়ে যাবেন|ডেলিভারি হয়|হাতে পেয়ে|হাতে পেয়ে|ছবি শেয়ার|ছবি শেয়ার|সাধারণত|অনুগ্রহ করে|ডেলিভারিম্যানের সামনে|ডেলিভারি ম্যানের সামনে|ডেলিভারিম্যানের|কর্মদিবস|কার্যদিবস|টিম শীঘ্রই|কলটি রিসিভ|ফোনটা কাছে|check করে|পেমেন্ট করবেন|পেমেন্ট সম্পন্ন|টাকা দেবেন|পৌঁছে যাবে|সম্পন্ন করা হবে|সম্পন্ন হবে|যোগাযোগ করে|নিশ্চিত করবে|সাজানো হবে|শেয়ার করা হয়েছে|পাঠানো হয়েছে|একই পার্সেলে|ডেলিভারি পেতে|নোট করে রাখা|ফোন নাম্বার চেঞ্জ|ঠিকানাটা পেয়ে|ঠিকানাটা একটু|বিস্তারিত দিলে|প্রিয় গ্রাহক|সফলভাবে গ্রহণ|প্রক্রিয়াধীন)/i.test(ordNormBn(s));
       }
       var ORD_LABELS = [
         ['price', /^(প্রোডাক্টের\s*মোট(?:\s*মূল্য)?|পণ্যের\s*মোট(?:\s*মূল্য)?|প্রোডাক্ট\s*মোট|পণ্য\s*মোট|product\s*total|subtotal|পণ্যের\s*দাম)(?=[\s:：ঃ\-–—=]|$)/i],
@@ -3320,6 +3324,13 @@
         if (phones.length > 1) out.warnings.push('একাধিক ফোন নম্বর পাওয়া গেছে: ' + phones.join(', ') + ' — কোনটা ঠিক দেখুন।');
         var inProducts = false, addrExtra = [], seenProduct = false, preAddr = [], tail = [], pendingName = '';
         function addProduct(seg){
+          /* junk lines never become products: pure dates, Bangla-only footer/greeting
+             (no Latin product name), e.g. "04/12/26", "হাতে পেয়ে একটি ছবি শেয়ার..." */
+          var segClean = ordClean(seg);
+          if (/^(?:তারিখ|date)?\s*[:ঃ\-]?\s*\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}$/i.test(segClean)) return false;
+          if (/^\d{4}[\/\-.]\d{1,2}[\/\-.]\d{1,2}$/.test(segClean)) return false;
+          if (!/[A-Za-z]{3,}/.test(segClean)) return false;
+          if (ordIsGreeting(segClean)) return false;
           var p = ordParseProductLine(seg);
           if (p && /[A-Za-z]{3,}/.test(p.name)){ out.products.push(p); seenProduct = true; return true; }
           return false;
@@ -3336,6 +3347,8 @@
         }
         lines.forEach(function(line){
           var clean = ordClean(line).replace(/\*/g,'').trim();
+          if (/^(?:তারিখ|date)?\s*[:ঃ\-]?\s*\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}$/i.test(clean) ||
+              /^\d{4}[\/\-.]\d{1,2}[\/\-.]\d{1,2}$/.test(clean)) return;
           /* combined: মোট 2199 + ডেলিভারি চার্জ 130 = 2329 */
           var combo = clean.match(/মোট\s*(?:৳)?\s*([\d,]{3,})\s*\+\s*ডেলিভারি\s*চার্জ\s*(?:৳)?\s*([\d,]{2,})\s*=\s*(?:৳)?\s*([\d,]{3,})/);
           if (combo){ out.productTotal = parseInt(combo[1].replace(/,/g,''),10);
@@ -3481,6 +3494,15 @@
           p.ambiguous = p.matches.length > 1 &&
                         p.matches[0].name.toLowerCase() !== p.name.toLowerCase() &&
                         (p.matches[0].score - p.matches[1].score) < 0.12;
+          if (p.ambiguous && p.matches[0].score >= 0.98){
+            /* e.g. "Vitamin C Boosting Serum": top has every msg token, second
+               (Gentle) lacks "boosting" — that is a clear pick, not ambiguous */
+            var qTok = ordTokens(p.name), topTok = ordTokens(p.matches[0].name),
+                secondTok = ordTokens(p.matches[1].name);
+            var distinguishing = qTok.filter(function(w){
+              return topTok.indexOf(w) >= 0 && secondTok.indexOf(w) < 0; });
+            if (distinguishing.length) p.ambiguous = false;
+          }
           if (p.price != null){ lineSum += p.price; havePrice = true; }
           if (!p.matches.length) out.warnings.push('পণ্য মেলেনি: "' + p.name + '" — স্টকে এমন নাম পাওয়া যায়নি।');
           else if (p.ambiguous) out.warnings.push('পণ্য অস্পষ্ট: "' + p.name + '" — কাছের মিল একাধিক, নিজে বাছতে হবে।');
