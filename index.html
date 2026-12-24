@@ -302,6 +302,11 @@
       .ord-warn{background:var(--danger-soft);border-radius:10px;padding:11px 13px;margin-top:12px;font-size:14.5px}
       .ord-warn ul{margin:5px 0 0;padding-left:18px}
       .ord-ok{color:var(--ok);font-weight:700;margin:12px 0 0}
+      .ord-confirm{width:100%;margin-top:14px;padding:14px;font-size:16.5px}
+      .ord-confirm:disabled{opacity:.45}
+      .ord-status{margin-top:10px;font-size:15px;font-weight:600;overflow-wrap:break-word}
+      .ord-status.err{color:var(--danger)}
+      .ord-status.ok{color:var(--ok)}
       .empty{padding:20px 14px;text-align:center;color:var(--ink2);font-size:15px;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius)}
       footer{padding:22px 0 10px;color:var(--ink2);font-size:13px}
 
@@ -975,7 +980,7 @@
         </div>
 <div class="fblock" id="fb-order">
         <h2 class="sec">Order — msg paste করে preview</h2>
-        <p class="ord-test">Test mode: শুধু preview দেখাবে। শিট, ওয়েবসাইট, Pathao — কোথাও কিছু সেভ/পাঠানো হবে না।</p>
+        <p class="ord-test" id="ord-mode-note">Test mode: শুধু preview দেখাবে। শিটে entry এখনো চালু হয়নি — backend setup হলে "Sheet-e entry dau" button চালু হবে।</p>
         <div class="card">
           <label class="f" for="ord-input">Order confirm msg এখানে paste করুন</label>
           <textarea id="ord-input" placeholder="Name: ...&#10;Phone: 01...&#10;Address: ...&#10;Product: ... x1 - ...tk&#10;Delivery charge: 80tk&#10;Cod: ...tk"></textarea>
@@ -3563,6 +3568,74 @@
       window.__ordParse = ordParseMsg;
       function ordEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
         return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+      /* Phase 2: sheet entry backend. URL bosalei confirm button chalu hobe.
+         Token page-e rakha hoy na — prothombar chaibe, phone-e save thakbe. */
+      var ORD_BACKEND_URL = ''; /* e.g. 'https://hisab-order.koreaskincarebd.workers.dev' */
+      var ordLastPreview = null, ordSubmitting = false, ordSubmittedFor = '';
+      function ordBlockReason(r){
+        if (!r.name) return 'নাম পাওয়া যায়নি — entry হবে না।';
+        if (!r.phone) return 'ফোন নম্বর পাওয়া যায়নি — entry হবে না।';
+        if (!r.products.length) return 'পণ্য পাওয়া যায়নি — entry হবে না।';
+        if (r.cod == null) return 'COD পাওয়া যায়নি — entry হবে না।';
+        for (var i = 0; i < r.products.length; i++){
+          var p = r.products[i];
+          if (!p.matches.length) return 'পণ্য মেলেনি: "' + p.name + '" — entry হবে না, Muse-কে বলুন।';
+          if (p.ambiguous || p.matches[0].score < 0.65)
+            return 'পণ্য অস্পষ্ট: "' + p.name + '" — কোনটা ঠিক নিশ্চিত না হয়ে entry হবে না।';
+          if (p.price == null) return 'দাম পাওয়া যায়নি: "' + p.name + '" — entry হবে না।';
+        }
+        return '';
+      }
+      function ordSubmit(){
+        var r = ordLastPreview, btn = el('ord-confirm-btn'), st = el('ord-status');
+        if (!r || ordSubmitting || !btn) return;
+        var block = ordBlockReason(r);
+        if (block){ st.textContent = block; st.className = 'ord-status err'; return; }
+        var token = '';
+        try { token = localStorage.getItem('ordAppToken') || ''; } catch(e){}
+        if (!token){
+          token = window.prompt('Backend token din (ekbar-i lagbe, phone-e save thakbe):') || '';
+          if (!token) return;
+          try { localStorage.setItem('ordAppToken', token); } catch(e){}
+        }
+        ordSubmitting = true; btn.disabled = true; btn.textContent = 'Entry hocche...';
+        st.textContent = ''; st.className = 'ord-status';
+        var payload = {
+          name: r.name, phone: r.phone, address: r.address,
+          delivery: r.deliveryFree ? 0 : (r.delivery || 0), cod: r.cod,
+          advance: r.advance || 0, discount: r.discount || 0,
+          products: r.products.map(function(p){
+            return { sheetName: p.matches[0].name, qty: p.qty, price: p.price }; })
+        };
+        fetch(ORD_BACKEND_URL + '/order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json',
+                     'Authorization': 'Bearer ' + token,
+                     'X-App-User': currentUser || '' },
+          body: JSON.stringify(payload)
+        }).then(function(res){
+          return res.json().then(function(data){ return { status: res.status, data: data }; });
+        }).then(function(out){
+          ordSubmitting = false;
+          if (out.data && out.data.ok){
+            ordSubmittedFor = el('ord-input').value;
+            btn.textContent = 'Entry hoye geche ✓';
+            st.className = 'ord-status ok';
+            st.textContent = 'Sheet-e entry hoyeche ✓ COD ' + money(out.data.cod) +
+              (out.data.warnings && out.data.warnings.length
+                ? ' | Sotorkota: ' + out.data.warnings.join(' ') : '');
+          } else {
+            btn.disabled = false; btn.textContent = 'Sheet-e entry dau';
+            st.className = 'ord-status err';
+            st.textContent = 'Entry hoyni: ' + ((out.data && out.data.error) || ('HTTP ' + out.status));
+            if (out.status === 401){ try { localStorage.removeItem('ordAppToken'); } catch(e){} }
+          }
+        }).catch(function(err){
+          ordSubmitting = false; btn.disabled = false; btn.textContent = 'Sheet-e entry dau';
+          st.className = 'ord-status err';
+          st.textContent = 'Entry hoyni (network): ' + err.message + ' — abar try korar age sheet check korun, duplicate hote pare.';
+        });
+      }
       function ordRenderPreview(r){
         var box = el('ord-preview'); if (!box) return;
         function row(k,v){ return '<div class="ord-row"><span class="ord-k">' + k + '</span><span class="ord-v">' +
@@ -3595,9 +3668,25 @@
         } else {
           h += '<p class="ord-ok">সব তথ্য পাওয়া গেছে ✓</p>';
         }
-        h += '<p class="muted" style="margin:10px 0 0">Test mode — এখানে কিছুই সেভ হয় না, শিট/ওয়েবসাইট/Pathao-তে কিছু যায় না।</p>';
+        ordLastPreview = r;
+        var block = ordBlockReason(r);
+        var already = ordSubmittedFor && ordSubmittedFor === el('ord-input').value;
+        if (!ORD_BACKEND_URL){
+          h += '<button type="button" class="btn ord-confirm" id="ord-confirm-btn" disabled>Sheet-e entry dau</button>' +
+               '<p class="muted" style="margin:8px 0 0">Backend setup baki — setup hole ei button chalu hobe. Ekhon sudhu preview.</p>';
+        } else if (block){
+          h += '<button type="button" class="btn ord-confirm" id="ord-confirm-btn" disabled>Sheet-e entry dau</button>' +
+               '<p class="ord-status err">' + ordEsc(block) + '</p>';
+        } else if (already){
+          h += '<button type="button" class="btn ord-confirm" id="ord-confirm-btn" disabled>Entry hoye geche ✓</button>';
+        } else {
+          h += '<button type="button" class="btn ord-confirm" id="ord-confirm-btn">Sheet-e entry dau</button>';
+        }
+        h += '<div class="ord-status" id="ord-status" aria-live="polite"></div>';
         box.innerHTML = h;
         box.style.display = 'block';
+        var cb = el('ord-confirm-btn');
+        if (cb && !cb.disabled) cb.addEventListener('click', ordSubmit);
       }
       (function(){
         var ta = el('ord-input'); if (!ta) return;
