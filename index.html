@@ -307,6 +307,18 @@
       .ord-status{margin-top:10px;font-size:15px;font-weight:600;overflow-wrap:break-word}
       .ord-status.err{color:var(--danger)}
       .ord-status.ok{color:var(--ok)}
+      /* parcel label (50x25mm) */
+      .ord-label-title{font-weight:700;margin:14px 0 6px;font-size:15.5px}
+      #ord-label{background:#fff;color:#000;border:1.5px dashed #999;border-radius:8px;padding:10px 12px;font-size:16px;line-height:1.45;overflow-wrap:break-word}
+      #ord-label .ord-label-cod{font-weight:800}
+      .ord-label-btns{display:flex;gap:8px;margin-top:8px}
+      .ord-label-btns .btn{flex:1;width:auto;min-width:0}
+      @media print{
+        @page{size:50mm 25mm;margin:0}
+        body *{visibility:hidden !important}
+        #ord-label,#ord-label *{visibility:visible !important}
+        #ord-label{position:absolute;left:0;top:0;width:50mm;height:25mm;box-sizing:border-box;border:none;border-radius:0;padding:1.5mm 2mm;font-size:9.5pt;line-height:1.3;overflow:hidden}
+      }
       .empty{padding:20px 14px;text-align:center;color:var(--ink2);font-size:15px;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius)}
       footer{padding:22px 0 10px;color:var(--ink2);font-size:13px}
 
@@ -3637,6 +3649,13 @@
           st.textContent = 'Entry hoyni (network): ' + err.message + ' — abar try korar age sheet check korun, duplicate hote pare.';
         });
       }
+      /* parcel label: Name / Phone / Address / Cod <amount>Tk, English digits.
+         Shown from the parsed preview, so it works before and after sheet entry. */
+      function ordLabelText(r){
+        if (!r || !r.name || !r.phone || !r.address || r.cod == null) return '';
+        return [ordBnDigits(r.name), ordBnDigits(r.phone), ordBnDigits(r.address),
+                'Cod ' + ordBnDigits(r.cod) + 'Tk'].join('\n');
+      }
       function ordRenderPreview(r){
         var box = el('ord-preview'); if (!box) return;
         function row(k,v){ return '<div class="ord-row"><span class="ord-k">' + k + '</span><span class="ord-v">' +
@@ -3661,6 +3680,17 @@
         h += row('পণ্যের মোট', r.productTotal != null ? money(r.productTotal) : '');
         h += row('ডেলিভারি', r.deliveryFree ? 'FREE' : (r.delivery != null ? money(r.delivery) : ''));
         h += row('COD (মোট)', r.cod != null ? money(r.cod) : '');
+        var labelText = ordLabelText(r);
+        if (labelText){
+          h += '<div class="ord-label-title">Parcel label</div>' +
+               '<div id="ord-label">' + labelText.split('\n').map(function(l, i){
+                 return '<div' + (i === 3 ? ' class="ord-label-cod"' : '') + '>' + ordEsc(l) + '</div>';
+               }).join('') + '</div>' +
+               '<div class="ord-label-btns">' +
+               '<button type="button" class="btn ghost" id="ord-label-copy">Copy label</button>' +
+               '<button type="button" class="btn" id="ord-label-print">Print label</button></div>' +
+               '<div class="ord-status" id="ord-label-status" aria-live="polite"></div>';
+        }
         if (r.note) h += row('নোট', r.note);
         r.markers.forEach(function(m){ h += '<p class="ord-marker">' + ordEsc(m) + '</p>'; });
         if (r.warnings.length){
@@ -3688,6 +3718,28 @@
         box.style.display = 'block';
         var cb = el('ord-confirm-btn');
         if (cb && !cb.disabled) cb.addEventListener('click', ordSubmit);
+        var lc = el('ord-label-copy'), lp = el('ord-label-print');
+        if (lc) lc.addEventListener('click', function(){
+          var txt = ordLabelText(ordLastPreview), lst = el('ord-label-status');
+          function done(ok){
+            if (!lst) return;
+            lst.className = 'ord-status ' + (ok ? 'ok' : 'err');
+            lst.textContent = ok ? 'Label copy hoyeche \u2713'
+                                 : 'Copy hoyni \u2014 label-ta chepe dhore copy korun.';
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(txt).then(function(){ done(true); },
+                                                     function(){ done(false); });
+          } else {
+            var ta2 = document.createElement('textarea');
+            ta2.value = txt; ta2.style.position = 'fixed'; ta2.style.opacity = '0';
+            document.body.appendChild(ta2); ta2.select();
+            var ok2 = false;
+            try { ok2 = document.execCommand('copy'); } catch(e){}
+            document.body.removeChild(ta2); done(ok2);
+          }
+        });
+        if (lp) lp.addEventListener('click', function(){ window.print(); });
       }
       (function(){
         var ta = el('ord-input'); if (!ta) return;
