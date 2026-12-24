@@ -37,9 +37,9 @@
         --ink:#1f1f24;
         --ink2:#6b6b76;
         --line:#e9e9ee;
-        --brand:#c2255c;
-        --brand-dark:#9d174d;
-        --brand-soft:#fde8ef;
+        --brand:#1a3c24;
+        --brand-dark:#122b19;
+        --brand-soft:#fff3c4;
         --accent:#c2410c;
         --accent-soft:#fdeadd;
         --warn:#b45309;
@@ -48,7 +48,7 @@
         --danger-soft:#fbe3e1;
         --ok:#0c6b4f;
         --ok-soft:#dff0e8;
-        --shadow:0 1px 3px rgba(90,20,45,.10),0 4px 14px rgba(90,20,45,.06);
+        --shadow:0 1px 3px rgba(26,60,36,.08),0 4px 14px rgba(26,60,36,.05);
         --radius:14px;
       }
       *{box-sizing:border-box}
@@ -95,7 +95,7 @@
       .kpi.hot .value{color:var(--brand)}
       .kpi.warnk .value{color:var(--warn)}
 /* ---- POS-style dashboard (purple header, analytics, quick menu) ---- */
-.pos-head{background:linear-gradient(135deg,#6a1b9a,#8e24aa 55%,#ab47bc);border-radius:0 0 26px 26px;padding:20px 18px 24px;color:#fff;margin:0;box-shadow:0 8px 22px rgba(106,27,154,.30)}
+.pos-head{background:#1a3c24;border-bottom:4px solid #f5cb14;padding:18px;color:#fff;margin:0}
 .pos-head-top{display:flex;align-items:center;gap:14px}
 .pos-logo{width:56px;height:56px;border-radius:50%;border:3px solid rgba(255,255,255,.85);object-fit:cover;flex:0 0 auto;background:#ffd600}
 .pos-shop{flex:1;min-width:0}
@@ -111,10 +111,10 @@
 .pos-stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow)}
 .pos-ic-box{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .pos-ic-box svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pos-ic-box.blue{background:#e3f0ff;color:#2563eb}
-.pos-ic-box.orange{background:#ffedd5;color:#ea580c}
-.pos-ic-box.green{background:#dcfce7;color:#16a34a}
-.pos-ic-box.red{background:#fee2e2;color:#dc2626}
+.pos-ic-box.blue{background:#fff3c4;color:#1a3c24}
+.pos-ic-box.orange{background:#e6efe8;color:#1a3c24}
+.pos-ic-box.green{background:#e6efe8;color:#1a3c24}
+.pos-ic-box.red{background:#fff3c4;color:#8a6d00}
 .pos-stat-label{font-size:13px;color:var(--ink2);font-weight:600;margin:0}
 .pos-stat-value{font-size:22px;font-weight:800;margin:1px 0 0;line-height:1.2}
 .pos-stat-note{font-size:12.5px;color:var(--ink2);margin:1px 0 0}
@@ -143,7 +143,8 @@
       section.panel.active{display:block}
       .focus-back{display:none;background:none;border:none;color:var(--brand);font:inherit;font-weight:700;padding:2px 0 8px;cursor:pointer;text-align:left}
       .panel.focus-only > :not(.fkeep){display:none}
-      .panel.focus-only .focus-back{display:block}
+      body.in-menu .pos-head,body.in-menu .topbar{display:none}
+      .panel.focus-only .focus-back{display:none !important}
       .panel.focus-only .focus-back{position:sticky;top:0;z-index:60;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:10px 12px;margin-bottom:10px}
       .search-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;margin-bottom:12px}
       .search-card .stock-tools{margin-bottom:0}
@@ -1026,13 +1027,11 @@
         </div>
 <div class="fblock" id="fb-order">
         <h2 class="sec">Order — msg paste করে preview</h2>
-        <p class="ord-test" id="ord-mode-note">Test mode: শুধু preview দেখাবে। শিটে entry এখনো চালু হয়নি — backend setup হলে "Sheet + Pathao entry dau" button চালু হবে।</p>
         <div class="card">
           <label class="f" for="ord-input">Order confirm msg এখানে paste করুন</label>
           <textarea id="ord-input" placeholder="Name: ...&#10;Phone: 01...&#10;Address: ...&#10;Product: ... x1 - ...tk&#10;Delivery charge: 80tk&#10;Cod: ...tk"></textarea>
           <div class="ord-btns">
             <button type="button" class="btn" id="ord-parse-btn">Preview</button>
-            <button type="button" class="btn ghost" id="ord-sample-btn">Sample</button>
             <button type="button" class="btn ghost" id="ord-clear-btn">মুছুন</button>
           </div>
           <div id="ord-preview" aria-live="polite"></div>
@@ -2884,6 +2883,7 @@
           clearSearchBoxes();
           document.querySelectorAll('.panel.focus-only').forEach(function(p){ p.classList.remove('focus-only'); });
           document.querySelectorAll('.fblock.fkeep').forEach(function(b){ b.classList.remove('fkeep'); });
+          document.body.classList.remove('in-menu');
         }
         function focusBlock(id){
           if (currentUser === 'konok' && (id === 'fb-expense' || id === 'fb-monthly' || id === 'fb-loyalty' || id === 'fb-wholesale' || id === 'fb-order')) return;
@@ -2891,6 +2891,7 @@
           var b = el(id); if(!b) return;
           var panel = b.closest('section.panel'); if(!panel) return;
           panel.classList.add('focus-only');
+          document.body.classList.add('in-menu');
           b.classList.add('fkeep');
           window.scrollTo({top:0});
           try{ if(!history.state || history.state.hisabView !== id){ history.pushState({hisabView:id}, ''); hisabPushed = true; } }catch(e){}
@@ -4028,13 +4029,6 @@
         el('ord-parse-btn').addEventListener('click', run);
         el('ord-clear-btn').addEventListener('click', function(){
           ta.value = ''; el('ord-preview').style.display = 'none'; ta.focus();
-        });
-        el('ord-sample-btn').addEventListener('click', function(){
-          ta.value = 'আপু, ধন্যবাদ — আপনার নাম, ঠিকানা আর মোবাইল নম্বর পেয়েছি। আপনার অর্ডারটি কনফার্ম করা হলো ইনশাআল্লাহ।\n' +
-                     'SKIN1004 Madagascar Centella Tone Brightening Capsule Ampoule 50ml — 1215 টাকা\n' +
-                     'প্রোডাক্টের মোট: 1215 টাকা\nডেলিভারি চার্জ: 80 টাকা\nসর্বমোট: 1295 টাকা (Cash on Delivery)\n' +
-                     'নাম: Anika Hossain\nঠিকানা: House 5, Road 2, Dhanmondi, Dhaka\nমোবাইল: 01712345678';
-          run();
         });
       })();
 
