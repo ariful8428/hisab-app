@@ -3861,7 +3861,6 @@
         } else {
           q.forEach(function(x, i){
             h += '<div class="ord-q-item"><div class="ord-q-label">' + ordLabelBlockHtml(x) +
-                 (x.date ? '<div class="ord-q-date">' + ordEsc(x.date) + '</div>' : '') +
                  (x.consignment ? '<div class="ord-q-date">Pathao: ' + ordEsc(x.consignment) + ' ✓</div>' : '') +
                  (x.pathaoError ? '<div class="ord-status err">' + ordEsc(x.pathaoError) + '</div>' : '') +
                  (x.candidates && x.candidates.length ?
