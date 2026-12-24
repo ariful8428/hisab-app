@@ -3570,7 +3570,7 @@
         return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
       /* Phase 2: sheet entry backend. URL bosalei confirm button chalu hobe.
          Token page-e rakha hoy na — prothombar chaibe, phone-e save thakbe. */
-      var ORD_BACKEND_URL = ''; /* e.g. 'https://hisab-order.koreaskincarebd.workers.dev' */
+      var ORD_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbw2LSqR_R8WqvYJBchqjBs1M24VUFsPl9-xM3MwdmawrJc9_ZoT8G64hcqhmGNFvEIU/exec'; /* Apps Script /exec URL bosan, jemon 'https://script.google.com/macros/s/.../exec' */
       var ordLastPreview = null, ordSubmitting = false, ordSubmittedFor = '';
       function ordBlockReason(r){
         if (!r.name) return 'নাম পাওয়া যায়নি — entry হবে না।';
@@ -3601,17 +3601,18 @@
         ordSubmitting = true; btn.disabled = true; btn.textContent = 'Entry hocche...';
         st.textContent = ''; st.className = 'ord-status';
         var payload = {
+          token: token, user: currentUser || '',
           name: r.name, phone: r.phone, address: r.address,
           delivery: r.deliveryFree ? 0 : (r.delivery || 0), cod: r.cod,
           advance: r.advance || 0, discount: r.discount || 0,
           products: r.products.map(function(p){
             return { sheetName: p.matches[0].name, qty: p.qty, price: p.price }; })
         };
-        fetch(ORD_BACKEND_URL + '/order', {
+        /* Apps Script backend: text/plain avoids CORS preflight (no OPTIONS).
+           ORD_BACKEND_URL = full /exec URL. Token/user ride in the JSON body. */
+        fetch(ORD_BACKEND_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json',
-                     'Authorization': 'Bearer ' + token,
-                     'X-App-User': currentUser || '' },
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         }).then(function(res){
           return res.json().then(function(data){ return { status: res.status, data: data }; });
@@ -3628,7 +3629,7 @@
             btn.disabled = false; btn.textContent = 'Sheet-e entry dau';
             st.className = 'ord-status err';
             st.textContent = 'Entry hoyni: ' + ((out.data && out.data.error) || ('HTTP ' + out.status));
-            if (out.status === 401){ try { localStorage.removeItem('ordAppToken'); } catch(e){} }
+            if (out.status === 401 || (out.data && out.data.status === 401)){ try { localStorage.removeItem('ordAppToken'); } catch(e){} }
           }
         }).catch(function(err){
           ordSubmitting = false; btn.disabled = false; btn.textContent = 'Sheet-e entry dau';
