@@ -311,13 +311,31 @@
       .ord-label-title{font-weight:700;margin:14px 0 6px;font-size:15.5px}
       #ord-label{background:#fff;color:#000;border:1.5px dashed #999;border-radius:8px;padding:10px 12px;font-size:16px;line-height:1.45;overflow-wrap:break-word}
       #ord-label .ord-label-cod{font-weight:800}
-      .ord-label-btns{display:flex;gap:8px;margin-top:8px}
+      .ord-label-btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
       .ord-label-btns .btn{flex:1;width:auto;min-width:0}
+      .ord-queue-add{width:100%;margin-top:8px}
+      /* batch label queue */
+      #ord-label-queue{margin-top:18px;border-top:1.5px solid var(--line);padding-top:4px}
+      .ord-q-item{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
+      .ord-q-label{flex:1;min-width:0;background:#fff;color:#000;border:1.5px dashed #999;border-radius:8px;padding:8px 11px;font-size:15px;line-height:1.4;overflow-wrap:break-word}
+      .ord-q-label .ord-label-cod{font-weight:800}
+      .ord-q-date{font-size:12.5px;color:#666}
+      .ord-q-remove{flex:0 0 auto;width:auto;padding:8px 12px}
+      .ord-q-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+      .ord-q-btns .btn{flex:1;width:auto;min-width:0}
+      #ord-print-area{display:none}
       @media print{
         @page{size:50mm 25mm;margin:0}
         body *{visibility:hidden !important}
         #ord-label,#ord-label *{visibility:visible !important}
         #ord-label{position:absolute;left:0;top:0;width:50mm;height:25mm;box-sizing:border-box;border:none;border-radius:0;padding:1.5mm 2mm;font-size:9.5pt;line-height:1.3;overflow:hidden}
+        /* print all queued labels: one 50x25mm page each */
+        body.ord-print-all>*:not(#ord-print-area){display:none !important}
+        body.ord-print-all #ord-print-area{display:block;position:absolute;left:0;top:0}
+        body.ord-print-all #ord-print-area,body.ord-print-all #ord-print-area *{visibility:visible !important}
+        .ord-print-label{width:50mm;height:25mm;box-sizing:border-box;padding:1.5mm 2mm;font-size:9.5pt;line-height:1.3;color:#000;background:#fff;overflow:hidden;page-break-after:always;break-after:page}
+        .ord-print-label:last-child{page-break-after:auto;break-after:auto}
+        .ord-print-label .ord-label-cod{font-weight:800}
       }
       .empty{padding:20px 14px;text-align:center;color:var(--ink2);font-size:15px;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius)}
       footer{padding:22px 0 10px;color:var(--ink2);font-size:13px}
@@ -1002,6 +1020,7 @@
             <button type="button" class="btn ghost" id="ord-clear-btn">মুছুন</button>
           </div>
           <div id="ord-preview" aria-live="polite"></div>
+          <div id="ord-label-queue"></div>
         </div>
         </div>
 </section>
@@ -3634,7 +3653,11 @@
             ordSubmittedFor = el('ord-input').value;
             btn.textContent = 'Entry hoye geche ✓';
             st.className = 'ord-status ok';
+            var qa = ordQueueAdd(r);
             st.textContent = 'Sheet-e entry hoyeche ✓ COD ' + money(out.data.cod) +
+              (qa.added ? ' | Label list-e rakha hoyeche (' + qa.count + ') ✓'
+                        : qa.duplicate ? ' | Label list-e agei ache (' + qa.count + ')'
+                        : ' | Label rakha hoyni — naam/phone/thikana/COD purata nai.') +
               (out.data.warnings && out.data.warnings.length
                 ? ' | Sotorkota: ' + out.data.warnings.join(' ') : '');
           } else {
@@ -3655,6 +3678,113 @@
         if (!r || !r.name || !r.phone || !r.address || r.cod == null) return '';
         return [ordBnDigits(r.name), ordBnDigits(r.phone), ordBnDigits(r.address),
                 'Cod ' + ordBnDigits(r.cod) + 'Tk'].join('\n');
+      }
+      /* batch labels: queue in localStorage, print all at once after entries.
+         Dedupe same phone+cod+date so re-entry/retry never doubles a label. */
+      var ORD_LABEL_KEY = 'ordLabelQueue';
+      function ordToday(){
+        var d = new Date(), m = d.getMonth() + 1, day = d.getDate();
+        return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+      }
+      function ordLabelQueueLoad(){
+        try {
+          var q = JSON.parse(localStorage.getItem(ORD_LABEL_KEY) || '[]');
+          if (!Array.isArray(q)) return [];
+          return q.filter(function(x){ return x && x.name && x.phone && x.address && x.cod != null; });
+        } catch(e){ return []; }
+      }
+      function ordLabelQueueSave(q){
+        try { localStorage.setItem(ORD_LABEL_KEY, JSON.stringify(q)); } catch(e){}
+      }
+      function ordQueueAdd(r){
+        if (!ordLabelText(r)) return { added: false, count: ordLabelQueueLoad().length };
+        var item = { name: ordBnDigits(r.name), phone: ordBnDigits(r.phone),
+                     address: ordBnDigits(r.address), cod: Number(ordBnDigits(r.cod)),
+                     date: ordToday() };
+        var q = ordLabelQueueLoad();
+        for (var i = 0; i < q.length; i++){
+          if (String(q[i].phone) === item.phone && Number(q[i].cod) === item.cod &&
+              q[i].date === item.date)
+            return { added: false, duplicate: true, count: q.length };
+        }
+        q.push(item); ordLabelQueueSave(q); ordRenderLabelQueue();
+        return { added: true, count: q.length };
+      }
+      function ordCopyText(txt, done){
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(function(){ done(true); },
+                                                   function(){ done(false); });
+        } else {
+          var ta2 = document.createElement('textarea');
+          ta2.value = txt; ta2.style.position = 'fixed'; ta2.style.opacity = '0';
+          document.body.appendChild(ta2); ta2.select();
+          var ok2 = false;
+          try { ok2 = document.execCommand('copy'); } catch(e){}
+          document.body.removeChild(ta2); done(ok2);
+        }
+      }
+      function ordLabelBlockHtml(x){
+        return ordLabelText(x).split('\n').map(function(l, i){
+          return '<div' + (i === 3 ? ' class="ord-label-cod"' : '') + '>' + ordEsc(l) + '</div>';
+        }).join('');
+      }
+      function ordPrintAllLabels(){
+        var q = ordLabelQueueLoad(); if (!q.length) return;
+        var area = el('ord-print-area');
+        if (!area){
+          area = document.createElement('div'); area.id = 'ord-print-area';
+          document.body.appendChild(area);
+        }
+        area.innerHTML = q.map(function(x){
+          return '<div class="ord-print-label">' + ordLabelBlockHtml(x) + '</div>';
+        }).join('');
+        document.body.classList.add('ord-print-all');
+        function cleanup(){ document.body.classList.remove('ord-print-all'); }
+        if (window.addEventListener) window.addEventListener('afterprint', cleanup, { once: true });
+        setTimeout(cleanup, 3000);
+        window.print();
+      }
+      function ordRenderLabelQueue(){
+        var box = el('ord-label-queue'); if (!box) return;
+        var q = ordLabelQueueLoad();
+        var h = '<div class="ord-label-title">Label list (' + q.length + ')</div>';
+        if (!q.length){
+          h += '<p class="muted" style="margin:4px 0 0">Sheet-e entry hole label ekhane joma hobe. Sob order shesh kore ekbare Print all korun.</p>';
+        } else {
+          q.forEach(function(x, i){
+            h += '<div class="ord-q-item"><div class="ord-q-label">' + ordLabelBlockHtml(x) +
+                 (x.date ? '<div class="ord-q-date">' + ordEsc(x.date) + '</div>' : '') + '</div>' +
+                 '<button type="button" class="btn ghost ord-q-remove" data-ord-q-remove="' + i +
+                 '" aria-label="Label muche felun">✕</button></div>';
+          });
+          h += '<div class="ord-q-btns">' +
+               '<button type="button" class="btn" id="ord-q-print">Print all (' + q.length + ')</button>' +
+               '<button type="button" class="btn ghost" id="ord-q-copy">Copy all</button>' +
+               '<button type="button" class="btn ghost" id="ord-q-clear">Clear all</button></div>' +
+               '<div class="ord-status" id="ord-q-status" aria-live="polite"></div>';
+        }
+        box.innerHTML = h;
+        Array.prototype.forEach.call(box.querySelectorAll('[data-ord-q-remove]'), function(b){
+          b.addEventListener('click', function(){
+            var q2 = ordLabelQueueLoad();
+            q2.splice(Number(b.getAttribute('data-ord-q-remove')), 1);
+            ordLabelQueueSave(q2); ordRenderLabelQueue();
+          });
+        });
+        var qp = el('ord-q-print'), qc = el('ord-q-copy'), qcl = el('ord-q-clear');
+        if (qp) qp.addEventListener('click', ordPrintAllLabels);
+        if (qc) qc.addEventListener('click', function(){
+          var qst = el('ord-q-status');
+          ordCopyText(ordLabelQueueLoad().map(ordLabelText).join('\n\n'), function(ok){
+            if (!qst) return;
+            qst.className = 'ord-status ' + (ok ? 'ok' : 'err');
+            qst.textContent = ok ? 'Sob label copy hoyeche ✓' : 'Copy hoyni.';
+          });
+        });
+        if (qcl) qcl.addEventListener('click', function(){
+          if (!confirm('Label list-er sob label muche felben?')) return;
+          ordLabelQueueSave([]); ordRenderLabelQueue();
+        });
       }
       function ordRenderPreview(r){
         var box = el('ord-preview'); if (!box) return;
@@ -3689,6 +3819,7 @@
                '<div class="ord-label-btns">' +
                '<button type="button" class="btn ghost" id="ord-label-copy">Copy label</button>' +
                '<button type="button" class="btn" id="ord-label-print">Print label</button></div>' +
+               '<button type="button" class="btn ghost ord-queue-add" id="ord-label-queue-add">Label queue-te rakho</button>' +
                '<div class="ord-status" id="ord-label-status" aria-live="polite"></div>';
         }
         if (r.note) h += row('নোট', r.note);
@@ -3718,30 +3849,28 @@
         box.style.display = 'block';
         var cb = el('ord-confirm-btn');
         if (cb && !cb.disabled) cb.addEventListener('click', ordSubmit);
-        var lc = el('ord-label-copy'), lp = el('ord-label-print');
+        var lc = el('ord-label-copy'), lp = el('ord-label-print'), lq = el('ord-label-queue-add');
         if (lc) lc.addEventListener('click', function(){
-          var txt = ordLabelText(ordLastPreview), lst = el('ord-label-status');
-          function done(ok){
+          var lst = el('ord-label-status');
+          ordCopyText(ordLabelText(ordLastPreview), function(ok){
             if (!lst) return;
             lst.className = 'ord-status ' + (ok ? 'ok' : 'err');
             lst.textContent = ok ? 'Label copy hoyeche \u2713'
                                  : 'Copy hoyni \u2014 label-ta chepe dhore copy korun.';
-          }
-          if (navigator.clipboard && navigator.clipboard.writeText){
-            navigator.clipboard.writeText(txt).then(function(){ done(true); },
-                                                     function(){ done(false); });
-          } else {
-            var ta2 = document.createElement('textarea');
-            ta2.value = txt; ta2.style.position = 'fixed'; ta2.style.opacity = '0';
-            document.body.appendChild(ta2); ta2.select();
-            var ok2 = false;
-            try { ok2 = document.execCommand('copy'); } catch(e){}
-            document.body.removeChild(ta2); done(ok2);
-          }
+          });
         });
         if (lp) lp.addEventListener('click', function(){ window.print(); });
+        if (lq) lq.addEventListener('click', function(){
+          var qa = ordQueueAdd(ordLastPreview), lst2 = el('ord-label-status');
+          if (!lst2) return;
+          lst2.className = 'ord-status ' + (qa.added || qa.duplicate ? 'ok' : 'err');
+          lst2.textContent = qa.added ? 'Label queue-te rakha hoyeche (' + qa.count + ') \u2713'
+            : qa.duplicate ? 'Ei label queue-te agei ache (' + qa.count + ').'
+            : 'Label rakha hoyni \u2014 naam/phone/thikana/COD purata nai.';
+        });
       }
       (function(){
+        ordRenderLabelQueue();
         var ta = el('ord-input'); if (!ta) return;
         var timer = null;
         function run(){
