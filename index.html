@@ -576,7 +576,7 @@
         <div class="search-card">
           <p class="search-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> খুঁজুন</p>
           <div class="stock-tools">
-          <input type="search" id="sales-search" placeholder="কাস্টমার বা পণ্যের নাম খুঁজুন… যেমন: মিম, Rice Toner" aria-label="বিক্রি খুঁজুন" />
+          <input type="search" id="sales-search" placeholder="কাস্টমার বা পণ্যের নাম খুঁজুন… যেমন: মিম, Rice Toner" aria-label="বিক্রি খুঁজুন" autocomplete="off" />
           <select id="sales-date" aria-label="তারিখ অনুযায়ী ফিল্টার"><option value="all">সব তারিখ</option></select>
         </div>
         </div>
@@ -635,7 +635,7 @@
         <div class="search-card">
           <p class="search-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> খুঁজুন</p>
           <div class="stock-tools">
-          <input type="search" id="st-search" placeholder="পণ্যের নাম খুঁজুন… যেমন: Medicube, Rice Toner" aria-label="পণ্য খুঁজুন" />
+          <input type="search" id="st-search" placeholder="পণ্যের নাম খুঁজুন… যেমন: Medicube, Rice Toner" aria-label="পণ্য খুঁজুন" autocomplete="off" />
           <select id="st-filter" aria-label="স্টক অবস্থা ফিল্টার">
             <option value="all">সব অবস্থা</option>
             <option value="low">শুধু কম স্টক</option>
@@ -689,7 +689,7 @@
         <div class="search-card">
           <p class="search-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> খুঁজুন</p>
           <div class="stock-tools">
-          <input type="search" id="exp-search" placeholder="মেয়াদের তালিকায় পণ্য খুঁজুন… যেমন: Rice, Snail" aria-label="মেয়াদের তালিকায় খুঁজুন" />
+          <input type="search" id="exp-search" placeholder="মেয়াদের তালিকায় পণ্য খুঁজুন… যেমন: Rice, Snail" aria-label="মেয়াদের তালিকায় খুঁজুন" autocomplete="off" />
           <select id="exp-filter" aria-label="মেয়াদ অনুযায়ী ফিল্টার">
             <option value="all">সব মেয়াদ</option>
             <option value="30">30 দিনের মধ্যে শেষ</option>
@@ -835,7 +835,7 @@
           <div class="search-card">
             <p class="search-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> খুঁজুন</p>
             <div class="stock-tools">
-            <input type="search" id="tr-search" placeholder="পণ্যের নাম খুঁজুন… যেমন: Rice Toner" aria-label="ট্রান্সফার খুঁজুন" />
+            <input type="search" id="tr-search" placeholder="পণ্যের নাম খুঁজুন… যেমন: Rice Toner" aria-label="ট্রান্সফার খুঁজুন" autocomplete="off" />
             <select id="tr-filter" aria-label="দিক অনুযায়ী ফিল্টার">
               <option value="all">সব ট্রান্সফার</option>
               <option value="kss-lb">KSS → Lovebirds</option>
@@ -917,7 +917,7 @@
           <div class="search-card">
             <p class="search-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> খুঁজুন</p>
             <div class="stock-tools">
-            <input type="search" id="cust-search" placeholder="কাস্টমার খুঁজুন (নাম লিখুন)" aria-label="কাস্টমার খুঁজুন" />
+            <input type="search" id="cust-search" placeholder="কাস্টমার খুঁজুন (নাম লিখুন)" aria-label="কাস্টমার খুঁজুন" autocomplete="off" />
           </div>
           </div>
           <table class="stock" aria-label="কাস্টমার তালিকা">
@@ -962,7 +962,7 @@
           <div class="search-card">
             <p class="search-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> খুঁজুন</p>
             <div class="stock-tools">
-              <input type="search" id="ws-search" placeholder="পণ্যের নাম খুঁজুন… যেমন: Snail, Rice Toner" aria-label="পাইকারি পণ্য খুঁজুন" />
+              <input type="search" id="ws-search" placeholder="পণ্যের নাম খুঁজুন… যেমন: Snail, Rice Toner" aria-label="পাইকারি পণ্য খুঁজুন" autocomplete="off" />
             </div>
             <div class="ws-chips" role="group" aria-label="স্টক ফিল্টার">
               <button type="button" class="ws-chip on" data-wsf="all">সব</button>
@@ -2787,6 +2787,31 @@
         }
       });
 
+
+      /* ---------- search box clear ----------
+         Search-er lekha jeno theke na jay: app khulle, panel/block chharle
+         ba back gele sob search box khali hobe. Chrome purono lekha
+         firiye anleo (form restore/bfcache) pageshow-te muche jabe. */
+      var SEARCH_IDS = ['st-search','sales-search','exp-search','tr-search','cust-search','ws-search','sf-psearch','tf-psearch','tr-psearch'];
+      function clearSearchBoxes(){
+        var changed = false;
+        SEARCH_IDS.forEach(function(id){
+          var n = el(id);
+          if (n && n.value){ n.value = ''; changed = true; }
+        });
+        if (changed){
+          try { renderStock(); } catch(e){}
+          try { renderSales(); } catch(e){}
+          try { renderExpiry(); } catch(e){}
+          try { renderTransfers(); } catch(e){}
+          try { renderCustomers(); } catch(e){}
+          try { renderWholesale(); } catch(e){}
+          try { fillProductSelects(); } catch(e){}
+          try { rebuildTransferProducts(); } catch(e){}
+        }
+      }
+      window.addEventListener('pageshow', clearSearchBoxes);
+
       /* ---------- tabs ---------- */
       document.querySelectorAll('.tab-btn').forEach(function(b){
         b.addEventListener('click', function(){
@@ -2805,6 +2830,7 @@
           if (hisabPushed){ hisabPushed = false; try{ history.back(); }catch(e){} }
         }
         function clearFocus(){
+          clearSearchBoxes();
           document.querySelectorAll('.panel.focus-only').forEach(function(p){ p.classList.remove('focus-only'); });
           document.querySelectorAll('.fblock.fkeep').forEach(function(b){ b.classList.remove('fkeep'); });
         }
@@ -3598,6 +3624,7 @@
       })();
 
       /* ---------- init ---------- */
+      clearSearchBoxes();
       if (window.__hisabLoggedIn) {
       renderStock();
       renderTransfers();
