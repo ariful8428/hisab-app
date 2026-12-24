@@ -3809,6 +3809,7 @@
                  '</div>' +
                  (x.consignment ? '' :
                    '<button type="button" class="btn ord-q-pathao" data-ord-q-pathao="' + i + '">Pathao pickup</button>') +
+                 '<button type="button" class="btn ghost ord-q-copy-one" data-ord-q-copy-one="' + i + '">Copy</button>' +
                  '<button type="button" class="btn ghost ord-q-remove" data-ord-q-remove="' + i +
                  '" aria-label="Label muche felun">✕</button></div>';
           });
@@ -3825,6 +3826,20 @@
             var q2 = ordLabelQueueLoad();
             q2.splice(Number(b.getAttribute('data-ord-q-remove')), 1);
             ordLabelQueueSave(q2); ordRenderLabelQueue();
+          });
+        });
+        Array.prototype.forEach.call(box.querySelectorAll('[data-ord-q-copy-one]'), function(b){
+          b.addEventListener('click', function(){
+            var it = ordLabelQueueLoad()[Number(b.getAttribute('data-ord-q-copy-one'))];
+            if (!it) return;
+            ordCopyText(ordLabelText(it), function(ok){
+              var qst = el('ord-q-status');
+              if (qst){
+                qst.className = 'ord-status ' + (ok ? 'ok' : 'err');
+                qst.textContent = ok ? (it.name + '-er label copy hoyeche ✓') : 'Copy hoyni.';
+              }
+              if (ok){ b.textContent = 'Copied ✓'; setTimeout(function(){ b.textContent = 'Copy'; }, 1500); }
+            });
           });
         });
         Array.prototype.forEach.call(box.querySelectorAll('[data-ord-q-pathao]'), function(b){
