@@ -90,6 +90,15 @@
         border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;cursor:pointer;min-height:38px;
       }
       .eshop-btn[aria-pressed="true"]{background:#0b6b4f;color:#fff;border-color:#0b6b4f}
+      .ecats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 14px}
+      .ecat-box{
+        border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+        border-radius:14px;padding:12px;text-align:left;cursor:pointer;font:inherit;
+      }
+      .ecat-box .ec-name{font-weight:700;font-size:14.5px;line-height:1.35}
+      .ecat-box .ec-amt{font-weight:800;font-size:17px;margin-top:4px}
+      .ecat-box .ec-meta{font-size:12.5px;opacity:.65;margin-top:2px}
+      .ecat-box[aria-pressed="true"]{border-color:#0b6b4f;background:#e7f5ef;box-shadow:inset 0 0 0 1px #0b6b4f}
 
       /* ---------- KPI ---------- */
       .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0 4px}
@@ -906,6 +915,7 @@
             <button type="button" class="eshop-btn" data-eshop="kss" aria-pressed="true">KSS-এর খরচ</button>
             <button type="button" class="eshop-btn" data-eshop="lb" aria-pressed="false">Lovebirds-এর খরচ</button>
           </div>
+          <div class="ecats" id="expense-cats" role="group" aria-label="খরচের খাত"></div>
           <div id="expense-list">
             <p class="muted" id="expense-empty">খরচ লোড হচ্ছে…</p>
           </div>
@@ -2212,6 +2222,7 @@
          sudhu sei shop-er khoroch dekhabe, duita eksathe na. Konok sudhu Lovebirds
          dekhbe; owner/Rashidul duitai select kore dekhte parbe. */
       var expenseShop = 'kss';
+      var expenseCatFilter = null;
       function expenseInScope(x, scope){
         var shop = x.bdt !== undefined ? 'lb' : (x.usd !== undefined ? 'kss' : x.shop);
         if (currentUser === 'konok' && shop === 'kss') return false;
@@ -2718,6 +2729,65 @@
       }
 
       /* ---------- render: expenses ---------- */
+      /* Khat onujayi box: box-e click korle sudhu sei khat-er khoroch dekhabe,
+         abar click korle / 'sob khoroch' box-e sob dekhabe. */
+      function renderExpenseCats(rows){
+        var box = el('expense-cats'); if (!box) return;
+        box.innerHTML = '';
+        var ym = TODAY_ISO.slice(0,7);
+        var groups = {};
+        rows.forEach(function(x){
+          var c = expenseCat(x.cat);
+          if (!groups[c]) groups[c] = { total: 0, count: 0 };
+          if (!x.d || x.d.slice(0,7) === ym) groups[c].total += Number(x.amt) || 0;
+          groups[c].count++;
+        });
+        var cats = EXPENSE_CATS.filter(function(c){ return groups[c]; })
+          .concat(Object.keys(groups).filter(function(c){ return EXPENSE_CATS.indexOf(c) === -1; }));
+        function makeBox(name, total, count, value){
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'ecat-box';
+          b.setAttribute('aria-pressed', expenseCatFilter === value ? 'true' : 'false');
+          b.innerHTML = '<div class="ec-name"></div><div class="ec-amt"></div><div class="ec-meta"></div>';
+          b.querySelector('.ec-name').textContent = name;
+          b.querySelector('.ec-amt').textContent = money(total);
+          b.querySelector('.ec-meta').textContent = 'এই মাসে · ' + bn(count) + 'টি এন্ট্রি';
+          b.addEventListener('click', function(){
+            expenseCatFilter = (expenseCatFilter === value) ? null : value;
+            renderExpenses();
+          });
+          box.appendChild(b);
+        }
+        var allTotal = cats.reduce(function(a,c){ return a + groups[c].total; }, 0);
+        makeBox('সব খরচ', allTotal, rows.length, null);
+        cats.forEach(function(c){ makeBox(c, groups[c].total, groups[c].count, c); });
+      }
+      function renderExpenses(){
+        var list = el('expense-list'); list.innerHTML = '';
+        var rows = allExpenses().filter(expenseVisible).slice().sort(function(a,b){
+          return String(b.d || TODAY_ISO).localeCompare(String(a.d || TODAY_ISO));
+        });
+        renderExpenseCats(rows);
+        var shown = expenseCatFilter ? rows.filter(function(x){ return expenseCat(x.cat) === expenseCatFilter; }) : rows;
+        if (!shown.length){
+          list.innerHTML = '<p class="muted">এখনো কোনো খরচ যোগ হয়নি। নিচের ফর্মে যোগ করলেই হিসাব আপডেট হবে।</p>';
+        }
+        shown.slice(0, 62).forEach(function(x){
+          var d = document.createElement('div'); d.className = 'row-item';
+          d.innerHTML = '<div class="main"><div class="name"></div><div class="meta"></div></div><div class="amt"></div>';
+          d.querySelector('.name').textContent = expenseCat(x.cat);
+          d.querySelector('.meta').textContent = (x.d ? fmtDate(x.d) + ' · ' : '') + (x.shop ? SHOPNAME[x.shop] + ' · ' : '') + (x.note || '');
+          d.querySelector('.amt').textContent = money(x.amt);
+          list.appendChild(d);
+        });
+        var ym = TODAY_ISO.slice(0,7);
+        var total = shown.filter(function(x){ return !x.d || x.d.slice(0,7) === ym; })
+          .reduce(function(a,x){ return a + (Number(x.amt) || 0); }, 0);
+        el('expense-total').textContent = money(total);
+        var tl = el('expense-total-label');
+        if (tl) tl.textContent = 'এই মাসের মোট খরচ — ' + (expenseShop === 'lb' ? 'Lovebirds' : 'KSS') + (expenseCatFilter ? ' · ' + expenseCatFilter : '');
+        return total;
+      }
       function renderExpenses(){
         var list = el('expense-list'); list.innerHTML = '';
         var rows = allExpenses().filter(expenseVisible).slice().sort(function(a,b){
@@ -3029,6 +3099,7 @@
         b.addEventListener('click', function(){
           if (currentUser === 'konok' && b.getAttribute('data-eshop') !== 'lb') return;
           expenseShop = b.getAttribute('data-eshop');
+          expenseCatFilter = null;
           document.querySelectorAll('.eshop-btn').forEach(function(x){
             x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
           });
