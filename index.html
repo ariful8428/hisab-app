@@ -84,6 +84,14 @@
       }
       .shop-btn[aria-pressed="true"]{background:#fff;color:#084c38;border-color:#fff}
       .shop-btn:focus-visible,.tab-btn:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+      .shop-boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .shop-box{background:#fff;border:2px solid #cfe6d6;border-radius:16px;padding:12px 14px;text-align:left;cursor:pointer;font:inherit;color:#1a3c24;min-height:76px;box-shadow:var(--shadow)}
+      .shop-box .sb-name{font-size:17px;font-weight:800;display:block}
+      .shop-box .sb-total{font-size:20px;font-weight:800;color:#0b6e4f;display:block;margin-top:2px}
+      .shop-box .sb-note{font-size:12.5px;color:#4c6b55;display:block}
+      .shop-box[aria-pressed="true"]{background:#dff0e2;border-color:#0b6e4f;box-shadow:0 0 0 2px rgba(11,110,79,.25)}
+      .shop-all{margin-top:8px;background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#eafaf2;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;cursor:pointer;min-height:32px}
+      .shop-all[aria-pressed="true"]{background:#fff;color:#084c38}
 
       /* ---------- KPI ---------- */
       .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0 4px}
@@ -484,12 +492,11 @@
 
     <div class="topbar">
       <div class="wrap">
-        <div class="shops" role="group" aria-label="দোকান বেছে নিন">
-          <button class="shop-btn" data-shop="all" aria-pressed="true">সব দোকান</button>
-          <button class="shop-btn" data-shop="kss" aria-pressed="false">KSS (খুচরা)</button>
-          <button class="shop-btn" data-shop="lb" aria-pressed="false">Lovebirds</button>
-          <button class="shop-btn" data-shop="ws" aria-pressed="false">পাইকারি</button>
+        <div class="shop-boxes" role="group" aria-label="দোকান বেছে নিন">
+          <button type="button" class="shop-box shop-btn" data-shop="kss" aria-pressed="false"><span class="sb-name">KSS</span><span class="sb-total" id="box-kss-total">৳0</span><span class="sb-note" id="box-kss-note">শুধু KSS-এর হিসাব দেখুন</span></button>
+          <button type="button" class="shop-box shop-btn" data-shop="lb" aria-pressed="false"><span class="sb-name">Lovebirds</span><span class="sb-total" id="box-lb-total">৳0</span><span class="sb-note" id="box-lb-note">শুধু Lovebirds-এর হিসাব দেখুন</span></button>
         </div>
+        <button type="button" class="shop-all shop-btn" data-shop="all" aria-pressed="true">সব দোকান একসাথে</button>
       </div>
     </div>
 
@@ -507,9 +514,9 @@
         <div class="pos-sec" id="today-sec"><h2>আজকের হিসাব</h2><button type="button" class="pos-details" id="pos-details">বিস্তারিত ›</button></div>
         <div class="pos-stats" id="pos-stats">
           <div class="pos-stat"><span class="pos-ic-box blue"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><div><p class="pos-stat-label" id="kpi-today-label">আজ — ২৬ ডিসেম্বর</p><p class="pos-stat-value" id="kpi-today">৳13,455</p><p class="pos-stat-note" id="kpi-today-note">8টি অর্ডার</p></div></div>
-          <div class="pos-stat"><span class="pos-ic-box orange"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 11h-13z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg></span><div><p class="pos-stat-label">মাসের মোট বিক্রি</p><p class="pos-stat-value" id="kpi-month">৳287,942</p><p class="pos-stat-note" id="kpi-month-note">121টি অর্ডার · ডেলিভারি চার্জসহ</p></div></div>
+          <div class="pos-stat"><span class="pos-ic-box orange"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 11h-13z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg></span><div><p class="pos-stat-label" id="kpi-month-label">মাসের মোট বিক্রি</p><p class="pos-stat-value" id="kpi-month">৳287,942</p><p class="pos-stat-note" id="kpi-month-note">121টি অর্ডার · ডেলিভারি চার্জসহ</p></div></div>
           <div class="pos-stat" id="kpi-card-kss"><span class="pos-ic-box green"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></span><div><p class="pos-stat-label">KSS — ডিসেম্বর</p><p class="pos-stat-value" id="kpi-kss">৳253,012</p><p class="pos-stat-note">106টি অর্ডার</p></div></div>
-          <div class="pos-stat"><span class="pos-ic-box red"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1 4.5 2.5C12 6 13.5 5 15.5 5 19 5 21 8.5 20.5 12c-1 4.3-8.5 9-8.5 9z"/></svg></span><div><p class="pos-stat-label">Lovebirds — ডিসেম্বর</p><p class="pos-stat-value" id="kpi-lb">৳34,930</p><p class="pos-stat-note">15টি অর্ডার</p></div></div>
+          <div class="pos-stat" id="kpi-card-lb"><span class="pos-ic-box red"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1 4.5 2.5C12 6 13.5 5 15.5 5 19 5 21 8.5 20.5 12c-1 4.3-8.5 9-8.5 9z"/></svg></span><div><p class="pos-stat-label">Lovebirds — ডিসেম্বর</p><p class="pos-stat-value" id="kpi-lb">৳34,930</p><p class="pos-stat-note">15টি অর্ডার</p></div></div>
         </div>
 
         <div class="pos-sec"><h2>দ্রুত মেনু</h2></div>
@@ -549,7 +556,7 @@
 
         <div class="grid2">
           <div class="card" id="weekly-card">
-            <h3 class="sub" style="margin-top:0">সপ্তাহ অনুযায়ী বিক্রি — ডিসেম্বর (KSS + Lovebirds)</h3>
+            <h3 class="sub" id="weekly-title" style="margin-top:0">সপ্তাহ অনুযায়ী বিক্রি — ডিসেম্বর (KSS + Lovebirds)</h3>
             <div class="bars" role="img" aria-label="বার চার্ট: 1 থেকে 7 ডিসেম্বর 65,889 টাকা, 8 থেকে 14 ডিসেম্বর 87,178 টাকা, 15 থেকে 21 ডিসেম্বর 89,815 টাকা, 22 থেকে 31 ডিসেম্বর 45,060 টাকা">
               <div class="bar-col"><span class="bar-val">৳65,889</span><div class="bar" style="height:73%"></div><span class="bar-lab">1–7 ডিসে. · 30 অর্ডার</span></div>
               <div class="bar-col"><span class="bar-val">৳87,178</span><div class="bar" style="height:97%"></div><span class="bar-lab">8–14 ডিসে. · 31 অর্ডার</span></div>
@@ -562,7 +569,7 @@
           <div class="card" id="shop-status-card">
             <h3 class="sub" style="margin-top:0">দোকানভেদে অবস্থা</h3>
             <div class="row-item" id="shoprow-kss"><div class="main"><div class="name">Korean Skin Care Shop (KSS)</div><div class="meta">খুচরা · ওয়েবসাইট + মেসেঞ্জার অর্ডার</div></div><div class="amt">মাসে ৳<span id="sum-kss">253,012</span><small id="sum-kss-today">106টি অর্ডার · আজ ৳13,455</small></div></div>
-            <div class="row-item"><div class="main"><div class="name">Lovebirds Korean Cosmetics</div><div class="meta">খুচরা · আলাদা স্টক শিট</div></div><div class="amt">মাসে ৳<span id="sum-lb">34,930</span><small id="sum-lb-note">15টি অর্ডার</small></div></div>
+            <div class="row-item" id="shoprow-lb"><div class="main"><div class="name">Lovebirds Korean Cosmetics</div><div class="meta">খুচরা · আলাদা স্টক শিট</div></div><div class="amt">মাসে ৳<span id="sum-lb">34,930</span><small id="sum-lb-note">15টি অর্ডার</small></div></div>
             <div class="row-item" id="shoprow-ws"><div class="main"><div class="name">পাইকারি — koreasourcebd.com</div><div class="meta">লগইন ছাড়া দাম দেখা যায় না · ন্যূনতম অর্ডার ৳8,000 বা একই পণ্য 3+ পিস</div></div><div class="amt">156টি পণ্য<small>27টি স্টক আউট</small></div></div>
           </div>
         </div>
@@ -684,7 +691,7 @@
         </div>
         </div>
 <div class="fblock" id="fb-stock-table">
-        <h2 class="sec">স্টক — KSS + Lovebirds একসাথে</h2>
+        <h2 class="sec" id="stock-title">স্টক — KSS + Lovebirds একসাথে</h2>
         <div class="search-card">
           <p class="search-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> খুঁজুন</p>
           <div class="stock-tools">
@@ -927,6 +934,12 @@
                 <option>অন্যান্য</option>
               </select>
             </label>
+            <label class="f">দোকান
+              <select id="ef-shop">
+                <option value="kss">KSS</option>
+                <option value="lb">Lovebirds</option>
+              </select>
+            </label>
             <label class="f">টাকার পরিমাণ (৳)
               <input type="number" id="ef-amt" min="1" step="1" inputmode="numeric" placeholder="যেমন: 500" />
             </label>
@@ -945,8 +958,8 @@
           <div class="card">
             <h3 class="sub" style="margin-top:0">ডিসেম্বর 2026 — মাসিক অবস্থা (10 ডিসে. এন্ট্রি করা)</h3>
             <div class="row-item"><div class="main"><div class="name">মোট বিক্রি (10 ডিসে.)</div><div class="meta">121টি অর্ডার · প্রতিদিন গড়ে ৳11,075</div></div><div class="amt" id="rep-total">৳287,942</div></div>
-            <div class="row-item"><div class="main"><div class="name">KSS বিক্রি</div><div class="meta">106টি অর্ডার · সবচেয়ে বড় একক অর্ডার: Sania — ৳11,700 (8 ডিসে.)</div></div><div class="amt" id="rep-kss">৳253,012</div></div>
-            <div class="row-item"><div class="main"><div class="name">Lovebirds বিক্রি</div><div class="meta">15টি অর্ডার</div></div><div class="amt" id="rep-lb">৳34,930</div></div>
+            <div class="row-item" id="rep-row-kss"><div class="main"><div class="name">KSS বিক্রি</div><div class="meta">106টি অর্ডার · সবচেয়ে বড় একক অর্ডার: Sania — ৳11,700 (8 ডিসে.)</div></div><div class="amt" id="rep-kss">৳253,012</div></div>
+            <div class="row-item" id="rep-row-lb"><div class="main"><div class="name">Lovebirds বিক্রি</div><div class="meta">15টি অর্ডার</div></div><div class="amt" id="rep-lb">৳34,930</div></div>
             <div class="row-item"><div class="main"><div class="name">খরচের রেকর্ড</div><div class="meta">Business Hisab শিটে ডিসেম্বরের খরচের এন্ট্রি পাওয়া যায়নি — তাই লাভের হিসাব এখানে দেখানো হয়নি; কেনা দামসহ লাভ মাসিক প্রফিট শিটে হিসাব হয়</div></div><div class="amt">রেকর্ড নেই</div></div>
             <div class="row-item"><div class="main"><div class="name">বিক্রি − এই সেশনে যোগ করা খরচ</div><div class="meta">নিচের ফর্মে খরচ যোগ করলে এখান থেকে কমবে</div></div><div class="amt" id="net-today">৳287,942<small>খরচ যোগ হলে কমবে</small></div></div>
             <div style="margin-top:12px">
@@ -2677,11 +2690,13 @@
       }
 
       /* ---------- render: expenses ---------- */
+      function expenseShop(x){ return x.shop === 'lb' ? 'lb' : 'kss'; }
+      function scopedExpenses(){ return expenses.filter(function(x){ return currentShop === 'all' || expenseShop(x) === currentShop; }); }
       function renderExpenses(){
         var boxes = el('expense-boxes'); if (!boxes) return 0;
         boxes.innerHTML = '';
         EXPENSE_CATS.forEach(function(cat){
-          var items = expenses.filter(function(x){ return expenseCat(x.cat) === cat; });
+          var items = scopedExpenses().filter(function(x){ return expenseCat(x.cat) === cat; });
           var sum = items.reduce(function(a,x){ return a + x.amt; }, 0);
           var b = document.createElement('button'); b.type = 'button';
           b.className = 'exp-box' + (selectedExpenseCat === cat ? ' sel' : '');
@@ -2700,7 +2715,7 @@
           var h = document.createElement('h3'); h.className = 'sub';
           h.textContent = selectedExpenseCat + ' — তারিখ অনুযায়ী';
           detail.appendChild(h);
-          var rows = expenses.filter(function(x){ return expenseCat(x.cat) === selectedExpenseCat; })
+          var rows = scopedExpenses().filter(function(x){ return expenseCat(x.cat) === selectedExpenseCat; })
             .slice().sort(function(a,b){ return String(b.d || '').localeCompare(String(a.d || '')); });
           if (!rows.length){
             detail.innerHTML += '<p class="muted">এই খাতে এখনো কোনো খরচ যোগ হয়নি।</p>';
@@ -2714,7 +2729,7 @@
             detail.appendChild(d);
           });
         }
-        var total = expenses.reduce(function(a,x){ return a + x.amt; }, 0);
+        var total = scopedExpenses().reduce(function(a,x){ return a + x.amt; }, 0);
         el('expense-total').textContent = money(total);
         return total;
       }
@@ -2805,7 +2820,7 @@
         var tTotal = monthSales.filter(function(s){ return s.d === TODAY_ISO && sf(s); })
                                .reduce(function(a,s){ return a + saleTotal(s); }, 0);
         var tCount = monthSales.filter(function(s){ return s.d === TODAY_ISO && sf(s); }).length;
-        var eTotal = expenses.reduce(function(a,x){ return a + x.amt; }, 0);
+        var eTotal = scopedExpenses().reduce(function(a,x){ return a + x.amt; }, 0);
         var codOpen = deliveries.filter(function(d){ return d.d === TODAY_ISO && d.status !== 'done' && (currentUser !== 'konok' || d.shop === 'lb'); })
                                 .reduce(function(a,d){ return a + d.cod; }, 0);
         el('kpi-month').textContent = money(mTotal);
@@ -2816,8 +2831,8 @@
         var kssToday = monthSales.filter(function(s){ return s.d === TODAY_ISO && s.s === 'kss'; }).reduce(function(a,s){ return a + saleTotal(s); }, 0);
         el('sum-kss-today').textContent = bn(kssCount) + 'টি অর্ডার · আজ ' + money(kssToday);
         el('kpi-today-note').textContent = bn(tCount) + 'টি অর্ডার' + (currentShop !== 'lb' ? ' · পিকআপ ব্যাচে COD বাকি ' + money(codOpen) : '');
-        if (el('rep-total')) el('rep-total').textContent = money(monthSales.reduce(function(a,s){ return a + saleTotal(s); }, 0) - retSum(returnsNov));
-        el('net-today').innerHTML = money(monthSales.reduce(function(a,s){ return a + saleTotal(s); }, 0) - retSum(returnsNov) - eTotal) + '<small>খরচ যোগ হলে কমবে</small>';
+        if (el('rep-total')) el('rep-total').textContent = money(mTotal);
+        el('net-today').innerHTML = money(mTotal - eTotal) + '<small>খরচ যোগ হলে কমবে</small>';
         var kssMonth = monthSales.filter(function(s){ return s.s === 'kss'; })
                           .reduce(function(a,s){ return a + saleTotal(s); }, 0) - retSum(returnsNov.filter(function(r){ return r.s === 'kss'; }));
         var lbMonth = monthSales.filter(function(s){ return s.s === 'lb'; })
@@ -2830,9 +2845,9 @@
         /* weekly bars: 1-7 / 8-14 / 15-21 / 22-31, delivery shoho */
         var wkRanges = [[1,7],[8,14],[15,21],[22,31]];
         var wkVals = wkRanges.map(function(rg){
-          var rows = monthSales.filter(function(s){ var dd = parseInt(s.d.split('-')[2],10); return dd >= rg[0] && dd <= rg[1]; });
+          var rows = monthSales.filter(function(s){ var dd = parseInt(s.d.split('-')[2],10); return dd >= rg[0] && dd <= rg[1] && sf(s); });
           var v = rows.reduce(function(a,s){ return a + saleTotal(s); }, 0);
-          if (rg[0] === 1) v -= retSum(returnsNov);
+          if (rg[0] === 1) v -= retSum(returnsNov.filter(sf));
           return { v: v, n: rows.length };
         });
         var wkMax = Math.max.apply(null, wkVals.map(function(x){ return x.v; }).concat([1]));
@@ -2844,6 +2859,24 @@
         });
         el('sum-kss').textContent = bn((monthSales.filter(function(s){ return s.s === 'kss'; })
                           .reduce(function(a,s){ return a + saleTotal(s); }, 0) - retSum(returnsNov.filter(function(r){ return r.s === 'kss'; }))).toLocaleString('en-IN'));
+        /* shop boxes + scope visibility */
+        var isKonok2 = currentUser === 'konok';
+        if (el('box-kss-total')) el('box-kss-total').textContent = isKonok2 ? 'স্টক দেখুন' : money(kssMonth);
+        if (el('box-kss-note')) el('box-kss-note').textContent = isKonok2 ? 'শুধু KSS স্টক' : (bn(monthSales.filter(function(s){ return s.s==='kss'; }).length) + 'টি অর্ডার · শুধু KSS হিসাব');
+        if (el('box-lb-total')) el('box-lb-total').textContent = money(lbMonth);
+        if (el('box-lb-note')) el('box-lb-note').textContent = bn(monthSales.filter(function(s){ return s.s==='lb'; }).length) + 'টি অর্ডার · শুধু Lovebirds হিসাব';
+        var showKss = currentShop !== 'lb', showLb = currentShop !== 'kss';
+        if (el('kpi-card-kss') && !isKonok2) el('kpi-card-kss').style.display = showKss ? '' : 'none';
+        if (el('kpi-card-lb')) el('kpi-card-lb').style.display = showLb ? '' : 'none';
+        if (el('shoprow-kss')) el('shoprow-kss').style.display = showKss ? '' : 'none';
+        if (el('shoprow-lb')) el('shoprow-lb').style.display = showLb ? '' : 'none';
+        if (el('shoprow-ws')) el('shoprow-ws').style.display = currentShop === 'all' ? '' : 'none';
+        if (el('rep-row-kss')) el('rep-row-kss').style.display = showKss ? '' : 'none';
+        if (el('rep-row-lb')) el('rep-row-lb').style.display = showLb ? '' : 'none';
+        if (el('weekly-title')) el('weekly-title').textContent = 'সপ্তাহ অনুযায়ী বিক্রি — ডিসেম্বর (' + (isKonok2 ? 'Lovebirds' : (currentShop === 'all' ? 'KSS + Lovebirds' : SHOPNAME[currentShop])) + ')';
+        if (el('kpi-month-label')) el('kpi-month-label').textContent = (isKonok2 || currentShop === 'all') ? 'মাসের মোট বিক্রি' : SHOPNAME[currentShop] + ' — মাসের বিক্রি';
+        if (el('stock-title')) el('stock-title').textContent = currentShop === 'all' ? 'স্টক — KSS + Lovebirds একসাথে' : 'স্টক — ' + SHOPNAME[currentShop];
+        var efs = el('ef-shop'); if (efs && (currentShop === 'kss' || currentShop === 'lb')) efs.value = currentShop;
         var fn = el('footer-note');
         if (fn) fn.textContent = 'ডিসেম্বর 2026-এর 6 তারিখের ' + (currentUser === 'konok' ? 'Lovebirds-এর সব বিক্রি (' + bn(mCount) + 'টি অর্ডার)' : 'সব বিক্রি (' + bn(mCount) + 'টি অর্ডার)') + ' শিট থেকে এন্ট্রি করা হয়েছে। স্টকের প্রতিটি পণ্যের পাশে শিটের মেয়াদ শেষের তারিখ দেওয়া আছে, আর 171টি পণ্যের তারিখসহ পুরো মেয়াদের তালিকা “স্টক” অংশে আছে। এই পেজটি শেয়ার করলে সবাই একই হিসাব দেখতে পাবে। অপারেটরের যোগ করা বিক্রি/খরচ/স্টক শুধু এই সেশনে থাকে — স্থায়ী হিসাবের জন্য শিটই মূল রেকর্ড, প্রতিদিনের এন্ট্রি শিটে ওঠে।';
         renderSales();
@@ -2996,10 +3029,11 @@
         /* ---------- shop switcher ---------- */
       document.querySelectorAll('.shop-btn').forEach(function(b){
         b.addEventListener('click', function(){
-          document.querySelectorAll('.shop-btn').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
-          b.setAttribute('aria-pressed','true');
-          currentShop = b.getAttribute('data-shop');
-          renderStock(); renderExpiry(); renderReorder(); renderExpSoon(); renderCustomers(); refreshTotals();
+          var shop = b.getAttribute('data-shop');
+          /* eki box abar click korle sob dokan fire ashe */
+          currentShop = (shop !== 'all' && currentShop === shop) ? 'all' : shop;
+          document.querySelectorAll('.shop-btn').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-shop') === currentShop ? 'true' : 'false'); });
+          renderStock(); renderExpiry(); renderReorder(); renderExpSoon(); renderCustomers(); renderDeliveries(); renderExpenses(); refreshTotals();
         });
       });
 
@@ -3195,7 +3229,7 @@
         var msg = el('expense-msg'); msg.classList.remove('err');
         var amt = parseInt(el('ef-amt').value, 10);
         if (isNaN(amt) || amt < 1){ msg.textContent = 'টাকার পরিমাণ লিখুন।'; msg.classList.add('err'); return; }
-        expenses.push({ d: new Date().toISOString().slice(0,10), cat: expenseCat(el('ef-cat').value), amt: amt, note: el('ef-note').value.trim() }); saveExpenses(); selectedExpenseCat = expenseCat(el('ef-cat').value);
+        expenses.push({ d: new Date().toISOString().slice(0,10), cat: expenseCat(el('ef-cat').value), amt: amt, note: el('ef-note').value.trim(), shop: el('ef-shop') ? el('ef-shop').value : 'kss' }); saveExpenses(); selectedExpenseCat = expenseCat(el('ef-cat').value);
         msg.textContent = 'খরচ যোগ হয়েছে ✓ মোট আজকের খরচ এখন ' + money(expenses.reduce(function(a,x){ return a+x.amt; },0)) + '।';
         el('ef-amt').value = ''; el('ef-note').value = '';
         renderExpenses(); refreshTotals();
