@@ -895,12 +895,12 @@
 
 <div class="fblock" id="fb-expense">
         <div class="card">
-          <h3 class="sub" style="margin-top:0">আজকের খরচ</h3>
+          <h3 class="sub" style="margin-top:0">খরচের হিসাব — তারিখ অনুযায়ী (বুস্টিংসহ)</h3>
           <div id="expense-list">
-            <p class="muted" id="expense-empty">আজ এখনো কোনো খরচ যোগ হয়নি। নিচের ফর্মে যোগ করলেই হিসাব আপডেট হবে।</p>
+            <p class="muted" id="expense-empty">খরচ লোড হচ্ছে…</p>
           </div>
           <div class="row-item" style="border-top:2px solid var(--line);margin-top:4px">
-            <div class="main"><div class="name">মোট খরচ</div></div>
+            <div class="main"><div class="name">এই মাসের মোট খরচ</div></div>
             <div class="amt" id="expense-total">৳0</div>
           </div>
         </div>
@@ -2193,6 +2193,36 @@
       ];
 
       var expenses = [];
+      /* Permanent boosting expense entries (boosting-expenses.json) — Muse protidin
+         sokale ager diner Facebook boosting khoroch ekhane bosay ($1 = 120 taka).
+         Session-e operator-er jog kora khoroch alada thake. */
+      var permanentExpenses = [];
+      function allExpenses(){ return permanentExpenses.concat(expenses); }
+      /* Shop onujayi khoroch: taka (Lovebirds) sudhu Lovebirds-e, dollar (KSS) sudhu KSS-e;
+         'sob dokan' view-te dutai dekhabe. */
+      function expenseVisible(x){
+        if (currentUser === 'konok') return x.shop === 'lb';
+        if (currentShop === 'all') return true;
+        return !x.shop || x.shop === currentShop;
+      }
+      function expenseMonthTotal(){
+        var ym = TODAY_ISO.slice(0,7);
+        return allExpenses().filter(function(x){ return expenseVisible(x) && (!x.d || x.d.slice(0,7) === ym); })
+          .reduce(function(a,x){ return a + (Number(x.amt) || 0); }, 0);
+      }
+      function loadBoostingExpenses(){
+        if (!window.fetch) return;
+        fetch('boosting-expenses.json?ts=' + Date.now())
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(data){
+            if (!data || !data.entries) return;
+            permanentExpenses = data.entries.filter(function(x){
+              return x && x.d && isFinite(Number(x.amt));
+            });
+            renderExpenses(); refreshTotals();
+          })
+          .catch(function(){});
+      }
       /* খরচের খাত — user-er exact list (2026-12-26) */
       var EXPENSE_CATS = ['পাঠাও কুরিয়ার খরচ', 'কুরিয়ার কার্টুন', 'কুরিয়ার পলি', 'কস টেপ', 'বিজ্ঞাপন (ফেইসবুক)', 'ভিজিটিং কার্ড', 'মেমো খরচ', 'অন্যান্য'];
       function expenseCat(cat){
@@ -2669,18 +2699,21 @@
       /* ---------- render: expenses ---------- */
       function renderExpenses(){
         var list = el('expense-list'); list.innerHTML = '';
-        if (!expenses.length){
-          list.innerHTML = '<p class="muted">আজ এখনো কোনো খরচ যোগ হয়নি। নিচের ফর্মে যোগ করলেই হিসাব আপডেট হবে।</p>';
+        var rows = allExpenses().filter(expenseVisible).slice().sort(function(a,b){
+          return String(b.d || TODAY_ISO).localeCompare(String(a.d || TODAY_ISO));
+        });
+        if (!rows.length){
+          list.innerHTML = '<p class="muted">এখনো কোনো খরচ যোগ হয়নি। নিচের ফর্মে যোগ করলেই হিসাব আপডেট হবে।</p>';
         }
-        expenses.forEach(function(x){
+        rows.slice(0, 62).forEach(function(x){
           var d = document.createElement('div'); d.className = 'row-item';
           d.innerHTML = '<div class="main"><div class="name"></div><div class="meta"></div></div><div class="amt"></div>';
           d.querySelector('.name').textContent = expenseCat(x.cat);
-          d.querySelector('.meta').textContent = x.note || '';
+          d.querySelector('.meta').textContent = (x.d ? fmtDate(x.d) + ' · ' : '') + (x.shop ? SHOPNAME[x.shop] + ' · ' : '') + (x.note || '');
           d.querySelector('.amt').textContent = money(x.amt);
           list.appendChild(d);
         });
-        var total = expenses.reduce(function(a,x){ return a + x.amt; }, 0);
+        var total = expenseMonthTotal();
         el('expense-total').textContent = money(total);
         return total;
       }
@@ -2771,7 +2804,7 @@
         var tTotal = monthSales.filter(function(s){ return s.d === TODAY_ISO && sf(s); })
                                .reduce(function(a,s){ return a + saleTotal(s); }, 0);
         var tCount = monthSales.filter(function(s){ return s.d === TODAY_ISO && sf(s); }).length;
-        var eTotal = expenses.reduce(function(a,x){ return a + x.amt; }, 0);
+        var eTotal = expenseMonthTotal();
         var codOpen = deliveries.filter(function(d){ return d.d === TODAY_ISO && d.status !== 'done' && (currentUser !== 'konok' || d.shop === 'lb'); })
                                 .reduce(function(a,d){ return a + d.cod; }, 0);
         el('kpi-month').textContent = money(mTotal);
@@ -2965,7 +2998,7 @@
           document.querySelectorAll('.shop-btn').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
           b.setAttribute('aria-pressed','true');
           currentShop = b.getAttribute('data-shop');
-          renderStock(); renderExpiry(); renderReorder(); renderExpSoon(); renderCustomers(); refreshTotals();
+          renderStock(); renderExpiry(); renderReorder(); renderExpSoon(); renderCustomers(); renderExpenses(); refreshTotals();
         });
       });
 
@@ -3161,7 +3194,7 @@
         var msg = el('expense-msg'); msg.classList.remove('err');
         var amt = parseInt(el('ef-amt').value, 10);
         if (isNaN(amt) || amt < 1){ msg.textContent = 'টাকার পরিমাণ লিখুন।'; msg.classList.add('err'); return; }
-        expenses.push({ cat: expenseCat(el('ef-cat').value), amt: amt, note: el('ef-note').value.trim() });
+        expenses.push({ cat: expenseCat(el('ef-cat').value), amt: amt, note: el('ef-note').value.trim(), shop: (currentShop === 'kss' || currentShop === 'lb') ? currentShop : undefined });
         msg.textContent = 'খরচ যোগ হয়েছে ✓ মোট আজকের খরচ এখন ' + money(expenses.reduce(function(a,x){ return a+x.amt; },0)) + '।';
         el('ef-amt').value = ''; el('ef-note').value = '';
         renderExpenses(); refreshTotals();
@@ -4084,6 +4117,7 @@
       renderDaily();
       renderDeliveries();
       renderExpenses();
+      loadBoostingExpenses();
       renderReorder(); renderExpSoon(); renderCustomers(); renderWholesale();
       refreshTotals();
       }
