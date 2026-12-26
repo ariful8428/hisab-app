@@ -910,11 +910,13 @@
           <form class="op" id="expense-form">
             <label class="f">খরচের খাত
               <select id="ef-cat">
-                <option>প্যাকেজিং সামগ্রী</option>
-                <option>পাঠাও / কুরিয়ার খরচ</option>
-                <option>পণ্য কেনা (চালান)</option>
-                <option>দোকান / গুদাম খরচ</option>
-                <option>বিজ্ঞাপন (Facebook)</option>
+                <option>পাঠাও কুরিয়ার খরচ</option>
+                <option>কুরিয়ার কার্টুন</option>
+                <option>কুরিয়ার পলি</option>
+                <option>কস টেপ</option>
+                <option>বিজ্ঞাপন (ফেইসবুক)</option>
+                <option>ভিজিটিং কার্ড</option>
+                <option>মেমো খরচ</option>
                 <option>অন্যান্য</option>
               </select>
             </label>
@@ -2191,6 +2193,14 @@
       ];
 
       var expenses = [];
+      /* খরচের খাত — user-er exact list (2026-12-26) */
+      var EXPENSE_CATS = ['পাঠাও কুরিয়ার খরচ', 'কুরিয়ার কার্টুন', 'কুরিয়ার পলি', 'কস টেপ', 'বিজ্ঞাপন (ফেইসবুক)', 'ভিজিটিং কার্ড', 'মেমো খরচ', 'অন্যান্য'];
+      function expenseCat(cat){
+        if (EXPENSE_CATS.indexOf(cat) !== -1) return cat;
+        if (cat === 'পাঠাও / কুরিয়ার খরচ') return 'পাঠাও কুরিয়ার খরচ';
+        if (cat === 'বিজ্ঞাপন (Facebook)') return 'বিজ্ঞাপন (ফেইসবুক)';
+        return 'অন্যান্য';
+      }
       var currentShop = 'all';
 
       /* ---------- LOGIN — Ariful + Rashidul + Konok ----------
@@ -2665,7 +2675,7 @@
         expenses.forEach(function(x){
           var d = document.createElement('div'); d.className = 'row-item';
           d.innerHTML = '<div class="main"><div class="name"></div><div class="meta"></div></div><div class="amt"></div>';
-          d.querySelector('.name').textContent = x.cat;
+          d.querySelector('.name').textContent = expenseCat(x.cat);
           d.querySelector('.meta').textContent = x.note || '';
           d.querySelector('.amt').textContent = money(x.amt);
           list.appendChild(d);
@@ -3151,7 +3161,7 @@
         var msg = el('expense-msg'); msg.classList.remove('err');
         var amt = parseInt(el('ef-amt').value, 10);
         if (isNaN(amt) || amt < 1){ msg.textContent = 'টাকার পরিমাণ লিখুন।'; msg.classList.add('err'); return; }
-        expenses.push({ cat: el('ef-cat').value, amt: amt, note: el('ef-note').value.trim() });
+        expenses.push({ cat: expenseCat(el('ef-cat').value), amt: amt, note: el('ef-note').value.trim() });
         msg.textContent = 'খরচ যোগ হয়েছে ✓ মোট আজকের খরচ এখন ' + money(expenses.reduce(function(a,x){ return a+x.amt; },0)) + '।';
         el('ef-amt').value = ''; el('ef-note').value = '';
         renderExpenses(); refreshTotals();
