@@ -2198,9 +2198,12 @@
          Session-e operator-er jog kora khoroch alada thake. */
       var permanentExpenses = [];
       function allExpenses(){ return permanentExpenses.concat(expenses); }
-      /* Shop onujayi khoroch: taka (Lovebirds) sudhu Lovebirds-e, dollar (KSS) sudhu KSS-e;
-         'sob dokan' view-te dutai dekhabe. */
+      /* Boosting dekhar niyom (owner, 2026-12-26): Lovebirds taka boosting SUDHU Konok
+         dekhbe — owner/Rashidul dekhbe na. KSS dollar boosting Konok dekhbe na,
+         owner/Rashidul KSS ba 'sob dokan' view-te dekhbe. */
       function expenseVisible(x){
+        if (x.bdt !== undefined) return currentUser === 'konok';
+        if (x.usd !== undefined) return currentUser !== 'konok' && (currentShop === 'all' || currentShop === 'kss');
         if (currentUser === 'konok') return x.shop === 'lb';
         if (currentShop === 'all') return true;
         return !x.shop || x.shop === currentShop;
@@ -2254,7 +2257,9 @@
         var wk = el('weekly-card'); if (wk) wk.style.display = 'none';
         var sc = el('shop-status-card'); if (sc) sc.style.display = 'none';
         var pd = el('pos-details'); if (pd) pd.style.display = 'none';
-        document.querySelectorAll('.pos-q[data-focus="fb-expense"], .pos-q[data-focus="fb-monthly"], .pos-q[data-focus="fb-loyalty"], .pos-q[data-focus="fb-wholesale"], .pos-q[data-focus="fb-order"], .pos-q[data-site]').forEach(function(b){ b.style.display = 'none'; });
+        document.querySelectorAll('.pos-q[data-focus="fb-monthly"], .pos-q[data-focus="fb-loyalty"], .pos-q[data-focus="fb-wholesale"], .pos-q[data-focus="fb-order"], .pos-q[data-site]').forEach(function(b){ b.style.display = 'none'; });
+        /* Konok khoroch list dekhbe (Lovebirds boosting), kintu khoroch jog korar form na */
+        var ef = el('expense-form'); if (ef && ef.closest('.card')) ef.closest('.card').style.display = 'none';
         var sfs = el('sf-shop'); if (sfs) { sfs.value = 'lb'; sfs.disabled = true; }
       }
       function restoreSession(){
@@ -2949,7 +2954,7 @@
           document.body.classList.remove('in-menu');
         }
         function focusBlock(id){
-          if (currentUser === 'konok' && (id === 'fb-expense' || id === 'fb-monthly' || id === 'fb-loyalty' || id === 'fb-wholesale' || id === 'fb-order')) return;
+          if (currentUser === 'konok' && (id === 'fb-monthly' || id === 'fb-loyalty' || id === 'fb-wholesale' || id === 'fb-order')) return;
           clearFocus();
           var b = el(id); if(!b) return;
           var panel = b.closest('section.panel'); if(!panel) return;
