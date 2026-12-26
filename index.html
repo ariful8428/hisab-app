@@ -2237,6 +2237,23 @@
         if (!expenses.some(function(x){ return x.note && x.note.indexOf(s.note.split(' (')[0]) !== -1; })) expenses.push(s);
       });
       saveExpenses();
+
+      /* Visiting card auto khoroch — 21 Dec 2026 theke proti parcel-e 1 card, proti card 1.2 taka (Ariful, 2026-12-26).
+         monthSales order count theke date+shop onujayi auto hisab; purono auto entry soriye notun kore bosay, duplicate hobe na. */
+      expenses = expenses.filter(function(x){ return !(x.note && x.note.indexOf('Visiting card auto') === 0); });
+      var vcGroups = {};
+      monthSales.forEach(function(s){
+        if (s.d >= '2026-12-21') {
+          var k = s.d + '|' + (s.s === 'lb' ? 'lb' : 'kss');
+          vcGroups[k] = (vcGroups[k] || 0) + 1;
+        }
+      });
+      Object.keys(vcGroups).sort().forEach(function(k){
+        var p = k.split('|'), n = vcGroups[k];
+        expenses.push({ d:p[0], cat:'ভিজিটিং কার্ড', amt:Math.round(n * 1.2 * 100) / 100,
+          note:'Visiting card auto ' + p[0] + ' (' + n + ' parcel x 1.2 taka)', shop:p[1] });
+      });
+      saveExpenses();
       /* খরচের খাত — user-er exact list (2026-12-26) */
       var EXPENSE_CATS = ['পাঠাও কুরিয়ার খরচ', 'কুরিয়ার কার্টুন', 'কুরিয়ার পলি', 'কস টেপ', 'বিজ্ঞাপন (ফেইসবুক)', 'ভিজিটিং কার্ড', 'মেমো খরচ', 'অন্যান্য'];
       function expenseCat(cat){
