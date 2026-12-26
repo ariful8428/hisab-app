@@ -2212,6 +2212,21 @@
       try { expenses = JSON.parse(localStorage.getItem('kssExpenses') || '[]'); if (!Array.isArray(expenses)) expenses = []; } catch(e){ expenses = []; }
       var selectedExpenseCat = null;
       function saveExpenses(){ try { localStorage.setItem('kssExpenses', JSON.stringify(expenses)); } catch(e){} }
+
+      /* Pathao charge seed — Invoice Hisab sheet theke (2026-12-26), delivery fee + COD fee 1% */
+      var PATHAO_SEED = [
+        { d:'2026-12-15', cat:'পাঠাও কুরিয়ার খরচ', amt:788.5, note:'Pathao invoice 151226KZYXEWL (delivery 670 + COD fee 118.5)', shop:'kss' },
+        { d:'2026-12-17', cat:'পাঠাও কুরিয়ার খরচ', amt:959.69, note:'Pathao invoice 171226KXBJSAM (delivery 865 + COD fee 94.69)', shop:'kss' },
+        { d:'2026-12-20', cat:'পাঠাও কুরিয়ার খরচ', amt:2436.68, note:'Pathao invoice 201226KEXEGWV (delivery 1985 + COD fee 451.68)', shop:'kss' },
+        { d:'2026-12-21', cat:'পাঠাও কুরিয়ার খরচ', amt:514.1, note:'Pathao invoice 211226KWXVOZX (delivery 460 + COD fee 54.1)', shop:'kss' },
+        { d:'2026-12-22', cat:'পাঠাও কুরিয়ার খরচ', amt:599.39, note:'Pathao invoice 221226KYLNTZY (delivery 500 + COD fee 99.39)', shop:'kss' },
+        { d:'2026-12-23', cat:'পাঠাও কুরিয়ার খরচ', amt:674.68, note:'Pathao invoice 231226KCEVOUC (delivery 602.5 + COD fee 72.18)', shop:'kss' },
+        { d:'2026-12-24', cat:'পাঠাও কুরিয়ার খরচ', amt:263.6, note:'Pathao invoice 241226KULBSTS (delivery 220 + COD fee 43.6)', shop:'kss' }
+      ];
+      PATHAO_SEED.forEach(function(s){
+        if (!expenses.some(function(x){ return x.note && x.note.indexOf(s.note.split(' (')[0]) !== -1; })) expenses.push(s);
+      });
+      saveExpenses();
       /* খরচের খাত — user-er exact list (2026-12-26) */
       var EXPENSE_CATS = ['পাঠাও কুরিয়ার খরচ', 'কুরিয়ার কার্টুন', 'কুরিয়ার পলি', 'কস টেপ', 'বিজ্ঞাপন (ফেইসবুক)', 'ভিজিটিং কার্ড', 'মেমো খরচ', 'অন্যান্য'];
       function expenseCat(cat){
