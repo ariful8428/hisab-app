@@ -90,7 +90,7 @@
       .shop-box .sb-total{font-size:20px;font-weight:800;color:#0b6e4f;display:block;margin-top:2px}
       .shop-box .sb-note{font-size:12.5px;color:#4c6b55;display:block}
       .shop-box[aria-pressed="true"]{background:#dff0e2;border-color:#0b6e4f;box-shadow:0 0 0 2px rgba(11,110,79,.25)}
-      .shop-all{margin-top:8px;background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#eafaf2;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;cursor:pointer;min-height:32px}
+      .shop-all{margin:8px 0 4px;background:#fff;border:1.5px solid #0b6e4f;color:#0b6e4f;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;cursor:pointer;min-height:32px}
       .shop-all[aria-pressed="true"]{background:#fff;color:#084c38}
 
       /* ---------- KPI ---------- */
@@ -490,15 +490,6 @@
         </div>
 
 
-    <div class="topbar">
-      <div class="wrap">
-        <div class="shop-boxes" role="group" aria-label="দোকান বেছে নিন">
-          <button type="button" class="shop-box shop-btn" data-shop="kss" aria-pressed="false"><span class="sb-name">KSS</span><span class="sb-total" id="box-kss-total">৳0</span><span class="sb-note" id="box-kss-note">শুধু KSS-এর হিসাব দেখুন</span></button>
-          <button type="button" class="shop-box shop-btn" data-shop="lb" aria-pressed="false"><span class="sb-name">Lovebirds</span><span class="sb-total" id="box-lb-total">৳0</span><span class="sb-note" id="box-lb-note">শুধু Lovebirds-এর হিসাব দেখুন</span></button>
-        </div>
-        <button type="button" class="shop-all shop-btn" data-shop="all" aria-pressed="true">সব দোকান একসাথে</button>
-      </div>
-    </div>
 
     
 
@@ -909,7 +900,12 @@
 
 <div class="fblock" id="fb-expense">
         <div class="card">
-          <h3 class="sub" style="margin-top:0">খরচের খাত</h3>
+        <div class="shop-boxes" role="group" aria-label="দোকান বেছে নিন">
+          <button type="button" class="shop-box shop-btn" data-shop="kss" aria-pressed="false"><span class="sb-name">KSS</span><span class="sb-total" id="box-kss-total">৳0</span><span class="sb-note" id="box-kss-note">শুধু KSS-এর খরচ দেখুন</span></button>
+          <button type="button" class="shop-box shop-btn" data-shop="lb" aria-pressed="false"><span class="sb-name">Lovebirds</span><span class="sb-total" id="box-lb-total">৳0</span><span class="sb-note" id="box-lb-note">শুধু Lovebirds-এর খরচ দেখুন</span></button>
+        </div>
+        <button type="button" class="shop-all shop-btn" data-shop="all" aria-pressed="true">সব দোকান একসাথে</button>
+          <h3 class="sub">খরচের খাত</h3>
           <p class="muted">খাতের বক্সে চাপ দিলে ওই খরচগুলো তারিখ অনুযায়ী দেখা যাবে।</p>
           <div id="expense-boxes" class="exp-grid"></div>
           <div id="expense-detail"></div>
@@ -2861,10 +2857,10 @@
                           .reduce(function(a,s){ return a + saleTotal(s); }, 0) - retSum(returnsNov.filter(function(r){ return r.s === 'kss'; }))).toLocaleString('en-IN'));
         /* shop boxes + scope visibility */
         var isKonok2 = currentUser === 'konok';
-        if (el('box-kss-total')) el('box-kss-total').textContent = isKonok2 ? 'স্টক দেখুন' : money(kssMonth);
-        if (el('box-kss-note')) el('box-kss-note').textContent = isKonok2 ? 'শুধু KSS স্টক' : (bn(monthSales.filter(function(s){ return s.s==='kss'; }).length) + 'টি অর্ডার · শুধু KSS হিসাব');
-        if (el('box-lb-total')) el('box-lb-total').textContent = money(lbMonth);
-        if (el('box-lb-note')) el('box-lb-note').textContent = bn(monthSales.filter(function(s){ return s.s==='lb'; }).length) + 'টি অর্ডার · শুধু Lovebirds হিসাব';
+        if (el('box-kss-total')) el('box-kss-total').textContent = money(expenses.filter(function(x){ return expenseShop(x)==='kss'; }).reduce(function(a,x){ return a+x.amt; },0));
+        if (el('box-kss-note')) el('box-kss-note').textContent = 'শুধু KSS-এর খরচ দেখুন';
+        if (el('box-lb-total')) el('box-lb-total').textContent = money(expenses.filter(function(x){ return expenseShop(x)==='lb'; }).reduce(function(a,x){ return a+x.amt; },0));
+        if (el('box-lb-note')) el('box-lb-note').textContent = 'শুধু Lovebirds-এর খরচ দেখুন';
         var showKss = currentShop !== 'lb', showLb = currentShop !== 'kss';
         if (el('kpi-card-kss') && !isKonok2) el('kpi-card-kss').style.display = showKss ? '' : 'none';
         if (el('kpi-card-lb')) el('kpi-card-lb').style.display = showLb ? '' : 'none';
