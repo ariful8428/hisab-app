@@ -2,7 +2,7 @@
    Chrome-er direct install (beforeinstallprompt) er jonno fetch handler thaka
    installability-r ekta shorto. Network-first: sobsomoy notun hisab age,
    network na thakle cache theke puran version. */
-var CACHE = 'hisab-app-v1';
+var CACHE = 'hisab-app-v2';
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
@@ -21,7 +21,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    fetch(e.request).then(function (res) {
+    fetch(e.request, { cache: 'no-store' }).then(function (res) {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
       return res;
