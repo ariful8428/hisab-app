@@ -140,6 +140,21 @@
 .net-row .nv{text-align:right;font-weight:700;overflow-wrap:break-word}
 .net-row.head{font-size:11.5px;color:var(--ink2);font-weight:700}
 .net-scroll{max-height:60vh;overflow-y:auto}
+.net-box{cursor:pointer}
+.net-box .net-tap{font-size:11.5px;color:#0b6e4f;font-weight:700;margin:4px 0 0}
+.parcel-sec{margin-top:10px}
+.parcel-search{width:100%;box-sizing:border-box;padding:10px 12px;border:1.5px solid #cfe6d6;border-radius:12px;font:inherit;font-size:14px;background:var(--surface);color:inherit;margin:0 0 8px}
+.parcel-sum{font-size:12.5px;color:var(--ink2);margin:0 0 8px;line-height:1.45}
+.parcel-list{max-height:65vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:2px}
+.parcel-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow)}
+.parcel-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.parcel-name{font-weight:800;font-size:14px;overflow-wrap:break-word;min-width:0}
+.parcel-profit{font-weight:800;font-size:15px;white-space:nowrap}
+.parcel-meta{font-size:12px;color:var(--ink2);margin-top:1px;overflow-wrap:break-word}
+.parcel-items{font-size:12.5px;margin-top:3px;overflow-wrap:break-word;line-height:1.4}
+.parcel-nums{font-size:12.5px;margin-top:5px;line-height:1.55;overflow-wrap:break-word}
+.parcel-nums b{font-weight:800}
+.parcel-tag{display:inline-block;font-size:11px;font-weight:700;background:#e6efe8;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px}
 .profit-shop-sel{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px;margin:0 0 10px}
 .profit-shop-btn{background:var(--surface);border:1.5px solid #cfe6d6;border-radius:999px;padding:8px 6px;font:inherit;font-size:13.5px;font-weight:700;color:#1a3c24;cursor:pointer;min-height:42px}
 .profit-shop-btn.sel{background:#dff0e2;border-color:#0b6e4f;box-shadow:0 0 0 2px rgba(11,110,79,.25);color:#084c38}
@@ -984,13 +999,20 @@
           <button type="button" class="profit-shop-btn" data-profit-shop="all" aria-pressed="false">দুই দোকান একসাথে</button>
         </div>
         <div class="net-grid single" id="net-grid">
-          <div class="net-box" id="net-box-kss"><p class="net-lab">KSS নেট লাভ</p><p class="net-val" id="net-kss">৳0</p><p class="net-note" id="net-kss-note"></p></div>
-          <div class="net-box" id="net-box-lb" style="display:none"><p class="net-lab">Lovebirds নেট লাভ</p><p class="net-val" id="net-lb">৳0</p><p class="net-note" id="net-lb-note"></p></div>
-          <div class="net-box total" id="net-box-all" style="display:none"><p class="net-lab">মোট নেট লাভ</p><p class="net-val" id="net-all">৳0</p><p class="net-note">বিক্রি (ডেলিভারিসহ) − কেনা দাম − সব খরচ</p></div>
+          <div class="net-box" id="net-box-kss" role="button" tabindex="0" title="পার্সেল অনুযায়ী হিসাব দেখুন"><p class="net-lab">KSS নেট লাভ</p><p class="net-val" id="net-kss">৳0</p><p class="net-note" id="net-kss-note"></p><p class="net-tap">পার্সেল অনুযায়ী হিসাব দেখতে চাপ দিন ›</p></div>
+          <div class="net-box" id="net-box-lb" style="display:none" role="button" tabindex="0" title="পার্সেল অনুযায়ী হিসাব দেখুন"><p class="net-lab">Lovebirds নেট লাভ</p><p class="net-val" id="net-lb">৳0</p><p class="net-note" id="net-lb-note"></p><p class="net-tap">পার্সেল অনুযায়ী হিসাব দেখতে চাপ দিন ›</p></div>
+          <div class="net-box total" id="net-box-all" style="display:none" role="button" tabindex="0" title="পার্সেল অনুযায়ী হিসাব দেখুন"><p class="net-lab">মোট নেট লাভ</p><p class="net-val" id="net-all">৳0</p><p class="net-note">বিক্রি (ডেলিভারিসহ) − কেনা দাম − সব খরচ</p><p class="net-tap">পার্সেল অনুযায়ী হিসাব দেখতে চাপ দিন ›</p></div>
         </div>
         <div class="net-daily single" id="net-daily">
           <div class="net-row head" id="net-daily-head"><span>তারিখ</span><span class="nv">KSS নেট লাভ</span></div>
           <div class="net-scroll" id="net-daily-list"></div>
+        </div>
+
+        <div class="parcel-sec" id="parcel-profit-sec" style="display:none">
+          <div class="pos-sec"><h2 id="parcel-title">পার্সেল অনুযায়ী লাভ</h2></div>
+          <input type="search" class="parcel-search" id="parcel-search" placeholder="নাম, ফোন বা পণ্য দিয়ে খুঁজুন">
+          <p class="parcel-sum" id="parcel-sum"></p>
+          <div class="parcel-list" id="parcel-list"></div>
         </div>
         <p class="muted" id="net-partial-note" style="margin-top:8px">প্রতিদিনের নেট লাভ = ওই দিনের বিক্রি (ডেলিভারি চার্জসহ) − কেনা দাম − ওই দিনের খরচ (বিজ্ঞাপন, পাঠাও, পলি/কার্টুন, কস টেপ, মেমো, কার্ড)। কিছু পণ্যের কেনা দাম শিটে ফাঁকা আছে (KSS 16টি, Lovebirds 9টি এন্ট্রি) — সেগুলোর কেনা দাম বাদ যায়নি, তাই লাভ আসলের চেয়ে কিছুটা বেশি দেখাচ্ছে।</p>
       </div>
@@ -2429,6 +2451,137 @@
         Object.keys(DAILY_COST.kss).forEach(row); Object.keys(DAILY_COST.lb).forEach(row);
         return days;
       }
+
+      /* Parcel onujayi profit (Ariful, 2026-12-27): total box-e click korle list khule.
+         Kena dam: KSS stock sheet Dec tab theke parcel-wise (mot 180815, Maisura
+         return -1300 bad dile masher kena dam 179515); Lovebirds product buy x qty
+         (mot 25010, DAILY_COST-er sathe milano).
+         Khoroch: packaging poly 7/box 26 (sudhu KSS), memo 1.2 (KSS), card 1.2
+         (21 Dec theke); baki khoroch (ads/Pathao/kos tape/onnanno) oi diner parcel
+         diye soman vag, parcel-hin diner khoroch masher sob parcel-e vag.
+         Tai parcel profit-er jog = masher net profit hubuhu. */
+      var PARCEL_COST = { kss: [{"c": 690.0, "p": "01728021320", "b": 0}, {"c": 690.0, "p": "", "b": 0}, {"c": 1550.0, "p": "01779182842", "b": 0}, {"c": 1350.0, "p": "01732936674", "b": 0}, {"c": 0.0, "p": "01689905176", "b": 1}, {"c": 2100.0, "p": "01896125013", "b": 0}, {"c": 0.0, "p": "01345581181", "b": 1}, {"c": 2400.0, "p": "01731940762", "b": 0}, {"c": 850.0, "p": "01713700667", "b": 0}, {"c": 2130.0, "p": "01626990201", "b": 0}, {"c": 1400.0, "p": "01309607444", "b": 0}, {"c": 560.0, "p": "01711173179", "b": 0}, {"c": 1400.0, "p": "01867366733", "b": 0}, {"c": 1000.0, "p": "01400284985", "b": 0}, {"c": 0.0, "p": "01403122644", "b": 1}, {"c": 2770.0, "p": "01818666668", "b": 0}, {"c": 3200.0, "p": "01708740675", "b": 0}, {"c": 1450.0, "p": "01314728881", "b": 0}, {"c": 1300.0, "p": "01949963028", "b": 0}, {"c": 1550.0, "p": "01858781188", "b": 0}, {"c": 650.0, "p": "01306896451", "b": 1}, {"c": 1600.0, "p": "01735931147", "b": 0}, {"c": 2900.0, "p": "01533062048", "b": 1}, {"c": 1000.0, "p": "01778462593", "b": 0}, {"c": 1450.0, "p": "01910205662", "b": 0}, {"c": 850.0, "p": "01680848056", "b": 0}, {"c": 2170.0, "p": "01796510350", "b": 0}, {"c": 1450.0, "p": "01749074340", "b": 0}, {"c": 3200.0, "p": "01846406250", "b": 2}, {"c": 9300.0, "p": "01730959315", "b": 0}, {"c": 4100.0, "p": "01916055702", "b": 0}, {"c": 1470.0, "p": "01611381066", "b": 1}, {"c": 3095.0, "p": "01324285824", "b": 0}, {"c": 3300.0, "p": "01850303920", "b": 1}, {"c": 1550.0, "p": "01727242463", "b": 0}, {"c": 1720.0, "p": "01727877358", "b": 0}, {"c": 0.0, "p": "01817720863", "b": 1}, {"c": 1450.0, "p": "01709076993", "b": 0}, {"c": 615.0, "p": "01787401146", "b": 0}, {"c": 800.0, "p": "01310191933", "b": 1}, {"c": 0.0, "p": "01761522401", "b": 1}, {"c": 615.0, "p": "01606444495", "b": 0}, {"c": 1450.0, "p": "01325418082", "b": 0}, {"c": 2750.0, "p": "01406316924", "b": 0}, {"c": 615.0, "p": "01878994311", "b": 0}, {"c": 950.0, "p": "01612389710", "b": 0}, {"c": 1450.0, "p": "01850019778", "b": 0}, {"c": 1300.0, "p": "01774324611", "b": 0}, {"c": 2800.0, "p": "01732733391", "b": 0}, {"c": 1800.0, "p": "01876451466", "b": 1}, {"c": 1550.0, "p": "01718565360", "b": 0}, {"c": 2980.0, "p": "01873236890", "b": 0}, {"c": 1550.0, "p": "01996845593", "b": 0}, {"c": 1600.0, "p": "01935664754", "b": 0}, {"c": 3200.0, "p": "01711710019", "b": 0}, {"c": 1000.0, "p": "01720185282", "b": 0}, {"c": 0.0, "p": "01777633924", "b": 1}, {"c": 560.0, "p": "01604874990", "b": 0}, {"c": 3950.0, "p": "01710851892", "b": 0}, {"c": 4550.0, "p": "01635889091", "b": 0}, {"c": 1160.0, "p": "01789386679", "b": 0}, {"c": 780.0, "p": "01741952884", "b": 0}, {"c": 720.0, "p": "01762545374", "b": 0}, {"c": 720.0, "p": "01889667201", "b": 0}, {"c": 1050.0, "p": "01739054885", "b": 0}, {"c": 1450.0, "p": "01910512578", "b": 0}, {"c": 1550.0, "p": "01767017725", "b": 0}, {"c": 2140.0, "p": "01754662258", "b": 0}, {"c": 200.0, "p": "01609540113", "b": 0}, {"c": 1800.0, "p": "01799927206", "b": 0}, {"c": 4050.0, "p": "01873433772", "b": 1}, {"c": 2730.0, "p": "01690125356", "b": 0}, {"c": 1020.0, "p": "01735732489", "b": 0}, {"c": 1800.0, "p": "01629397089", "b": 0}, {"c": 1760.0, "p": "01818965894", "b": 0}, {"c": 1550.0, "p": "01882995906", "b": 0}, {"c": 2230.0, "p": "01736224263", "b": 0}, {"c": 850.0, "p": "01995554890", "b": 0}, {"c": 1550.0, "p": "01791178307", "b": 0}, {"c": 1800.0, "p": "01806961692", "b": 0}, {"c": 560.0, "p": "01846403570", "b": 0}, {"c": 615.0, "p": "01781226494", "b": 0}, {"c": 3700.0, "p": "01773258417", "b": 0}, {"c": 3100.0, "p": "01749011034", "b": 0}, {"c": 615.0, "p": "01360001433", "b": 0}, {"c": 710.0, "p": "01340500505", "b": 0}, {"c": 1150.0, "p": "01714406995", "b": 0}, {"c": 3250.0, "p": "01716567862", "b": 0}, {"c": 680.0, "p": "01601826693", "b": 0}, {"c": 1330.0, "p": "01630518541", "b": 0}, {"c": 3530.0, "p": "01967905781", "b": 0}, {"c": 1800.0, "p": "01709201302", "b": 0}, {"c": 580.0, "p": "01935029222", "b": 0}, {"c": 0.0, "p": "01715664560", "b": 1}, {"c": 2950.0, "p": "01601994042", "b": 0}, {"c": 2150.0, "p": "01689143746", "b": 0}, {"c": 850.0, "p": "01813106106", "b": 0}, {"c": 560.0, "p": "01717544765", "b": 0}, {"c": 690.0, "p": "01632098390", "b": 0}, {"c": 2010.0, "p": "01735919726", "b": 0}, {"c": 720.0, "p": "01864324157", "b": 0}, {"c": 1330.0, "p": "01336022922", "b": 0}, {"c": 2050.0, "p": "01822351137", "b": 0}, {"c": 1450.0, "p": "01953508490", "b": 0}, {"c": 200.0, "p": "01746310094", "b": 0}, {"c": 1275.0, "p": "01789851730", "b": 0}, {"c": 710.0, "p": "01626689131", "b": 0}, {"c": 560.0, "p": "01781851155", "b": 0}, {"c": 1000.0, "p": "01752878682", "b": 0}, {"c": 1000.0, "p": "01676767818", "b": 0}, {"c": 1640.0, "p": "01717977675", "b": 0}, {"c": 1550.0, "p": "01715137948", "b": 0}, {"c": 1860.0, "p": "01776154460", "b": 0}], lb: [{"c": 6420, "b": 0}, {"c": 750, "b": 0}, {"c": 580, "b": 0}, {"c": 2550, "b": 1}, {"c": 1450, "b": 0}, {"c": 1500, "b": 0}, {"c": 0, "b": 1}, {"c": 1800, "b": 0}, {"c": 2130, "b": 0}, {"c": 1400, "b": 2}, {"c": 1100, "b": 1}, {"c": 1050, "b": 2}, {"c": 0, "b": 1}, {"c": 2230, "b": 0}, {"c": 2050, "b": 1}] };
+      var parcelOpen = false;
+      function parcelRows(){
+        var parcels = [], ki = 0, li = 0;
+        monthSales.forEach(function(sale){
+          var shop = sale.s === 'lb' ? 'lb' : 'kss';
+          var seed = shop === 'lb' ? PARCEL_COST.lb[li++] : PARCEL_COST.kss[ki++];
+          parcels.push({ d:sale.d, c:sale.c, city:sale.city || '', items:sale.items, shop:shop,
+            sell:saleTotal(sale), t:sale.t, dc:sale.dc || 0,
+            cost: seed ? seed.c : (sale.cb || 0), phone: seed && seed.p ? seed.p : '',
+            blank: seed ? (seed.b || 0) : 0, pack:0, memo:0, card:0, other:0, ret:false });
+        });
+        returnsNov.forEach(function(r){
+          parcels.push({ d:r.d, c:r.c, city:'', items:r.items, shop:r.s === 'lb' ? 'lb' : 'kss',
+            sell:-r.amt, t:-r.amt, dc:0, cost:-1300, phone:'', blank:0,
+            pack:0, memo:0, card:0, other:0, ret:true });
+        });
+        /* packaging: sudhu KSS, diner prothom poly-count parcel poly, baki box */
+        var byDay = {};
+        parcels.forEach(function(x){ if (x.shop === 'kss' && !x.ret) (byDay[x.d] = byDay[x.d] || []).push(x); });
+        Object.keys(byDay).forEach(function(d){
+          var list = byDay[d], n = list.length;
+          var poly = (d in PACKAGING_POLY_BY_DATE) ? PACKAGING_POLY_BY_DATE[d] : (n >= 7 ? 3 : n >= 3 ? 2 : 1);
+          if (poly > n) poly = n;
+          list.forEach(function(x, i){ x.pack = i < poly ? 7 : 26; x.packLab = i < poly ? 'পলি' : 'বক্স'; });
+        });
+        parcels.forEach(function(x){
+          if (x.ret) return;
+          if (x.shop === 'kss') x.memo = 1.2;
+          if (x.d >= '2026-12-21') x.card = 1.2;
+        });
+        /* baki khoroch: masher mot khoroch theke parcel-wise deya ongsho bad diye
+           din onujayi vag; parcel-hin diner ta masher sob parcel-e */
+        ['kss','lb'].forEach(function(shop){
+          var mine = parcels.filter(function(x){ return x.shop === shop && !x.ret; });
+          var expByDay = {}, expTotal = 0;
+          expenses.forEach(function(x){
+            if (expenseShop(x) !== shop || !x.d || x.d < '2026-12-01' || x.d > '2026-12-31') return;
+            expByDay[x.d] = (expByDay[x.d] || 0) + x.amt; expTotal += x.amt;
+          });
+          var direct = mine.reduce(function(a,x){ return a + x.pack + x.memo + x.card; }, 0);
+          var rest = expTotal - direct;
+          var dayCount = {};
+          mine.forEach(function(x){ dayCount[x.d] = (dayCount[x.d] || 0) + 1; });
+          var directByDay = {};
+          mine.forEach(function(x){ directByDay[x.d] = (directByDay[x.d] || 0) + x.pack + x.memo + x.card; });
+          var orphan = 0, dayShare = {};
+          Object.keys(expByDay).forEach(function(d){
+            var r = expByDay[d] - (directByDay[d] || 0);
+            if (dayCount[d]) dayShare[d] = r / dayCount[d]; else orphan += r;
+          });
+          var orphanShare = mine.length ? orphan / mine.length : 0;
+          /* rest-er sathe milano: dayShare+orphan jog = rest hote hobe */
+          mine.forEach(function(x){ x.other = (dayShare[x.d] || 0) + orphanShare; });
+        });
+        parcels.forEach(function(x){
+          x.exp = x.pack + x.memo + x.card + x.other;
+          x.profit = x.sell - x.cost - x.exp;
+        });
+        return parcels;
+      }
+      function renderParcels(){
+        var sec = el('parcel-profit-sec'); if (!sec) return;
+        if (currentUser === 'konok' || !parcelOpen) { sec.style.display = 'none'; return; }
+        sec.style.display = '';
+        var shopLab = profitShop === 'lb' ? 'Lovebirds' : profitShop === 'all' ? 'দুই দোকান' : 'KSS';
+        if (el('parcel-title')) el('parcel-title').textContent = 'পার্সেল অনুযায়ী লাভ — ' + shopLab + ' (ডিসেম্বর)';
+        var q = ((el('parcel-search') && el('parcel-search').value) || '').trim().toLowerCase();
+        var all = parcelRows().filter(function(x){ return profitShop === 'all' || x.shop === profitShop; });
+        var shown = all.filter(function(x){
+          return !q || (x.c + ' ' + x.phone + ' ' + x.items + ' ' + x.city).toLowerCase().indexOf(q) !== -1;
+        }).sort(function(a,b){ return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; });
+        var sum = shown.reduce(function(a,x){ return a + x.profit; }, 0);
+        var sumExp = shown.reduce(function(a,x){ return a + x.exp; }, 0);
+        if (el('parcel-sum')) el('parcel-sum').textContent =
+          bn(shown.length) + 'টি পার্সেল · মোট খরচ ' + money(Math.round(sumExp)) + ' · মোট লাভ ' + money(Math.round(sum)) +
+          (q ? ' (খোঁজা অনুযায়ী)' : ' — উপরের মোট নেট লাভের সাথে মিলবে') +
+          '। খরচ = পলি/বক্স + মেমো + কার্ড + ওই দিনের বিজ্ঞাপন/পাঠাও/অন্য খরচের ভাগ।';
+        var list = el('parcel-list'); if (!list) return;
+        list.innerHTML = '';
+        if (!shown.length){
+          list.innerHTML = '<p class="muted" style="padding:8px 0">এই খোঁজায় কোনো পার্সেল পাওয়া যায়নি।</p>';
+          return;
+        }
+        shown.forEach(function(x){
+          var card = document.createElement('div'); card.className = 'parcel-card';
+          card.innerHTML = '<div class="parcel-top"><span class="parcel-name"></span><span class="parcel-profit"></span></div>' +
+            '<div class="parcel-meta"></div><div class="parcel-items"></div><div class="parcel-nums"></div>';
+          var nameEl = card.querySelector('.parcel-name');
+          nameEl.textContent = x.c || 'নাম লেখা নেই';
+          if (profitShop === 'all'){
+            var tag = document.createElement('span'); tag.className = 'parcel-tag';
+            tag.textContent = x.shop === 'lb' ? 'Lovebirds' : 'KSS'; nameEl.appendChild(tag);
+          }
+          if (x.ret){
+            var rt = document.createElement('span'); rt.className = 'parcel-tag'; rt.textContent = 'ফেরত';
+            nameEl.appendChild(rt);
+          }
+          var pf = card.querySelector('.parcel-profit');
+          pf.textContent = 'লাভ ' + money(Math.round(x.profit));
+          if (x.profit < 0) pf.classList.add('net-neg');
+          card.querySelector('.parcel-meta').textContent =
+            bn(parseInt(x.d.split('-')[2],10)) + ' ডিসে.' +
+            (x.phone ? ' · ' + x.phone : '') + (x.city ? ' · ' + x.city : '');
+          card.querySelector('.parcel-items').textContent = x.items;
+          var parts = [];
+          if (x.pack) parts.push((x.packLab || 'প্যাকেজিং') + ' ' + money(x.pack));
+          if (x.memo) parts.push('মেমো ' + money(x.memo));
+          if (x.card) parts.push('কার্ড ' + money(x.card));
+          if (Math.abs(x.other) >= 0.5) parts.push('বিজ্ঞাপন/পাঠাও/অন্য ' + money(Math.round(x.other)));
+          card.querySelector('.parcel-nums').innerHTML =
+            'বিক্রি <b class="pn-sell"></b> (পণ্য <span class="pn-t"></span> + ডেলিভারি <span class="pn-dc"></span>)' +
+            ' − কেনা <b class="pn-cost"></b>' + (x.blank ? ' (কেনা দাম ফাঁকা)' : '') +
+            ' − খরচ <b class="pn-exp"></b>' + (parts.length ? ' (' + parts.join(' + ') + ')' : '');
+          card.querySelector('.pn-sell').textContent = money(Math.round(x.sell));
+          card.querySelector('.pn-t').textContent = money(Math.round(x.t));
+          card.querySelector('.pn-dc').textContent = money(Math.round(x.dc));
+          card.querySelector('.pn-cost').textContent = money(Math.round(x.cost));
+          card.querySelector('.pn-exp').textContent = money(Math.round(x.exp));
+          list.appendChild(card);
+        });
+      }
       var profitShop = 'kss'; /* Profit menu dokan select, default KSS (2026-12-27) */
       function renderNetProfit(){
         var sec = el('net-profit-sec'); if (!sec) return;
@@ -2471,6 +2624,7 @@
           var on = b.getAttribute('data-profit-shop') === profitShop;
           b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
+        renderParcels();
       }
       /* খরচের খাত — user-er exact list (2026-12-26) */
       var EXPENSE_CATS = ['পাঠাও কুরিয়ার খরচ', 'কুরিয়ার কার্টুন', 'কুরিয়ার পলি', 'কস টেপ', 'বিজ্ঞাপন (ফেইসবুক)', 'ভিজিটিং কার্ড', 'মেমো খরচ', 'অন্যান্য'];
@@ -3284,6 +3438,16 @@
           if (navigator.share){ navigator.share({title:'KSS হিসাব', url:url}).catch(function(){}); }
           else if (navigator.clipboard){ navigator.clipboard.writeText(url); }
         });
+        /* ---------- Profit: total box-e click -> parcel list ---------- */
+      ['net-box-kss','net-box-lb','net-box-all'].forEach(function(id){
+        var b = el(id); if (!b) return;
+        function toggle(){ parcelOpen = !parcelOpen; renderParcels();
+          if (parcelOpen && el('parcel-profit-sec')) el('parcel-profit-sec').scrollIntoView({ behavior:'smooth', block:'start' }); }
+        b.addEventListener('click', toggle);
+        b.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+      });
+      if (el('parcel-search')) el('parcel-search').addEventListener('input', renderParcels);
+
         /* ---------- Profit menu dokan select ---------- */
       document.querySelectorAll('.profit-shop-btn').forEach(function(b){
         b.addEventListener('click', function(){
