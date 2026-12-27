@@ -126,6 +126,21 @@
 .pos-stat-label{font-size:13px;color:var(--ink2);font-weight:600;margin:0}
 .pos-stat-value{font-size:22px;font-weight:800;margin:1px 0 0;line-height:1.2}
 .pos-stat-note{font-size:12.5px;color:var(--ink2);margin:1px 0 0}
+.net-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.net-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 10px;box-shadow:var(--shadow);min-width:0}
+.net-box .net-lab{font-size:12.5px;color:var(--ink2);font-weight:700;margin:0}
+.net-box .net-val{font-size:20px;font-weight:800;margin:2px 0 0;line-height:1.2;overflow-wrap:break-word}
+.net-box .net-note{font-size:11.5px;color:var(--ink2);margin:2px 0 0;line-height:1.35}
+.net-box.total{background:#e6efe8;border-color:#b9d4c0}
+.net-neg{color:#c0392b}
+.net-daily{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:6px 12px}
+.net-row{display:grid;grid-template-columns:52px 1fr 1fr 1fr;gap:6px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;align-items:baseline}
+.net-row:last-child{border-bottom:none}
+.net-row .nd{font-weight:700;color:var(--ink2)}
+.net-row .nv{text-align:right;font-weight:700;overflow-wrap:break-word}
+.net-row.head{font-size:11.5px;color:var(--ink2);font-weight:700}
+.net-scroll{max-height:340px;overflow-y:auto}
+@media(max-width:400px){.net-box .net-val{font-size:16px}.net-row{font-size:12px;grid-template-columns:44px 1fr 1fr 1fr}}
 .pos-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .pos-q{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 6px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;box-shadow:var(--shadow);font:inherit;color:var(--ink)}
 .pos-q .pos-ic-box{width:56px;height:56px;border-radius:50%}
@@ -508,6 +523,21 @@
           <div class="pos-stat"><span class="pos-ic-box orange"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 11h-13z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg></span><div><p class="pos-stat-label" id="kpi-month-label">মাসের মোট বিক্রি</p><p class="pos-stat-value" id="kpi-month">৳287,942</p><p class="pos-stat-note" id="kpi-month-note">121টি অর্ডার · ডেলিভারি চার্জসহ</p></div></div>
           <div class="pos-stat" id="kpi-card-kss"><span class="pos-ic-box green"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg></span><div><p class="pos-stat-label">KSS — ডিসেম্বর</p><p class="pos-stat-value" id="kpi-kss">৳253,012</p><p class="pos-stat-note">106টি অর্ডার</p></div></div>
           <div class="pos-stat" id="kpi-card-lb"><span class="pos-ic-box red"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1 4.5 2.5C12 6 13.5 5 15.5 5 19 5 21 8.5 20.5 12c-1 4.3-8.5 9-8.5 9z"/></svg></span><div><p class="pos-stat-label">Lovebirds — ডিসেম্বর</p><p class="pos-stat-value" id="kpi-lb">৳34,930</p><p class="pos-stat-note">15টি অর্ডার</p></div></div>
+        </div>
+
+
+        <div id="net-profit-sec">
+          <div class="pos-sec"><h2>নেট লাভ — ডিসেম্বর</h2></div>
+          <div class="net-grid">
+            <div class="net-box"><p class="net-lab">KSS নেট লাভ</p><p class="net-val" id="net-kss">৳0</p><p class="net-note" id="net-kss-note"></p></div>
+            <div class="net-box"><p class="net-lab">Lovebirds নেট লাভ</p><p class="net-val" id="net-lb">৳0</p><p class="net-note" id="net-lb-note"></p></div>
+            <div class="net-box total"><p class="net-lab">মোট নেট লাভ</p><p class="net-val" id="net-all">৳0</p><p class="net-note">বিক্রি (ডেলিভারিসহ) − কেনা দাম − সব খরচ</p></div>
+          </div>
+          <div class="net-daily">
+            <div class="net-row head"><span>তারিখ</span><span class="nv">KSS</span><span class="nv">Lovebirds</span><span class="nv">মোট</span></div>
+            <div class="net-scroll" id="net-daily-list"></div>
+          </div>
+          <p class="muted" style="margin-top:8px">প্রতিদিনের নেট লাভ = ওই দিনের বিক্রি (ডেলিভারি চার্জসহ) − কেনা দাম − ওই দিনের খরচ (বিজ্ঞাপন, পাঠাও, পলি/কার্টুন, কস টেপ, মেমো, কার্ড)। কিছু পণ্যের কেনা দাম শিটে ফাঁকা আছে (KSS 16টি, Lovebirds 9টি এন্ট্রি) — সেগুলোর কেনা দাম বাদ যায়নি, তাই লাভ আসলের চেয়ে কিছুটা বেশি দেখাচ্ছে।</p>
         </div>
 
         <div class="pos-sec"><h2>দ্রুত মেনু</h2></div>
@@ -2368,6 +2398,42 @@
         saveExpenses();
       }
       rebuildAutoParcelExpenses();
+
+      /* Net profit (Ariful, 2026-12-27): sell (delivery shoho) - kena dam - sob khoroch.
+         KSS kena dam stock sheet Dec tab theke date-wise (mot 179515, 16 row buy blank).
+         Lovebirds kena dam DSR item x product buy (mot 25010, 9 row buy nai).
+         App theke notun sale jog hole cb (buy x qty) oi diner kena dame jog hoy. */
+      var DAILY_COST = { kss: {"2026-12-01": 80, "2026-12-02": 7400, "2026-12-03": 850, "2026-12-04": 6490, "2026-12-06": 12520, "2026-12-07": 6200, "2026-12-08": 16120, "2026-12-09": 8665, "2026-12-10": 9435, "2026-12-11": 615, "2026-12-12": 5765, "2026-12-13": 5550, "2026-12-14": 3350, "2026-12-15": 9330, "2026-12-16": 15940, "2026-12-18": 13490, "2026-12-19": 1800, "2026-12-20": 6390, "2026-12-21": 8225, "2026-12-22": 8825, "2026-12-23": 2010, "2026-12-24": 11860, "2026-12-25": 560, "2026-12-26": 9725, "2026-12-27": 8320}, lb: {"2026-12-04": 7170, "2026-12-06": 580, "2026-12-07": 2550, "2026-12-09": 1450, "2026-12-10": 1500, "2026-12-13": 5330, "2026-12-17": 1100, "2026-12-18": 1050, "2026-12-20": 2230, "2026-12-21": 2050} };
+      function netProfitByDay(){
+        var days = {};
+        function row(d){ if (!days[d]) days[d] = { kss:{sell:0,cost:(DAILY_COST.kss[d]||0),exp:0}, lb:{sell:0,cost:(DAILY_COST.lb[d]||0),exp:0} }; return days[d]; }
+        monthSales.forEach(function(s){ var r = row(s.d)[s.s === 'lb' ? 'lb' : 'kss']; r.sell += saleTotal(s); if (s.cb) r.cost += s.cb; });
+        returnsNov.forEach(function(r){ row(r.d)[r.s === 'lb' ? 'lb' : 'kss'].sell -= r.amt; });
+        expenses.forEach(function(x){ if (x.d) row(x.d)[expenseShop(x)].exp += x.amt; });
+        Object.keys(DAILY_COST.kss).forEach(row); Object.keys(DAILY_COST.lb).forEach(row);
+        return days;
+      }
+      function renderNetProfit(){
+        var sec = el('net-profit-sec'); if (!sec) return;
+        if (currentUser === 'konok') { sec.style.display = 'none'; return; }
+        sec.style.display = '';
+        var days = netProfitByDay();
+        var dates = Object.keys(days).filter(function(d){ return d >= '2026-12-01' && d <= '2026-12-31'; }).sort().reverse();
+        var tot = { kss:0, lb:0 }, det = { kss:{sell:0,cost:0,exp:0}, lb:{sell:0,cost:0,exp:0} };
+        var htmlRows = '';
+        dates.forEach(function(d){
+          var r = days[d], nk = r.kss.sell - r.kss.cost - r.kss.exp, nl = r.lb.sell - r.lb.cost - r.lb.exp;
+          tot.kss += nk; tot.lb += nl;
+          ['kss','lb'].forEach(function(sh){ det[sh].sell += r[sh].sell; det[sh].cost += r[sh].cost; det[sh].exp += r[sh].exp; });
+          function cell(v){ return '<span class="nv' + (v < 0 ? ' net-neg' : '') + '">' + money(Math.round(v)) + '</span>'; }
+          htmlRows += '<div class="net-row"><span class="nd">' + bn(parseInt(d.split('-')[2],10)) + ' ডিসে.</span>' + cell(nk) + cell(nl) + cell(nk + nl) + '</div>';
+        });
+        function setVal(id, v){ var e = el(id); if (!e) return; e.textContent = money(Math.round(v)); e.classList.toggle('net-neg', v < 0); }
+        setVal('net-kss', tot.kss); setVal('net-lb', tot.lb); setVal('net-all', tot.kss + tot.lb);
+        if (el('net-kss-note')) el('net-kss-note').textContent = 'বিক্রি ' + money(Math.round(det.kss.sell)) + ' − কেনা ' + money(Math.round(det.kss.cost)) + ' − খরচ ' + money(Math.round(det.kss.exp));
+        if (el('net-lb-note')) el('net-lb-note').textContent = 'বিক্রি ' + money(Math.round(det.lb.sell)) + ' − কেনা ' + money(Math.round(det.lb.cost)) + ' − খরচ ' + money(Math.round(det.lb.exp));
+        if (el('net-daily-list')) el('net-daily-list').innerHTML = htmlRows;
+      }
       /* খরচের খাত — user-er exact list (2026-12-26) */
       var EXPENSE_CATS = ['পাঠাও কুরিয়ার খরচ', 'কুরিয়ার কার্টুন', 'কুরিয়ার পলি', 'কস টেপ', 'বিজ্ঞাপন (ফেইসবুক)', 'ভিজিটিং কার্ড', 'মেমো খরচ', 'অন্যান্য'];
       function expenseCat(cat){
@@ -2396,6 +2462,7 @@
         var pl = document.querySelector('.pos-logo'); if (pl) { pl.src = 'lovebirds-logo.jpg'; pl.alt = 'Lovebirds logo'; }
         var ph1 = document.querySelector('.pos-shop h1'); if (ph1) ph1.textContent = 'Lovebirds Korean Cosmetics';
         var kc = el('kpi-card-kss'); if (kc) kc.style.display = 'none';
+        var np = el('net-profit-sec'); if (np) np.style.display = 'none';
         var wk = el('weekly-card'); if (wk) wk.style.display = 'none';
         var sc = el('shop-status-card'); if (sc) sc.style.display = 'none';
         var pd = el('pos-details'); if (pd) pd.style.display = 'none';
@@ -3031,6 +3098,7 @@
         var efs = el('ef-shop'); if (efs && (currentShop === 'kss' || currentShop === 'lb')) efs.value = currentShop;
         var fn = el('footer-note');
         if (fn) fn.textContent = 'ডিসেম্বর 2026-এর 6 তারিখের ' + (currentUser === 'konok' ? 'Lovebirds-এর সব বিক্রি (' + bn(mCount) + 'টি অর্ডার)' : 'সব বিক্রি (' + bn(mCount) + 'টি অর্ডার)') + ' শিট থেকে এন্ট্রি করা হয়েছে। স্টকের প্রতিটি পণ্যের পাশে শিটের মেয়াদ শেষের তারিখ দেওয়া আছে, আর 171টি পণ্যের তারিখসহ পুরো মেয়াদের তালিকা “স্টক” অংশে আছে। এই পেজটি শেয়ার করলে সবাই একই হিসাব দেখতে পাবে। অপারেটরের যোগ করা বিক্রি/খরচ/স্টক শুধু এই সেশনে থাকে — স্থায়ী হিসাবের জন্য শিটই মূল রেকর্ড, প্রতিদিনের এন্ট্রি শিটে ওঠে।';
+        renderNetProfit();
         renderSales();
       }
 
@@ -3213,7 +3281,7 @@
         if (p.stock < qty){ msg.textContent = 'স্টকে মাত্র ' + bn(p.stock) + ' পিস আছে — এর বেশি বিক্রি যাবে না।'; msg.classList.add('err'); return; }
         p.stock -= qty;
         var free = dc === 0;
-        monthSales.unshift({ d: TODAY_ISO, c:name, s:shop, city:'', items: p.name + ' × ' + bn(qty), t: price, dc: dc, free: free });
+        monthSales.unshift({ d: TODAY_ISO, c:name, s:shop, city:'', items: p.name + ' × ' + bn(qty), t: price, dc: dc, free: free, cb: (p.buy || 0) * qty });
         rebuildAutoParcelExpenses();
         deliveries.push({ d: TODAY_ISO, name:name, shop: shop, area:'—', cod: price + dc, status:'booked', note: p.name + ' × ' + bn(qty) + (free ? ' · ফ্রি ডেলিভারি' : '') });
         msg.textContent = 'যোগ হয়েছে ✓ ' + p.name + ' — স্টক এখন ' + bn(p.stock) + ' পিস। ডেলিভারি তালিকাতেও উঠেছে।';
