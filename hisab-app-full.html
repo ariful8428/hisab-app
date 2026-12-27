@@ -2290,11 +2290,12 @@
         { d:'2026-12-24', cat:'বিজ্ঞাপন (ফেইসবুক)', amt:268.12, note:'Facebook ads Lovebirds 2026-12-24', shop:'lb' },
         { d:'2026-12-25', cat:'বিজ্ঞাপন (ফেইসবুক)', amt:1570, note:'Facebook ads KSS 2026-12-25', shop:'kss' },
         { d:'2026-12-25', cat:'বিজ্ঞাপন (ফেইসবুক)', amt:269.37, note:'Facebook ads Lovebirds 2026-12-25', shop:'lb' },
-        { d:'2026-12-26', cat:'বিজ্ঞাপন (ফেইসবুক)', amt:827, note:'Facebook ads KSS 2026-12-26', shop:'kss' },
-        { d:'2026-12-26', cat:'বিজ্ঞাপন (ফেইসবুক)', amt:164.35, note:'Facebook ads Lovebirds 2026-12-26', shop:'lb' }
+        { d:'2026-12-26', cat:'বিজ্ঞাপন (ফেইসবুক)', amt:1486.8, note:'Facebook ads KSS 2026-12-26', shop:'kss' },
+        { d:'2026-12-26', cat:'বিজ্ঞাপন (ফেইসবুক)', amt:265.84, note:'Facebook ads Lovebirds 2026-12-26', shop:'lb' }
       ];
       ADS_SEED.forEach(function(s){
-        if (!expenses.some(function(x){ return x.note === s.note; })) expenses.push(s);
+        var ex = expenses.find(function(x){ return x.note === s.note; });
+        if (ex) ex.amt = s.amt; else expenses.push(s);
       });
       saveExpenses();
 
