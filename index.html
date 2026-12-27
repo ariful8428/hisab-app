@@ -140,6 +140,13 @@
 .net-row .nv{text-align:right;font-weight:700;overflow-wrap:break-word}
 .net-row.head{font-size:11.5px;color:var(--ink2);font-weight:700}
 .net-scroll{max-height:60vh;overflow-y:auto}
+.profit-shop-sel{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px;margin:0 0 10px}
+.profit-shop-btn{background:var(--surface);border:1.5px solid #cfe6d6;border-radius:999px;padding:8px 6px;font:inherit;font-size:13.5px;font-weight:700;color:#1a3c24;cursor:pointer;min-height:42px}
+.profit-shop-btn.sel{background:#dff0e2;border-color:#0b6e4f;box-shadow:0 0 0 2px rgba(11,110,79,.25);color:#084c38}
+.net-grid.single{grid-template-columns:1fr}
+.net-grid.single .net-val{font-size:26px}
+.net-daily.single .net-row{grid-template-columns:64px 1fr}
+@media(max-width:400px){.profit-shop-btn{font-size:12.5px;padding:8px 2px}.net-grid.single .net-val{font-size:22px}}
 @media(max-width:400px){.net-box .net-val{font-size:16px}.net-row{font-size:12px;grid-template-columns:44px 1fr 1fr 1fr}}
 .pos-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .pos-q{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 6px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;box-shadow:var(--shadow);font:inherit;color:var(--ink)}
@@ -971,16 +978,21 @@
 <div class="fblock" id="fb-profit">
       <div id="net-profit-sec">
         <div class="pos-sec"><h2>Profit — নেট লাভ (ডিসেম্বর)</h2></div>
-        <div class="net-grid">
-          <div class="net-box"><p class="net-lab">KSS নেট লাভ</p><p class="net-val" id="net-kss">৳0</p><p class="net-note" id="net-kss-note"></p></div>
-          <div class="net-box"><p class="net-lab">Lovebirds নেট লাভ</p><p class="net-val" id="net-lb">৳0</p><p class="net-note" id="net-lb-note"></p></div>
-          <div class="net-box total"><p class="net-lab">মোট নেট লাভ</p><p class="net-val" id="net-all">৳0</p><p class="net-note">বিক্রি (ডেলিভারিসহ) − কেনা দাম − সব খরচ</p></div>
+        <div class="profit-shop-sel" role="group" aria-label="দোকান বেছে নিন">
+          <button type="button" class="profit-shop-btn sel" data-profit-shop="kss" aria-pressed="true">KSS</button>
+          <button type="button" class="profit-shop-btn" data-profit-shop="lb" aria-pressed="false">Lovebirds</button>
+          <button type="button" class="profit-shop-btn" data-profit-shop="all" aria-pressed="false">দুই দোকান একসাথে</button>
         </div>
-        <div class="net-daily">
-          <div class="net-row head"><span>তারিখ</span><span class="nv">KSS</span><span class="nv">Lovebirds</span><span class="nv">মোট</span></div>
+        <div class="net-grid single" id="net-grid">
+          <div class="net-box" id="net-box-kss"><p class="net-lab">KSS নেট লাভ</p><p class="net-val" id="net-kss">৳0</p><p class="net-note" id="net-kss-note"></p></div>
+          <div class="net-box" id="net-box-lb" style="display:none"><p class="net-lab">Lovebirds নেট লাভ</p><p class="net-val" id="net-lb">৳0</p><p class="net-note" id="net-lb-note"></p></div>
+          <div class="net-box total" id="net-box-all" style="display:none"><p class="net-lab">মোট নেট লাভ</p><p class="net-val" id="net-all">৳0</p><p class="net-note">বিক্রি (ডেলিভারিসহ) − কেনা দাম − সব খরচ</p></div>
+        </div>
+        <div class="net-daily single" id="net-daily">
+          <div class="net-row head" id="net-daily-head"><span>তারিখ</span><span class="nv">KSS নেট লাভ</span></div>
           <div class="net-scroll" id="net-daily-list"></div>
         </div>
-        <p class="muted" style="margin-top:8px">প্রতিদিনের নেট লাভ = ওই দিনের বিক্রি (ডেলিভারি চার্জসহ) − কেনা দাম − ওই দিনের খরচ (বিজ্ঞাপন, পাঠাও, পলি/কার্টুন, কস টেপ, মেমো, কার্ড)। কিছু পণ্যের কেনা দাম শিটে ফাঁকা আছে (KSS 16টি, Lovebirds 9টি এন্ট্রি) — সেগুলোর কেনা দাম বাদ যায়নি, তাই লাভ আসলের চেয়ে কিছুটা বেশি দেখাচ্ছে।</p>
+        <p class="muted" id="net-partial-note" style="margin-top:8px">প্রতিদিনের নেট লাভ = ওই দিনের বিক্রি (ডেলিভারি চার্জসহ) − কেনা দাম − ওই দিনের খরচ (বিজ্ঞাপন, পাঠাও, পলি/কার্টুন, কস টেপ, মেমো, কার্ড)। কিছু পণ্যের কেনা দাম শিটে ফাঁকা আছে (KSS 16টি, Lovebirds 9টি এন্ট্রি) — সেগুলোর কেনা দাম বাদ যায়নি, তাই লাভ আসলের চেয়ে কিছুটা বেশি দেখাচ্ছে।</p>
       </div>
 </div>
 
@@ -2417,6 +2429,7 @@
         Object.keys(DAILY_COST.kss).forEach(row); Object.keys(DAILY_COST.lb).forEach(row);
         return days;
       }
+      var profitShop = 'kss'; /* Profit menu dokan select, default KSS (2026-12-27) */
       function renderNetProfit(){
         var sec = el('net-profit-sec'); if (!sec) return;
         if (currentUser === 'konok') { sec.style.display = 'none'; return; }
@@ -2430,13 +2443,34 @@
           tot.kss += nk; tot.lb += nl;
           ['kss','lb'].forEach(function(sh){ det[sh].sell += r[sh].sell; det[sh].cost += r[sh].cost; det[sh].exp += r[sh].exp; });
           function cell(v){ return '<span class="nv' + (v < 0 ? ' net-neg' : '') + '">' + money(Math.round(v)) + '</span>'; }
-          htmlRows += '<div class="net-row"><span class="nd">' + bn(parseInt(d.split('-')[2],10)) + ' ডিসে.</span>' + cell(nk) + cell(nl) + cell(nk + nl) + '</div>';
+          var dateCell = '<span class="nd">' + bn(parseInt(d.split('-')[2],10)) + ' ডিসে.</span>';
+          if (profitShop === 'kss') htmlRows += '<div class="net-row">' + dateCell + cell(nk) + '</div>';
+          else if (profitShop === 'lb') htmlRows += '<div class="net-row">' + dateCell + cell(nl) + '</div>';
+          else htmlRows += '<div class="net-row">' + dateCell + cell(nk) + cell(nl) + cell(nk + nl) + '</div>';
         });
         function setVal(id, v){ var e = el(id); if (!e) return; e.textContent = money(Math.round(v)); e.classList.toggle('net-neg', v < 0); }
         setVal('net-kss', tot.kss); setVal('net-lb', tot.lb); setVal('net-all', tot.kss + tot.lb);
         if (el('net-kss-note')) el('net-kss-note').textContent = 'বিক্রি ' + money(Math.round(det.kss.sell)) + ' − কেনা ' + money(Math.round(det.kss.cost)) + ' − খরচ ' + money(Math.round(det.kss.exp));
         if (el('net-lb-note')) el('net-lb-note').textContent = 'বিক্রি ' + money(Math.round(det.lb.sell)) + ' − কেনা ' + money(Math.round(det.lb.cost)) + ' − খরচ ' + money(Math.round(det.lb.exp));
         if (el('net-daily-list')) el('net-daily-list').innerHTML = htmlRows;
+        /* dokan select onujayi sudhu oi box + daily column */
+        var single = profitShop !== 'all';
+        if (el('net-box-kss')) el('net-box-kss').style.display = (profitShop === 'kss' || !single) ? '' : 'none';
+        if (el('net-box-lb')) el('net-box-lb').style.display = (profitShop === 'lb' || !single) ? '' : 'none';
+        if (el('net-box-all')) el('net-box-all').style.display = single ? 'none' : '';
+        if (el('net-grid')) el('net-grid').classList.toggle('single', single);
+        if (el('net-daily')) el('net-daily').classList.toggle('single', single);
+        if (el('net-daily-head')) el('net-daily-head').innerHTML = single
+          ? '<span>তারিখ</span><span class="nv">' + (profitShop === 'lb' ? 'Lovebirds' : 'KSS') + ' নেট লাভ</span>'
+          : '<span>তারিখ</span><span class="nv">KSS</span><span class="nv">Lovebirds</span><span class="nv">মোট</span>';
+        if (el('net-partial-note')) el('net-partial-note').textContent = 'প্রতিদিনের নেট লাভ = ওই দিনের বিক্রি (ডেলিভারি চার্জসহ) − কেনা দাম − ওই দিনের খরচ (বিজ্ঞাপন, পাঠাও, পলি/কার্টুন, কস টেপ, মেমো, কার্ড)। '
+          + (profitShop === 'kss' ? 'KSS-এর 16টি এন্ট্রিতে কেনা দাম শিটে ফাঁকা আছে — সেগুলোর কেনা দাম বাদ যায়নি, তাই লাভ আসলের চেয়ে কিছুটা বেশি দেখাচ্ছে।'
+            : profitShop === 'lb' ? 'Lovebirds-এর 9টি এন্ট্রিতে কেনা দাম ফাঁকা আছে — সেগুলোর কেনা দাম বাদ যায়নি, তাই লাভ আসলের চেয়ে কিছুটা বেশি দেখাচ্ছে।'
+            : 'কিছু পণ্যের কেনা দাম শিটে ফাঁকা আছে (KSS 16টি, Lovebirds 9টি এন্ট্রি) — সেগুলোর কেনা দাম বাদ যায়নি, তাই লাভ আসলের চেয়ে কিছুটা বেশি দেখাচ্ছে।');
+        document.querySelectorAll('.profit-shop-btn').forEach(function(b){
+          var on = b.getAttribute('data-profit-shop') === profitShop;
+          b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
       }
       /* খরচের খাত — user-er exact list (2026-12-26) */
       var EXPENSE_CATS = ['পাঠাও কুরিয়ার খরচ', 'কুরিয়ার কার্টুন', 'কুরিয়ার পলি', 'কস টেপ', 'বিজ্ঞাপন (ফেইসবুক)', 'ভিজিটিং কার্ড', 'মেমো খরচ', 'অন্যান্য'];
@@ -3250,6 +3284,14 @@
           if (navigator.share){ navigator.share({title:'KSS হিসাব', url:url}).catch(function(){}); }
           else if (navigator.clipboard){ navigator.clipboard.writeText(url); }
         });
+        /* ---------- Profit menu dokan select ---------- */
+      document.querySelectorAll('.profit-shop-btn').forEach(function(b){
+        b.addEventListener('click', function(){
+          profitShop = b.getAttribute('data-profit-shop');
+          renderNetProfit();
+        });
+      });
+
         /* ---------- shop switcher ---------- */
       document.querySelectorAll('.shop-btn').forEach(function(b){
         b.addEventListener('click', function(){
