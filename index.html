@@ -1014,7 +1014,7 @@
           <p class="parcel-sum" id="parcel-sum"></p>
           <div class="parcel-list" id="parcel-list"></div>
         </div>
-        <p class="muted" id="net-partial-note" style="margin-top:8px">প্রতিদিনের নেট লাভ = ওই দিনের বিক্রি (ডেলিভারি চার্জসহ) − কেনা দাম − ওই দিনের খরচ (বিজ্ঞাপন, পাঠাও, পলি/কার্টুন, কস টেপ, মেমো, কার্ড)। কিছু পণ্যের কেনা দাম শিটে ফাঁকা আছে (KSS 16টি, Lovebirds 9টি এন্ট্রি) — সেগুলোর কেনা দাম বাদ যায়নি, তাই লাভ আসলের চেয়ে কিছুটা বেশি দেখাচ্ছে।</p>
+        <p class="muted" id="net-partial-note" style="margin-top:8px">প্রতিদিনের নেট লাভ = ওই দিনের বিক্রি (ডেলিভারি চার্জসহ) − কেনা দাম − ওই দিনের খরচ (বিজ্ঞাপন, পাঠাও, পলি/কার্টুন, কস টেপ, মেমো, কার্ড)। KSS-এর সব পণ্যের কেনা দাম বসানো হয়েছে। Lovebirds-এর 4টি এন্ট্রির কেনা দাম এখনো ফাঁকা — সেগুলোর কেনা দাম বাদ যায়নি, তাই Lovebirds লাভ আসলের চেয়ে কিছুটা বেশি দেখাচ্ছে।</p>
       </div>
 </div>
 
@@ -1157,7 +1157,7 @@
       var SHOPNAME = { kss:'KSS', lb:'Lovebirds', ws:'পাইকারি' };
       /* ex = মেয়াদ শেষের তারিখ (স্টক শিটের Expiry কলাম থেকে), ed = ISO তারিখ (বাকি দিন হিসাবের জন্য), en = বাড়তি নোট */
       var products = [
-        { id:1, name:'Celimax Oil Control Moisturizing Cream 80ml', shop:'kss', price:1510, buy:1050, ws:1100, stock:7, open:10, ex:'21 জুলা. 2028', ed:'2028-07-21' },
+        { id:1, name:'Celimax Oil Control Moisturizing Cream 80ml', shop:'kss', price:1510, buy:1200, ws:1100, stock:7, open:10, ex:'21 জুলা. 2028', ed:'2028-07-21' },
         { id:2, name:'Arencia Vitamin C Brightening Booster Cream 100ml', shop:'kss', price:1700, buy:1500, ws:1550, stock:5, open:5, ex:'16 মার্চ 2029', ed:'2029-03-16' },
         { id:3, name:'Purito Wonder Relief Centella Cream Unscented 50ml', shop:'kss', price:1610, buy:1250, ws:1340, stock:5, open:5, ex:'23 ফেব. 2029', ed:'2029-02-23' },
         { id:4, name:'Purito Seoul Oat in Calming Gel Cream 100ml', shop:'kss', price:1410, buy:1100, ws:1260, stock:5, open:5, ex:'19 এপ্রি. 2029', ed:'2029-04-19' },
@@ -1285,7 +1285,7 @@
         { id:126, name:'PURITO Daily Soft Touch Sunscreen SPF50+ PA++++ (60ml)', shop:'kss', price:1700, buy:1200, stock:3, open:3, ex:'1 এপ্রি. 2029', ed:'2029-04-01' },
         { id:127, name:'Isntree Hyaluronic Acid Watery Sun Gel 50ml', shop:'kss', price:1320, buy:900, ws:1030, stock:30, open:31, ex:'20 অক্টো. 2028', ed:'2028-10-20' },
         { id:128, name:'Mary & May Glutathione Eye Cream Special Set 30ml+12ml+12ml', shop:'kss', price:1700, buy:1400, ws:1220, stock:0, open:3, ex:'21 সেপ্টে. 2028', ed:'2028-09-21', en:'আরেক ব্যাচ: 14 ডিসে. 2028' },
-        { id:129, name:'Mary & May Tranexamic Acid + Glutathione Eye Cream 30ml', shop:'kss', price:940, stock:3, open:4, ex:'3 সেপ্টে. 2028', ed:'2028-09-03' },
+        { id:129, name:'Mary & May Tranexamic Acid + Glutathione Eye Cream 30ml', shop:'kss', price:940, buy:220, stock:3, open:4, ex:'3 সেপ্টে. 2028', ed:'2028-09-03' },
         { id:130, name:'Tonymoly Bio EX Cell Peptide Eye Solution Mini Box 30ml', shop:'kss', price:1600, buy:1400, stock:13, open:13, ex:'12 ডিসে. 2027', ed:'2027-12-12' },
         { id:131, name:'Tonymoly Bio EX Cell Peptide Eye Solution Big Box 30ml', shop:'kss', price:1510, buy:1400, stock:5, open:5, ex:'23 ফেব. 2028', ed:'2028-02-23' },
         { id:132, name:'Tonymoly Retinol Red Wrinkle Focus Eye Cream 30ml', shop:'kss', price:1600, buy:1400, ws:1500, stock:18, open:19, ex:'14 ফেব. 2027', ed:'2027-02-14', en:'আরেক ব্যাচ: 26 সেপ্টে. 2027' },
@@ -1313,7 +1313,7 @@
         { id:154, name:'B.B Lab Glutathione Collagen W 2g x 30', shop:'kss', price:2700, buy:2100, stock:1, open:1, ex:'25 জুন 2028', ed:'2028-06-25' },
         { id:155, name:'B.B Lab Low Molecular Collagen Glutathione White 2g x 30', shop:'kss', price:2500, buy:2000, stock:2, open:2, ex:'18 ডিসে. 2027', ed:'2027-12-18' },
         { id:156, name:'Missha Magic Cushion Cover Lasting N23 15g', shop:'kss', price:0, buy:900, stock:2, open:2, ex:'6 নভে. 2026', ed:'2026-11-06' },
-        { id:157, name:'W. Skin Lab Triple Care Sun Cream 60ml', shop:'kss', price:750, buy:470, ws:540, stock:4, open:5, ex:'12 মে 2029', ed:'2029-05-12' },
+        { id:157, name:'W. Skin Lab Triple Care Sun Cream 60ml', shop:'kss', price:750, buy:420, ws:540, stock:4, open:5, ex:'12 মে 2029', ed:'2029-05-12' },
         { id:158, name:'Dabo White Sun Block Cream', shop:'kss', price:650, buy:350, ws:420, stock:0, open:1, ex:'21 নভে. 2028', ed:'2028-11-21' },
         { id:159, name:'Foodaholic Sun Multi Sun Cream 70ml', shop:'kss', price:600, buy:260, stock:1, open:1, ex:'15 মে 2028', ed:'2028-05-15' },
         { id:160, name:'SKIN1004 Madagascar Centella Hyalu-Cica Water-Fit Sun Serum SPF50+ PA++++ 15ml', shop:'kss', price:610, buy:420, ws:500, stock:8, open:9, ex:'15 এপ্রি. 2029', ed:'2029-04-15' },
@@ -1344,7 +1344,7 @@
         { id:185, name:'Isaknox Tervina Lumiere Illumine Treatment 100ml', shop:'kss', price:5200, buy:5000, ws:5100, stock:5, open:5, ex:'23 জুলা. 2028', ed:'2028-07-23' },
         { id:186, name:'Beauty of joseon Glow Deep Serum Rice + Alpha Arbutin 30ml', shop:'kss', price:1460, buy:1300, ws:1100, stock:3, open:4, ex:'23 জুলা. 2028', ed:'2028-07-23' },
         { id:187, name:'K-Secret Seoul 1988 Serum Retinal Liposome 2% + Black Ginseng 30ml', shop:'kss', price:1420, buy:1000, ws:1120, stock:46, open:48, ex:'17 সেপ্টে. 2028', ed:'2028-09-17' },
-        { id:188, name:'Beauty of joseon Glow Serum Propolis + Niacinamide 30ml', shop:'kss', price:1460, ws:1150, stock:3, open:4, ex:'16 জুলা. 2028', ed:'2028-07-16' },
+        { id:188, name:'Beauty of joseon Glow Serum Propolis + Niacinamide 30ml', shop:'kss', price:1460, buy:1150, ws:1150, stock:3, open:4, ex:'16 জুলা. 2028', ed:'2028-07-16' },
         { id:189, name:'Anua 100+ PDRN Hyaluronic Acid Capsule 100 Serum', shop:'kss', price:1880, buy:1550, ws:1600, stock:8, open:10, ex:'9 আগ. 2028', ed:'2028-08-09' },
         { id:190, name:'Goodal Vita C Dark Spot Care Serum Set 50+50ml', shop:'kss', price:3780, buy:3600, stock:1, open:1, ex:'22 জানু. 2028', ed:'2028-01-22' },
         { id:191, name:'Tonymoly Gimiya Whitening Serum 30ml', shop:'kss', price:1890, buy:1500, ws:1550, stock:4, open:5, ex:'5 সেপ্টে. 2028', ed:'2028-09-05' },
@@ -1353,12 +1353,12 @@
         { id:194, name:'Carenel TXA 5 Niacinamide 10 Dark Spot Glow Serum 30ml', shop:'kss', price:1510, buy:760, ws:1300, stock:7, open:7, ex:'2 মার্চ 2029', ed:'2029-03-02' },
         { id:195, name:'Medicube PDRN Pink Peptide Serum 30ml', shop:'kss', price:1700, buy:1350, ws:1470, stock:14, open:16, ex:'6 মে 2028', ed:'2028-05-06', en:'আরেক ব্যাচ: 22 জুন 2028' },
         { id:196, name:'Cosrx The 6 Peptide Skin Booster 150ml', shop:'kss', price:1980, buy:1800, ws:1700, stock:16, open:17, ex:'27 আগ. 2027', ed:'2027-08-27' },
-        { id:197, name:'The Ordinary Niacinamide 10% + Zinc 1% Serum 30ml', shop:'kss', price:1150, buy:780, ws:820, stock:4, open:7, ex:null, ed:null },
-        { id:198, name:'The Ordinary Niacinamide 10% + Zinc 1% Serum', shop:'kss', price:1150, buy:780, ws:820, stock:0, open:2, ex:null, ed:null },
+        { id:197, name:'The Ordinary Niacinamide 10% + Zinc 1% Serum 30ml', shop:'kss', price:1150, buy:790, ws:820, stock:4, open:7, ex:null, ed:null },
+        { id:198, name:'The Ordinary Niacinamide 10% + Zinc 1% Serum', shop:'kss', price:1150, buy:790, ws:820, stock:0, open:2, ex:null, ed:null },
         { id:199, name:'SKIN1004 Madagascar Centella Poremizing Fresh Ampoule 100ml', shop:'kss', price:1740, buy:1310, ws:1420, stock:5, open:5, ex:'18 আগ. 2028', ed:'2028-08-18' },
         { id:200, name:'SKIN1004 Madagascar Centella Poremizing Fresh Ampoule 50ml', shop:'kss', price:1300, buy:1020, stock:0, open:1, ex:'26 আগ. 2028', ed:'2028-08-26' },
         { id:201, name:'SKIN1004 Madagascar Centella Poremizing Fresh Ampoule 30ml', shop:'kss', price:800, buy:580, stock:2, open:2, ex:'27 জুন 2028', ed:'2028-06-27' },
-        { id:202, name:'Isaknox Mela Care For All Clean Solution 100ml', shop:'kss', price:4710, stock:0, open:1, ex:'5 মে 2027', ed:'2027-05-05' },
+        { id:202, name:'Isaknox Mela Care For All Clean Solution 100ml', shop:'kss', price:4710, buy:4900, stock:0, open:1, ex:'5 মে 2027', ed:'2027-05-05' },
         { id:203, name:'Dr. Althea 345 Relief Cream Mist 60ml', shop:'kss', price:1420, buy:1450, stock:3, open:6, ex:'2 জুন 2029', ed:'2029-06-02' },
         { id:204, name:'Epona Dual Effect Tox Serum 12ml', shop:'kss', price:3600, buy:3650, stock:1, open:1, ex:'17 ডিসে. 2027', ed:'2027-12-17' },
         { id:205, name:'EDIT.B Moisture Barrier Pang Hyaluronic Acid Panthenol Ampoule (100ml)', shop:'kss', price:1800, buy:1450, stock:1, open:1, ex:'27 এপ্রি. 2028', ed:'2028-04-27' },
@@ -1374,7 +1374,7 @@
         { id:215, name:'COSRX Advanced Snail 96 Mucin Power Essence 100ml', shop:'kss', price:1270, buy:950, ws:1100, stock:74, open:83, ex:'23 জুলা. 2027', ed:'2027-07-23', en:'আরেক ব্যাচ: 29 অক্টো. 2028' },
         { id:216, name:'Celimax Retinal Shot Tightening Serum 30ml', shop:'kss', price:1410, buy:1000, ws:1140, stock:5, open:5, ex:'30 সেপ্টে. 2028', ed:'2028-09-30' },
         { id:217, name:'Purito Wonder Relief Centella Serum Unscented 60ml', shop:'kss', price:1610, stock:3, open:3, ex:'2 এপ্রি. 2029', ed:'2029-04-02' },
-        { id:218, name:'COSRX The Vitamin C 13 Serum 20ml', shop:'kss', price:1700, buy:1400, stock:5, open:6, ex:null, ed:null },
+        { id:218, name:'COSRX The Vitamin C 13 Serum 20ml', shop:'kss', price:1700, buy:1350, stock:5, open:6, ex:null, ed:null },
         { id:219, name:'Carenel Niacinamide Zinc Serum 30ml', shop:'kss', price:1050, buy:650, stock:2, open:3, ex:'29 এপ্রি. 2029', ed:'2029-04-29' },
         { id:220, name:'Arencia Vitamin C Booster Shot 30ml', shop:'kss', price:1360, buy:1000, ws:1050, stock:3, open:12, ex:'28 জুন 2029', ed:'2029-06-28' },
         { id:221, name:'Dr. Althea Vitamin C Boosting Serum 30ml', shop:'kss', price:1610, buy:1400, ws:1370, stock:9, open:12, ex:'24 এপ্রি. 2029', ed:'2029-04-24', en:'আরেক ব্যাচ: 21 জুলা. 2029' },
@@ -1455,7 +1455,7 @@
         { id:296, name:'The Ordinary Glycolic Acid 7% Exfoliating Toner 100ml UK Version', shop:'kss', price:1610, stock:1, open:1, ex:null, ed:null },
         { id:297, name:'The Ordinary Glycolic Acid 7% Exfoliating Toner 240ml Korean Version', shop:'kss', price:2260, buy:1700, stock:0, open:1, ex:null, ed:null },
         { id:298, name:'CARE:NEL Anti-Melasma Cica Treatment Toner 155ml', shop:'kss', price:1460, buy:1240, stock:1, open:1, ex:'11 নভে. 2027', ed:'2027-11-11' },
-        { id:299, name:'Tenzero 24K Gold Toner 90ml', shop:'kss', price:2070, buy:1900, stock:1, open:2, ex:'11 মার্চ 2028', ed:'2028-03-11' },
+        { id:299, name:'Tenzero 24K Gold Toner 90ml', shop:'kss', price:2070, buy:1850, stock:1, open:2, ex:'11 মার্চ 2028', ed:'2028-03-11' },
         { id:300, name:'SKIN1004 Madagascar Centella Light Cleansing Oil 200ml', shop:'kss', price:1740, buy:1300, ws:1350, stock:3, open:5, ex:'28 আগ. 2028', ed:'2028-08-28' },
         { id:301, name:'Skin1004 Centella Light Cleansing Oil 30ml', shop:'kss', price:700, buy:440, ws:500, stock:11, open:14, ex:'3 জুলা. 2028', ed:'2028-07-03' },
         { id:302, name:'Skin1004 Centella Tone Brightening Boosting Toner 210ml', shop:'kss', price:1800, buy:1340, stock:1, open:1, ex:'4 নভে. 2027', ed:'2027-11-04' },
@@ -1488,7 +1488,7 @@
         { id:329, name:'Laneige Lip Sleeping Mask 3g', shop:'kss', price:360, buy:210, ws:250, stock:56, open:59, ex:'16 জুন 2028', ed:'2028-06-16', en:'আরেক ব্যাচ: 6 নভে. 2028' },
         { id:330, name:'Atomy Toothpaste Propolis 50g', shop:'kss', price:230, stock:4, open:4, ex:'28 জুন 2029', ed:'2029-06-28' },
         { id:331, name:'The Face Shop Real Nature Blueberry Velvet Face Mask 20g', shop:'kss', price:140, stock:1, open:1, ex:'16 জানু. 2028', ed:'2028-01-16' },
-        { id:332, name:'Biodance Bio-Collagen Real Deep Mask 34g', shop:'kss', price:520, buy:1600, ws:470, stock:13, open:16, ex:'20 মে 2028', ed:'2028-05-20' },
+        { id:332, name:'Biodance Bio-Collagen Real Deep Mask 34g', shop:'kss', price:520, buy:400, ws:470, stock:13, open:16, ex:'20 মে 2028', ed:'2028-05-20' },
         { id:333, name:'Missha Cucumber Airy Fit Sheet Mask', shop:'kss', price:140, buy:70, stock:3, open:3, ex:'29 মার্চ 2029', ed:'2029-03-29' },
         { id:334, name:'The Face Shop Real Nature Pomegranate Face Mask', shop:'kss', price:140, ws:100, stock:5, open:5, ex:'20 অক্টো. 2028', ed:'2028-10-20' },
         { id:335, name:'Avocado Face Mask', shop:'kss', price:150, stock:1, open:1, ex:'24 মার্চ 2028', ed:'2028-03-24' },
@@ -1504,12 +1504,12 @@
         { id:345, name:'IOPE Retinol Serum in Gel Mask', shop:'kss', price:150, stock:1, open:1, ex:'12 মার্চ 2027', ed:'2027-03-12' },
         { id:346, name:'Sooryehan White Brightening Mask', shop:'kss', price:150, buy:1000, stock:1, open:1, ex:'15 আগ. 2027', ed:'2027-08-15' },
         { id:347, name:'Sooryehan Black Firming Mask', shop:'kss', price:150, stock:1, open:1, ex:'10 নভে. 2028', ed:'2028-11-10' },
-        { id:348, name:'COSRX Acne Pimple Patch', shop:'kss', price:330, buy:195, stock:-1, open:3, ex:null, ed:null },
+        { id:348, name:'COSRX Acne Pimple Patch', shop:'kss', price:330, buy:220, stock:-1, open:3, ex:null, ed:null },
         { id:349, name:'Mini Sample', shop:'kss', price:0, stock:360, open:360, ex:null, ed:null },
         { id:350, name:'Sooryehan Bon Extra Moisture Skin Care Trial Set', shop:'kss', price:100, stock:4, open:4, ex:'13 নভে. 2027', ed:'2027-11-13' },
         { id:351, name:'Laneige Lip Sleeping Mask 20g', shop:'kss', price:1460, buy:1150, stock:0, open:2, ex:'23 এপ্রি. 2029', ed:'2029-04-23' },
         { id:352, name:'Isaknox Clean Balancing Gel Cleanser 31ml', shop:'kss', price:150, buy:100, stock:2, open:2, ex:'28 জুন 2028', ed:'2028-06-28' },
-        { id:353, name:'Beyond Deep Moisture Signature Body Emulsion 100ml', shop:'kss', price:350, stock:0, open:1, ex:'7 সেপ্টে. 2028', ed:'2028-09-07' },
+        { id:353, name:'Beyond Deep Moisture Signature Body Emulsion 100ml', shop:'kss', price:350, buy:300, stock:0, open:1, ex:'7 সেপ্টে. 2028', ed:'2028-09-07' },
         { id:354, name:'Innisfree Black Volcanic PHA Pore Clarifying Cleansing Oil 25ml', shop:'kss', price:250, buy:150, stock:1, open:1, ex:'29 মার্চ 2029', ed:'2029-03-29' },
         { id:355, name:'Manyo Pure Bean Scrub Pack 7g', shop:'kss', price:0, stock:5, open:5, ex:'5 জুন 2027', ed:'2027-06-05' },
         { id:356, name:'Donginbi Discovery Trio Kit', shop:'kss', price:0, buy:400, stock:1, open:1, ex:null, ed:null },
@@ -1530,7 +1530,7 @@
         { id:371, name:'SKIN1004 Madagascar Centella Tea-Trica Relief Ampoule 30ml', shop:'kss', price:830, buy:550, ws:580, stock:10, open:14, ex:null, ed:null },
         { id:372, name:'Anua Azelaic Acid 10 Hyaluron Redness Soothing Serum 10ml', shop:'kss', price:900, buy:660, stock:10, open:13, ex:'8 জুন 2029', ed:'2029-06-08' },
         { id:373, name:'Anua Niacinamide 10 TXA 4 Serum 10ml', shop:'kss', price:900, buy:610, stock:9, open:13, ex:'13 এপ্রি. 2029', ed:'2029-04-13' },
-        { id:374, name:'PURITO Mighty Bamboo Panthenol Cream 100ml', shop:'kss', price:1640, buy:1293, ws:1350, stock:1, open:5, ex:'5 মে 2029', ed:'2029-05-05' },
+        { id:374, name:'PURITO Mighty Bamboo Panthenol Cream 100ml', shop:'kss', price:1640, buy:1325, ws:1350, stock:1, open:5, ex:'5 মে 2029', ed:'2029-05-05' },
         { id:375, name:'Dr. Althea 147 Barrier Cream 50ml', shop:'kss', price:1800, ws:1480, stock:4, open:5, ex:'11 মার্চ 2029', ed:'2029-03-11' },
         { id:376, name:'Anua Niacinamide 10% + TXA 4% Serum 30ml', shop:'kss', price:1930, buy:1350, stock:13, open:18, ex:'5 জুলা. 2029', ed:'2029-07-05', en:'আরেক ব্যাচ: 23 জুলা. 2029' },
         { id:377, name:'Cosrx Advanced Snail Radiance Dual Essence 80ml', shop:'kss', price:1400, buy:1800, stock:2, open:2, ex:null, ed:null },
@@ -1540,7 +1540,7 @@
         { id:381, name:'Foodaholic Cica Plus Soothing Gel', shop:'kss', price:1150, buy:1100, stock:0, open:0, ex:'15 ফেব. 2027', ed:'2027-02-15' },
         { id:382, name:'Missha Perfect Cover BB Cream No23', shop:'kss', price:0, buy:800, stock:0, open:0, ex:'1 আগ. 2027', ed:'2027-08-01' },
         { id:383, name:'Ryo Root Gen for Women Shampoo 100ml', shop:'kss', price:0, buy:380, stock:0, open:0, ex:null, ed:null },
-        { id:384, name:'Dr. Althea Mela Care Cream 25ml', shop:'kss', price:1880, stock:-1, open:0, ex:null, ed:null },
+        { id:384, name:'Dr. Althea Mela Care Cream 25ml', shop:'kss', price:1880, buy:1400, stock:-1, open:0, ex:null, ed:null },
         { id:385, name:'Anjo 24K Gold Prime Ampoule', shop:'kss', price:2100, ws:1800, stock:0, open:0, ex:'26 জানু. 2028', ed:'2028-01-26' },
         { id:386, name:'Anjo Premium Snail Repair Cream', shop:'kss', price:0, stock:0, open:0, ex:'25 জানু. 2027', ed:'2027-01-25' },
         { id:387, name:'The Face Shop Power Perfection SPF37 PA++ BB Cream Natural Beige FMGT 40ml', shop:'kss', price:1980, stock:1, open:1, ex:'8 এপ্রি. 2028', ed:'2028-04-08' },
@@ -1569,7 +1569,7 @@
         { id:410, name:'Tai Guk Pharm Domina Medical Whitening Cream 60g', shop:'kss', price:5800, buy:5200, stock:0, open:2, ex:'21 এপ্রি. 2029', ed:'2029-04-21' },
         { id:411, name:'CareNel No Sebum Perfect UV Shield SPF50+ PA++++ 50ml', shop:'kss', price:0, buy:950, stock:4, open:4, ex:'17 মে 2029', ed:'2029-05-17' },
         { id:412, name:'Nutrione BB LAB Goodnight Low Molecular Collagen 2g x 30 sticks', shop:'kss', price:2600, buy:2000, stock:5, open:5, ex:'25 ফেব. 2028', ed:'2028-02-25' },
-        { id:413, name:'Innisfree Tone Up No Sebum Sunscreen EX SPF50+ PA++++ 60ml', shop:'kss', price:1610, stock:6, open:10, ex:'16 ডিসে. 2028', ed:'2028-12-16' },
+        { id:413, name:'Innisfree Tone Up No Sebum Sunscreen EX SPF50+ PA++++ 60ml', shop:'kss', price:1610, buy:1150, stock:6, open:10, ex:'16 ডিসে. 2028', ed:'2028-12-16' },
         { id:414, name:'Innisfree Cherry Blossom Glow Tone-up Cream (Skin Fit) SPF50+ PA++++ 50ml', shop:'kss', price:1610, buy:1150, stock:1, open:5, ex:'28 মার্চ 2029', ed:'2029-03-28' },
         { id:415, name:'Mary&May Idebenone + Blackberry Complex Serum 80ml', shop:'kss', price:0, stock:2, open:2, ex:'18 মার্চ 2029', ed:'2029-03-18' },
         { id:416, name:'Ryo Root:Gen For Scalp Hair Loss Care Scalp Essence 80ml', shop:'kss', price:1900, buy:1400, stock:2, open:4, ex:'10 আগ. 2029', ed:'2029-08-10' },
@@ -1617,7 +1617,7 @@
         { id:458, name:'Ryo Deep Cleansing & Cooling Shampoo 480ml', shop:'kss', price:0, buy:1500, stock:0, open:1, ex:'6 সেপ্টে. 2029', ed:'2029-09-06' },
         { id:459, name:'Lacvert Perfect S Diary Cherry Blossom Body Lotion 1000ml', shop:'kss', price:0, buy:1350, stock:0, open:2, ex:'9 জুন 2029', ed:'2029-06-09' },
         { id:460, name:'ISA KNOX Tervina AD Regenerating Skincare 7-Piece Special Set', shop:'kss', price:10390, stock:0, open:1, ex:null, ed:null },
-        { id:461, name:'Rice Bran Facial Foaming Cleanser 150ml', shop:'lb', price:0, stock:12, open:18, ex:'17 মার্চ 2028', ed:'2028-03-17' },
+        { id:461, name:'Rice Bran Facial Foaming Cleanser 150ml', shop:'lb', price:0, buy:650, stock:12, open:18, ex:'17 মার্চ 2028', ed:'2028-03-17' },
         { id:462, name:'Rice Water Bright Foaming Cleanser 150ml', shop:'lb', price:0, stock:5, open:4, ex:'18 মে 2029', ed:'2029-05-18' },
         { id:463, name:'Rice Water Bright Foaming Cleanser 300ml', shop:'lb', price:0, buy:1050, ws:1120, stock:6, open:6, ex:'18 ফেব. 2028', ed:'2028-02-18' },
         { id:464, name:'Volcanic BHA Pore Cleansing Foam 150ml', shop:'lb', price:1200, stock:2, open:2, ex:'6 আগ. 2027', ed:'2027-08-06' },
@@ -1736,7 +1736,7 @@
         { id:577, name:'Hyobidam Fermented Skincare 3pc Set', shop:'lb', price:400, stock:3, open:4, ex:'6 মার্চ 2027', ed:'2027-03-06' },
         { id:578, name:'TE\'RVINA AD Regenerating Skincare Special Set 3pcs', shop:'lb', price:700, stock:1, open:1, ex:'3 জুলা. 2027', ed:'2027-07-03' },
         { id:579, name:'Cleansing Oil 200ml', shop:'lb', price:1400, buy:1500, stock:2, open:5, ex:'21 অক্টো. 2027', ed:'2027-10-21' },
-        { id:580, name:'Gold Kiwi Brightening Serum Set', shop:'lb', price:2000, stock:0, open:1, ex:'11 মার্চ 2027', ed:'2027-03-11' },
+        { id:580, name:'Gold Kiwi Brightening Serum Set', shop:'lb', price:2000, buy:2000, stock:0, open:1, ex:'11 মার্চ 2027', ed:'2027-03-11' },
         { id:581, name:'Mugwort Essence 150ml', shop:'lb', price:1500, buy:1600, stock:1, open:3, ex:'12 মে 2027', ed:'2027-05-12' },
         { id:582, name:'Vitamin E Glossy Skin 30ml', shop:'lb', price:0, stock:3, open:3, ex:null, ed:null },
         { id:583, name:'Good Skin Collagen Ampoule 30ml', shop:'lb', price:0, stock:1, open:1, ex:null, ed:null },
@@ -2438,31 +2438,137 @@
       rebuildAutoParcelExpenses();
 
       /* Net profit (Ariful, 2026-12-27): sell (delivery shoho) - kena dam - sob khoroch.
-         KSS kena dam stock sheet Dec tab theke date-wise (mot 171055, 16 row buy blank).
-         Lovebirds kena dam DSR item x product buy (mot 25010, 9 row buy nai).
+         KSS kena dam stock sheet Dec tab theke date-wise (mot 191930, buy blank nai).
+         Lovebirds kena dam DSR item x product buy (mot 31030, 4 row buy nai).
          App theke notun sale jog hole cb (buy x qty) oi diner kena dame jog hoy. */
-      var DAILY_COST = { kss: {"2026-12-01": 80, "2026-12-02": 7400, "2026-12-03": 850, "2026-12-04": 6490, "2026-12-06": 11680, "2026-12-07": 6200, "2026-12-08": 16120, "2026-12-09": 7825, "2026-12-10": 9435, "2026-12-11": 615, "2026-12-12": 5765, "2026-12-13": 4710, "2026-12-14": 2510, "2026-12-15": 9330, "2026-12-16": 15100, "2026-12-18": 11930, "2026-12-19": 1800, "2026-12-20": 6390, "2026-12-21": 7445, "2026-12-22": 8825, "2026-12-23": 1630, "2026-12-24": 10700, "2026-12-25": 560, "2026-12-26": 9345, "2026-12-27": 8320}, lb: {"2026-12-04": 7170, "2026-12-06": 580, "2026-12-07": 2550, "2026-12-09": 1450, "2026-12-10": 1500, "2026-12-13": 5330, "2026-12-17": 1100, "2026-12-18": 1050, "2026-12-20": 2230, "2026-12-21": 2050} };
+      var DAILY_COST = { kss: {"2026-12-01": 80, "2026-12-02": 9550, "2026-12-03": 850, "2026-12-04": 7490, "2026-12-06": 12100, "2026-12-07": 11100, "2026-12-08": 17665, "2026-12-09": 9025, "2026-12-10": 11795, "2026-12-11": 1415, "2026-12-12": 5765, "2026-12-13": 4710, "2026-12-14": 3910, "2026-12-15": 9330, "2026-12-16": 18550, "2026-12-18": 12430, "2026-12-19": 1800, "2026-12-20": 6390, "2026-12-21": 7445, "2026-12-22": 8825, "2026-12-23": 1630, "2026-12-24": 11850, "2026-12-25": 560, "2026-12-26": 9345, "2026-12-27": 8320}, lb: {"2026-12-04": 7170, "2026-12-06": 580, "2026-12-07": 4810, "2026-12-09": 1450, "2026-12-10": 1500, "2026-12-13": 6740, "2026-12-17": 3100, "2026-12-18": 1400, "2026-12-20": 2230, "2026-12-21": 2050} };
       /* Pathao parcel charge (Ariful, 2026-12-27): customer-er delivery charge
          bikri/COD-r sathe thakbe, kintu Pathao jeta ney setai khoroch —
          delivery fee + COD charge 1% sob shoho bad jabe.
-         Asol fee: Pathao Payment Hisab sheet, Parcel Hisab tab (6 parcel).
-         Baki estimate: Dhaka/Gazipur/Narayanganj delivery 105, onno jela 115,
+         Asol Total Cost: Pathao panel deliveries CSV 2026-12-27 (127 parcel),
+         phone/COD diye match kore 112 KSS parcel-e bosano.
+         Match na hole estimate: Dhaka/Gazipur/Narayanganj delivery 105, onno jela 115,
          + COD-r 1%. Estimate parcel card-e 'anumanik' lekha thakbe. */
       var PATHAO_ACTUAL = [
-        { c:'Rasheda Yasmin', cod:3380, fee:138.8 },
-        { c:'Riya', cod:980, fee:124.8 },
-        { c:'Himu', cod:2380, fee:128.8 },
-        { c:'Puja', cod:1329, fee:118.29 },
-        { c:'আফরোজা সুলতানা ইমা', cod:1329, fee:128.29 },
-        { c:'Md Abdus Salam', cod:2180, fee:126.8 }
+        { c:"Rakib Hossain", cod:1230, fee:132.3 },
+        { c:"Shirin Akter Anne", cod:2430, fee:144.3 },
+        { c:"Aysha Mouly", cod:2130, fee:131.3 },
+        { c:"Farhana", cod:580, fee:115.8 },
+        { c:"Sanu Islam", cod:3030, fee:150.3 },
+        { c:"Toma", cod:2430, fee:144.3 },
+        { c:"Maysha", cod:3629, fee:165.6 },
+        { c:"Sultana Razia", cod:1280, fee:122.8 },
+        { c:"বৃষ্টি", cod:2980, fee:149.8 },
+        { c:"Naasheeta Hakim", cod:1930, fee:129.3 },
+        { c:"Dalia Akter", cod:930, fee:119.3 },
+        { c:"Esrat Jahan Ridhi", cod:1780, fee:137.8 },
+        { c:"Mehrima Sultan", cod:1480, fee:124.8 },
+        { c:"Samia Islam", cod:1530, fee:125.3 },
+        { c:"Rupok", cod:4000, fee:160.0 },
+        { c:"Jakia Sultana", cod:3080, fee:150.8 },
+        { c:"Khadiza", cod:1980, fee:139.8 },
+        { c:"Abeda Sultana", cod:1880, fee:128.8 },
+        { c:"Daigy", cod:2380, fee:133.8 },
+        { c:"Sabrina", cod:1930, fee:139.3 },
+        { c:"Mousumi Rahman", cod:2280, fee:132.8 },
+        { c:"Ina Chakma", cod:8620, fee:231.2 },
+        { c:"Md Nur E Alam Rahul", cod:1580, fee:135.8 },
+        { c:"Tuma Akter", cod:2030, fee:140.3 },
+        { c:"kamrun nahar", cod:1250, fee:123.3 },
+        { c:"Md Rahat", cod:3200, fee:121.1 },
+        { c:"Smriti Hasan", cod:1600, fee:126.0 },
+        { c:"Shohagy Hasan", cod:4800, fee:145.0 },
+        { c:"TOHOMINA Trishna", cod:4550, fee:165.5 },
+        { c:"Sumaiya Tinni", cod:3779, fee:167.79 },
+        { c:"Lamiya Mim", cod:3330, fee:153.3 },
+        { c:"Pinky Akter", cod:5800, fee:203.0 },
+        { c:"Dr. Shamima Parveen", cod:2380, fee:133.8 },
+        { c:"মোঃ বাইজিদ হোসাইন", cod:2780, fee:147.8 },
+        { c:"Sanjana Rahman", cod:1880, fee:128.8 },
+        { c:"Mr.Momin", cod:1600, fee:126.0 },
+        { c:"ঐশী রহমান", cod:1030, fee:130.3 },
+        { c:"ফালগুনী ইয়াসমিন", cod:2329, fee:143.29 },
+        { c:"Khayrunnahar Nipa", cod:1230, fee:132.3 },
+        { c:"Nasrin Akter", cod:980, fee:119.8 },
+        { c:"Lipi Rani", cod:1980, fee:139.8 },
+        { c:"Mehnaz Mim", cod:3830, fee:148.3 },
+        { c:"Tania", cod:1030, fee:130.3 },
+        { c:"Zerin", cod:1450, fee:125.3 },
+        { c:"Mahbub Rahman", cod:1930, fee:129.3 },
+        { c:"আনিকা", cod:1980, fee:139.8 },
+        { c:"Bibi Mariam", cod:2900, fee:144.0 },
+        { c:"নাহিদ", cod:3230, fee:147.3 },
+        { c:"Sajid", cod:2300, fee:138.0 },
+        { c:"Kazi Irin", cod:3700, fee:162.0 },
+        { c:"Md Abdus Salam", cod:2180, fee:126.8 },
+        { c:"Amatul Aqdas Khan", cod:2280, fee:147.8 },
+        { c:"Sayem", cod:4730, fee:162.3 },
+        { c:"SADMAN ABEDIN SAYEM", cod:1530, fee:130.3 },
+        { c:"Lubna Ahmed", cod:5100, fee:156.0 },
+        { c:"Nadiya", cod:950, fee:124.5 },
+        { c:"Sadia Afrin", cod:5070, fee:155.7 },
+        { c:"আখি", cod:5379, fee:158.79 },
+        { c:"Jaheda Jany", cod:1800, fee:123.0 },
+        { c:"লিমা আক্তার", cod:1230, fee:117.3 },
+        { c:"Mahi", cod:1329, fee:128.29 },
+        { c:"আফরোজা সুলতানা ইমা", cod:1329, fee:128.29 },
+        { c:"হোমাইরা", cod:1700, fee:122.0 },
+        { c:"Israt Jahan Prova", cod:1930, fee:124.3 },
+        { c:"Nowshin Qamer", cod:2430, fee:139.3 },
+        { c:"রিমা আক্তার", cod:1830, fee:133.3 },
+        { c:"নাইমা সুলতানা", cod:529, fee:120.29 },
+        { c:"Sharmin Khan", cod:1430, fee:119.3 },
+        { c:"Mim", cod:6200, fee:202.0 },
+        { c:"Umme Salma", cod:3900, fee:179.0 },
+        { c:"Antora", cod:0, fee:106.0 },
+        { c:"Monisha Akter Sumaiya", cod:2480, fee:129.8 },
+        { c:"Tanha", cod:2450, fee:164.5 },
+        { c:"Isra", cod:2430, fee:139.3 },
+        { c:"Tuba", cod:3030, fee:170.3 },
+        { c:"Puja", cod:1329, fee:118.29 },
+        { c:"Himu", cod:2380, fee:128.8 },
+        { c:"Mim", cod:1530, fee:130.3 },
+        { c:"Riya", cod:980, fee:124.8 },
+        { c:"Shakila Islam", cod:980, fee:114.8 },
+        { c:"Rasheda Yasmin", cod:3380, fee:138.8 },
+        { c:"Sumaiya Afrin", cod:4085, fee:200.85 },
+        { c:"Mira Ahmed", cod:935, fee:114.35 },
+        { c:"Swapna Khatun", cod:1090, fee:115.9 },
+        { c:"Antora Saha", cod:1700, fee:122.0 },
+        { c:"Shiuly Khan", cod:4310, fee:168.1 },
+        { c:"Ety", cod:1115, fee:116.15 },
+        { c:"Anika Hossain", cod:1295, fee:117.95 },
+        { c:"Hamida Akter", cod:4085, fee:165.85 },
+        { c:"Rosne Rose", cod:1430, fee:119.3 },
+        { c:"Nishat Jahan", cod:890, fee:113.9 },
+        { c:"Sapiya Howlader", cod:1540, fee:120.4 },
+        { c:"সোমাইয়া ইসলাম", cod:3925, fee:154.25 },
+        { c:"Monizha Hasnat", cod:3010, fee:130.1 },
+        { c:"Wahid", cod:1255, fee:127.55 },
+        { c:"Sumon", cod:940, fee:119.4 },
+        { c:"Popy", cod:1120, fee:111.2 },
+        { c:"Rimi", cod:2695, fee:136.95 },
+        { c:"সোনিয়া", cod:1225, fee:112.25 },
+        { c:"Sufiya", cod:1295, fee:112.95 },
+        { c:"সেতু বন্ধন", cod:2920, fee:139.2 },
+        { c:"Sahadat", cod:1885, fee:128.85 },
+        { c:"Anika Tabassum Riki", cod:440, fee:104.4 },
+        { c:"Rimi", cod:1875, fee:118.75 },
+        { c:"তাসফি চৌধুরী", cod:1120, fee:121.2 },
+        { c:"Kobita", cod:940, fee:119.4 },
+        { c:"সুমাইয়া আক্তার", cod:1480, fee:124.8 },
+        { c:"Raushan Minu", cod:1430, fee:114.3 },
+        { c:"Salmaye Kaneez", cod:2134, fee:121.34 },
+        { c:"Kishore Sultana", cod:2240, fee:122.4 },
+        { c:"Mist Rubi Mir", cod:2665, fee:126.65 }
       ];
       function pathaoParcelFee(sale){
         var cod = saleTotal(sale);
-        if (!cod || cod <= 0) return { amt:0, est:false };
         for (var i = 0; i < PATHAO_ACTUAL.length; i++){
           if (PATHAO_ACTUAL[i].c === sale.c && PATHAO_ACTUAL[i].cod === cod)
             return { amt:PATHAO_ACTUAL[i].fee, est:false };
         }
+        if (!cod || cod <= 0) return { amt:0, est:false };
         var city = (sale.city || '').toLowerCase();
         var delivery = (city.indexOf('dhaka') !== -1 || city.indexOf('gazipur') !== -1 ||
           city.indexOf('narayanganj') !== -1) ? 105 : 115;
@@ -2481,15 +2587,15 @@
       }
 
       /* Parcel onujayi profit (Ariful, 2026-12-27): total box-e click korle list khule.
-         Kena dam: KSS stock sheet Dec tab theke parcel-wise (mot 172355, Maisura
-         return -1300 bad dile masher kena dam 171055); Lovebirds product buy x qty
-         (mot 25010, DAILY_COST-er sathe milano).
+         Kena dam: KSS stock sheet Dec tab theke parcel-wise (mot 193230, Maisura
+         return -1300 bad dile masher kena dam 191930); Lovebirds product buy x qty
+         (mot 31030, DAILY_COST-er sathe milano).
          Khoroch: packaging poly 7/box 26 (sudhu KSS), memo 1.2 (KSS), card 1.2
          (21 Dec theke), Pathao charge parcel onujayi (delivery fee + COD 1%);
          baki khoroch (ads/kos tape/onnanno) oi diner parcel diye soman vag,
          parcel-hin diner khoroch masher sob parcel-e vag.
          Tai parcel profit-er jog = masher net profit hubuhu. */
-      var PARCEL_COST = { kss: [{"c": 690.0, "p": "01728021320", "b": 0}, {"c": 690.0, "p": "", "b": 0}, {"c": 1550.0, "p": "01779182842", "b": 0}, {"c": 1350.0, "p": "01732936674", "b": 0}, {"c": 0.0, "p": "01689905176", "b": 1}, {"c": 2100.0, "p": "01896125013", "b": 0}, {"c": 0.0, "p": "01345581181", "b": 1}, {"c": 2400.0, "p": "01731940762", "b": 0}, {"c": 850.0, "p": "01713700667", "b": 0}, {"c": 2130.0, "p": "01626990201", "b": 0}, {"c": 1400.0, "p": "01309607444", "b": 0}, {"c": 560.0, "p": "01711173179", "b": 0}, {"c": 1400.0, "p": "01867366733", "b": 0}, {"c": 1000.0, "p": "01400284985", "b": 0}, {"c": 0.0, "p": "01403122644", "b": 1}, {"c": 2770.0, "p": "01818666668", "b": 0}, {"c": 2360.0, "p": "01708740675", "b": 0}, {"c": 1450.0, "p": "01314728881", "b": 0}, {"c": 1300.0, "p": "01949963028", "b": 0}, {"c": 1550.0, "p": "01858781188", "b": 0}, {"c": 650.0, "p": "01306896451", "b": 1}, {"c": 1600.0, "p": "01735931147", "b": 0}, {"c": 2900.0, "p": "01533062048", "b": 1}, {"c": 1000.0, "p": "01778462593", "b": 0}, {"c": 1450.0, "p": "01910205662", "b": 0}, {"c": 850.0, "p": "01680848056", "b": 0}, {"c": 2170.0, "p": "01796510350", "b": 0}, {"c": 1450.0, "p": "01749074340", "b": 0}, {"c": 3200.0, "p": "01846406250", "b": 2}, {"c": 9300.0, "p": "01730959315", "b": 0}, {"c": 3260.0, "p": "01916055702", "b": 0}, {"c": 1470.0, "p": "01611381066", "b": 1}, {"c": 3095.0, "p": "01324285824", "b": 0}, {"c": 3300.0, "p": "01850303920", "b": 1}, {"c": 1550.0, "p": "01727242463", "b": 0}, {"c": 1720.0, "p": "01727877358", "b": 0}, {"c": 0.0, "p": "01817720863", "b": 1}, {"c": 1450.0, "p": "01709076993", "b": 0}, {"c": 615.0, "p": "01787401146", "b": 0}, {"c": 800.0, "p": "01310191933", "b": 1}, {"c": 0.0, "p": "01761522401", "b": 1}, {"c": 615.0, "p": "01606444495", "b": 0}, {"c": 1450.0, "p": "01325418082", "b": 0}, {"c": 2750.0, "p": "01406316924", "b": 0}, {"c": 615.0, "p": "01878994311", "b": 0}, {"c": 950.0, "p": "01612389710", "b": 0}, {"c": 1450.0, "p": "01850019778", "b": 0}, {"c": 1300.0, "p": "01774324611", "b": 0}, {"c": 1960.0, "p": "01732733391", "b": 0}, {"c": 960.0, "p": "01876451466", "b": 1}, {"c": 1550.0, "p": "01718565360", "b": 0}, {"c": 2980.0, "p": "01873236890", "b": 0}, {"c": 1550.0, "p": "01996845593", "b": 0}, {"c": 1600.0, "p": "01935664754", "b": 0}, {"c": 3200.0, "p": "01711710019", "b": 0}, {"c": 1000.0, "p": "01720185282", "b": 0}, {"c": 0.0, "p": "01777633924", "b": 1}, {"c": 560.0, "p": "01604874990", "b": 0}, {"c": 3950.0, "p": "01710851892", "b": 0}, {"c": 3710.0, "p": "01635889091", "b": 0}, {"c": 1160.0, "p": "01789386679", "b": 0}, {"c": 780.0, "p": "01741952884", "b": 0}, {"c": 720.0, "p": "01762545374", "b": 0}, {"c": 720.0, "p": "01889667201", "b": 0}, {"c": 1050.0, "p": "01739054885", "b": 0}, {"c": 1450.0, "p": "01910512578", "b": 0}, {"c": 1550.0, "p": "01767017725", "b": 0}, {"c": 1360.0, "p": "01754662258", "b": 0}, {"c": 200.0, "p": "01609540113", "b": 0}, {"c": 1020.0, "p": "01799927206", "b": 0}, {"c": 4050.0, "p": "01873433772", "b": 1}, {"c": 2730.0, "p": "01690125356", "b": 0}, {"c": 1020.0, "p": "01735732489", "b": 0}, {"c": 1800.0, "p": "01629397089", "b": 0}, {"c": 1760.0, "p": "01818965894", "b": 0}, {"c": 1550.0, "p": "01882995906", "b": 0}, {"c": 2230.0, "p": "01736224263", "b": 0}, {"c": 850.0, "p": "01995554890", "b": 0}, {"c": 1550.0, "p": "01791178307", "b": 0}, {"c": 1020.0, "p": "01806961692", "b": 0}, {"c": 560.0, "p": "01846403570", "b": 0}, {"c": 615.0, "p": "01781226494", "b": 0}, {"c": 3700.0, "p": "01773258417", "b": 0}, {"c": 3100.0, "p": "01749011034", "b": 0}, {"c": 615.0, "p": "01360001433", "b": 0}, {"c": 710.0, "p": "01340500505", "b": 0}, {"c": 1150.0, "p": "01714406995", "b": 0}, {"c": 3250.0, "p": "01716567862", "b": 0}, {"c": 680.0, "p": "01601826693", "b": 0}, {"c": 950.0, "p": "01630518541", "b": 0}, {"c": 3150.0, "p": "01967905781", "b": 0}, {"c": 1020.0, "p": "01709201302", "b": 0}, {"c": 580.0, "p": "01935029222", "b": 0}, {"c": 0.0, "p": "01715664560", "b": 1}, {"c": 2950.0, "p": "01601994042", "b": 0}, {"c": 2150.0, "p": "01689143746", "b": 0}, {"c": 850.0, "p": "01813106106", "b": 0}, {"c": 560.0, "p": "01717544765", "b": 0}, {"c": 690.0, "p": "01632098390", "b": 0}, {"c": 2010.0, "p": "01735919726", "b": 0}, {"c": 720.0, "p": "01864324157", "b": 0}, {"c": 950.0, "p": "01336022922", "b": 0}, {"c": 2050.0, "p": "01822351137", "b": 0}, {"c": 1450.0, "p": "01953508490", "b": 0}, {"c": 200.0, "p": "01746310094", "b": 0}, {"c": 1275.0, "p": "01789851730", "b": 0}, {"c": 710.0, "p": "01626689131", "b": 0}, {"c": 560.0, "p": "01781851155", "b": 0}, {"c": 1000.0, "p": "01752878682", "b": 0}, {"c": 1000.0, "p": "01676767818", "b": 0}, {"c": 1640.0, "p": "01717977675", "b": 0}, {"c": 1550.0, "p": "01715137948", "b": 0}, {"c": 1860.0, "p": "01776154460", "b": 0}], lb: [{"c": 6420, "b": 0}, {"c": 750, "b": 0}, {"c": 580, "b": 0}, {"c": 2550, "b": 1}, {"c": 1450, "b": 0}, {"c": 1500, "b": 0}, {"c": 0, "b": 1}, {"c": 1800, "b": 0}, {"c": 2130, "b": 0}, {"c": 1400, "b": 2}, {"c": 1100, "b": 1}, {"c": 1050, "b": 2}, {"c": 0, "b": 1}, {"c": 2230, "b": 0}, {"c": 2050, "b": 1}] };
+      var PARCEL_COST = { kss: [{"c": 690.0, "p": "01728021320", "b": 0}, {"c": 690.0, "p": "", "b": 0}, {"c": 1550.0, "p": "01779182842", "b": 0}, {"c": 1350.0, "p": "01732936674", "b": 0}, {"c": 300.0, "p": "01689905176", "b": 0}, {"c": 2100.0, "p": "01896125013", "b": 0}, {"c": 1850.0, "p": "01345581181", "b": 0}, {"c": 2400.0, "p": "01731940762", "b": 0}, {"c": 850.0, "p": "01713700667", "b": 0}, {"c": 2130.0, "p": "01626990201", "b": 0}, {"c": 1400.0, "p": "01309607444", "b": 0}, {"c": 560.0, "p": "01711173179", "b": 0}, {"c": 1400.0, "p": "01867366733", "b": 0}, {"c": 1000.0, "p": "01400284985", "b": 0}, {"c": 1000.0, "p": "01403122644", "b": 0}, {"c": 2770.0, "p": "01818666668", "b": 0}, {"c": 2360.0, "p": "01708740675", "b": 0}, {"c": 1450.0, "p": "01314728881", "b": 0}, {"c": 1300.0, "p": "01949963028", "b": 0}, {"c": 1550.0, "p": "01858781188", "b": 0}, {"c": 1070.0, "p": "01306896451", "b": 0}, {"c": 1600.0, "p": "01735931147", "b": 0}, {"c": 7800.0, "p": "01533062048", "b": 0}, {"c": 1000.0, "p": "01778462593", "b": 0}, {"c": 1450.0, "p": "01910205662", "b": 0}, {"c": 850.0, "p": "01680848056", "b": 0}, {"c": 2170.0, "p": "01796510350", "b": 0}, {"c": 1450.0, "p": "01749074340", "b": 0}, {"c": 4745.0, "p": "01846406250", "b": 0}, {"c": 9300.0, "p": "01730959315", "b": 0}, {"c": 3260.0, "p": "01916055702", "b": 0}, {"c": 2670.0, "p": "01611381066", "b": 0}, {"c": 3095.0, "p": "01324285824", "b": 0}, {"c": 4090.0, "p": "01850303920", "b": 0}, {"c": 1550.0, "p": "01727242463", "b": 0}, {"c": 1720.0, "p": "01727877358", "b": 0}, {"c": 1350.0, "p": "01817720863", "b": 0}, {"c": 1450.0, "p": "01709076993", "b": 0}, {"c": 615.0, "p": "01787401146", "b": 0}, {"c": 1020.0, "p": "01310191933", "b": 0}, {"c": 800.0, "p": "01761522401", "b": 0}, {"c": 615.0, "p": "01606444495", "b": 0}, {"c": 1450.0, "p": "01325418082", "b": 0}, {"c": 2750.0, "p": "01406316924", "b": 0}, {"c": 615.0, "p": "01878994311", "b": 0}, {"c": 950.0, "p": "01612389710", "b": 0}, {"c": 1450.0, "p": "01850019778", "b": 0}, {"c": 1300.0, "p": "01774324611", "b": 0}, {"c": 1960.0, "p": "01732733391", "b": 0}, {"c": 2360.0, "p": "01876451466", "b": 0}, {"c": 1550.0, "p": "01718565360", "b": 0}, {"c": 2980.0, "p": "01873236890", "b": 0}, {"c": 1550.0, "p": "01996845593", "b": 0}, {"c": 1600.0, "p": "01935664754", "b": 0}, {"c": 3200.0, "p": "01711710019", "b": 0}, {"c": 1000.0, "p": "01720185282", "b": 0}, {"c": 3450.0, "p": "01777633924", "b": 0}, {"c": 560.0, "p": "01604874990", "b": 0}, {"c": 3950.0, "p": "01710851892", "b": 0}, {"c": 3710.0, "p": "01635889091", "b": 0}, {"c": 1160.0, "p": "01789386679", "b": 0}, {"c": 780.0, "p": "01741952884", "b": 0}, {"c": 720.0, "p": "01762545374", "b": 0}, {"c": 720.0, "p": "01889667201", "b": 0}, {"c": 1050.0, "p": "01739054885", "b": 0}, {"c": 1450.0, "p": "01910512578", "b": 0}, {"c": 1550.0, "p": "01767017725", "b": 0}, {"c": 1360.0, "p": "01754662258", "b": 0}, {"c": 200.0, "p": "01609540113", "b": 0}, {"c": 1020.0, "p": "01799927206", "b": 0}, {"c": 4550.0, "p": "01873433772", "b": 0}, {"c": 2730.0, "p": "01690125356", "b": 0}, {"c": 1020.0, "p": "01735732489", "b": 0}, {"c": 1800.0, "p": "01629397089", "b": 0}, {"c": 1760.0, "p": "01818965894", "b": 0}, {"c": 1550.0, "p": "01882995906", "b": 0}, {"c": 2230.0, "p": "01736224263", "b": 0}, {"c": 850.0, "p": "01995554890", "b": 0}, {"c": 1550.0, "p": "01791178307", "b": 0}, {"c": 1020.0, "p": "01806961692", "b": 0}, {"c": 560.0, "p": "01846403570", "b": 0}, {"c": 615.0, "p": "01781226494", "b": 0}, {"c": 3700.0, "p": "01773258417", "b": 0}, {"c": 3100.0, "p": "01749011034", "b": 0}, {"c": 615.0, "p": "01360001433", "b": 0}, {"c": 710.0, "p": "01340500505", "b": 0}, {"c": 1150.0, "p": "01714406995", "b": 0}, {"c": 3250.0, "p": "01716567862", "b": 0}, {"c": 680.0, "p": "01601826693", "b": 0}, {"c": 950.0, "p": "01630518541", "b": 0}, {"c": 3150.0, "p": "01967905781", "b": 0}, {"c": 1020.0, "p": "01709201302", "b": 0}, {"c": 580.0, "p": "01935029222", "b": 0}, {"c": 1150.0, "p": "01715664560", "b": 0}, {"c": 2950.0, "p": "01601994042", "b": 0}, {"c": 2150.0, "p": "01689143746", "b": 0}, {"c": 850.0, "p": "01813106106", "b": 0}, {"c": 560.0, "p": "01717544765", "b": 0}, {"c": 690.0, "p": "01632098390", "b": 0}, {"c": 2010.0, "p": "01735919726", "b": 0}, {"c": 720.0, "p": "01864324157", "b": 0}, {"c": 950.0, "p": "01336022922", "b": 0}, {"c": 2050.0, "p": "01822351137", "b": 0}, {"c": 1450.0, "p": "01953508490", "b": 0}, {"c": 200.0, "p": "01746310094", "b": 0}, {"c": 1275.0, "p": "01789851730", "b": 0}, {"c": 710.0, "p": "01626689131", "b": 0}, {"c": 560.0, "p": "01781851155", "b": 0}, {"c": 1000.0, "p": "01752878682", "b": 0}, {"c": 1000.0, "p": "01676767818", "b": 0}, {"c": 1640.0, "p": "01717977675", "b": 0}, {"c": 1550.0, "p": "01715137948", "b": 0}, {"c": 1860.0, "p": "01776154460", "b": 0}], lb: [{"c": 6420, "b": 0}, {"c": 750, "b": 0}, {"c": 580, "b": 0}, {"c": 4810, "b": 0}, {"c": 1450, "b": 0}, {"c": 1500, "b": 0}, {"c": 760, "b": 0}, {"c": 1800, "b": 0}, {"c": 2130, "b": 0}, {"c": 2050, "b": 1}, {"c": 3100, "b": 0}, {"c": 1400, "b": 1}, {"c": 0, "b": 1}, {"c": 2230, "b": 0}, {"c": 2050, "b": 1}] };
       var parcelOpen = false;
       function parcelRows(){
         var parcels = [], ki = 0, li = 0;
@@ -2649,7 +2755,7 @@
         if (el('net-partial-note')) el('net-partial-note').textContent = 'প্রতিদিনের নেট লাভ = ওই দিনের বিক্রি (ডেলিভারি চার্জসহ) − কেনা দাম − ওই দিনের খরচ (বিজ্ঞাপন, পলি/কার্টুন, কস টেপ, মেমো, কার্ড, আর পাঠাও চার্জ পার্সেল অনুযায়ী — ডেলিভারি ফি + COD-র 1%; আসল ফি জানা না থাকলে আনুমানিক)। '
           + (profitShop === 'kss' ? 'KSS-এর 16টি এন্ট্রিতে কেনা দাম শিটে ফাঁকা আছে — সেগুলোর কেনা দাম বাদ যায়নি, তাই লাভ আসলের চেয়ে কিছুটা বেশি দেখাচ্ছে।'
             : profitShop === 'lb' ? 'Lovebirds-এর 9টি এন্ট্রিতে কেনা দাম ফাঁকা আছে — সেগুলোর কেনা দাম বাদ যায়নি, তাই লাভ আসলের চেয়ে কিছুটা বেশি দেখাচ্ছে।'
-            : 'কিছু পণ্যের কেনা দাম শিটে ফাঁকা আছে (KSS 16টি, Lovebirds 9টি এন্ট্রি) — সেগুলোর কেনা দাম বাদ যায়নি, তাই লাভ আসলের চেয়ে কিছুটা বেশি দেখাচ্ছে।');
+            : 'KSS-এর সব পণ্যের কেনা দাম বসানো হয়েছে। Lovebirds-এর 4টি এন্ট্রির কেনা দাম এখনো ফাঁকা — সেগুলোর কেনা দাম বাদ যায়নি, তাই Lovebirds লাভ আসলের চেয়ে কিছুটা বেশি দেখাচ্ছে।');
         document.querySelectorAll('.profit-shop-btn').forEach(function(b){
           var on = b.getAttribute('data-profit-shop') === profitShop;
           b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
