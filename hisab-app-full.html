@@ -1268,7 +1268,7 @@
           });
         });
         /* Packaging: sudhu KSS parcel, Lovebirds bad */
-        var polyRate = AUTO_PARCEL_RATES[3].rate, cartonRate = AUTO_PARCEL_RATES[2].rate;
+        var polyRate = (AUTO_PARCEL_RATES[3]||{}).rate || 7, cartonRate = (AUTO_PARCEL_RATES[2]||{}).rate || 26;
         var kssByDay = {};
         monthSales.forEach(function(sale){
           if (sale.s !== 'lb' && sale.d >= '2026-12-01') {
