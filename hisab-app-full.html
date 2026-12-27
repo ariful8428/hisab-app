@@ -2299,22 +2299,37 @@
       });
       saveExpenses();
 
-      /* Visiting card auto khoroch — 21 Dec 2026 theke proti parcel-e 1 card, proti card 1.2 taka (Ariful, 2026-12-26).
-         monthSales order count theke date+shop onujayi auto hisab; purono auto entry soriye notun kore bosay, duplicate hobe na. */
-      expenses = expenses.filter(function(x){ return !(x.note && x.note.indexOf('Visiting card auto') === 0); });
-      var vcGroups = {};
-      monthSales.forEach(function(s){
-        if (s.d >= '2026-12-21') {
-          var k = s.d + '|' + (s.s === 'lb' ? 'lb' : 'kss');
-          vcGroups[k] = (vcGroups[k] || 0) + 1;
-        }
-      });
-      Object.keys(vcGroups).sort().forEach(function(k){
-        var p = k.split('|'), n = vcGroups[k];
-        expenses.push({ d:p[0], cat:'ভিজিটিং কার্ড', amt:Math.round(n * 1.2 * 100) / 100,
-          note:'Visiting card auto ' + p[0] + ' (' + n + ' parcel x 1.2 taka)', shop:p[1] });
-      });
-      saveExpenses();
+      /* Auto parcel khoroch — order entry holei sathe sathe jog hobe (Ariful, 2026-12-27).
+         Visiting card: 21 Dec 2026 theke proti parcel 1.2 taka.
+         Memo / carton / poly rate ekhono jana nai — rate pelei niche bosalei auto hisab shuru hobe. */
+      var AUTO_PARCEL_RATES = [
+        { cat:'ভিজিটিং কার্ড', rate:1.2, from:'2026-12-21', tag:'Visiting card auto' },
+        { cat:'মেমো খরচ', rate:0, from:'2026-12-21', tag:'Memo auto' },
+        { cat:'কুরিয়ার কার্টুন', rate:26, from:'2026-12-27', tag:'Carton auto' },
+        { cat:'কুরিয়ার পলি', rate:0, from:'2026-12-21', tag:'Poly auto' }
+      ];
+      function rebuildAutoParcelExpenses(){
+        expenses = expenses.filter(function(x){
+          return !(x.note && AUTO_PARCEL_RATES.some(function(r){ return x.note.indexOf(r.tag) === 0; }));
+        });
+        AUTO_PARCEL_RATES.forEach(function(r){
+          if (!r.rate) return;
+          var groups = {};
+          monthSales.forEach(function(sale){
+            if (sale.d >= r.from) {
+              var k = sale.d + '|' + (sale.s === 'lb' ? 'lb' : 'kss');
+              groups[k] = (groups[k] || 0) + 1;
+            }
+          });
+          Object.keys(groups).sort().forEach(function(k){
+            var parts = k.split('|'), n = groups[k];
+            expenses.push({ d:parts[0], cat:r.cat, amt:Math.round(n * r.rate * 100) / 100,
+              note:r.tag + ' ' + parts[0] + ' (' + n + ' parcel x ' + r.rate + ' taka)', shop:parts[1] });
+          });
+        });
+        saveExpenses();
+      }
+      rebuildAutoParcelExpenses();
       /* খরচের খাত — user-er exact list (2026-12-26) */
       var EXPENSE_CATS = ['পাঠাও কুরিয়ার খরচ', 'কুরিয়ার কার্টুন', 'কুরিয়ার পলি', 'কস টেপ', 'বিজ্ঞাপন (ফেইসবুক)', 'ভিজিটিং কার্ড', 'মেমো খরচ', 'অন্যান্য'];
       function expenseCat(cat){
@@ -3161,6 +3176,7 @@
         p.stock -= qty;
         var free = dc === 0;
         monthSales.unshift({ d: TODAY_ISO, c:name, s:shop, city:'', items: p.name + ' × ' + bn(qty), t: price, dc: dc, free: free });
+        rebuildAutoParcelExpenses();
         deliveries.push({ d: TODAY_ISO, name:name, shop: shop, area:'—', cod: price + dc, status:'booked', note: p.name + ' × ' + bn(qty) + (free ? ' · ফ্রি ডেলিভারি' : '') });
         msg.textContent = 'যোগ হয়েছে ✓ ' + p.name + ' — স্টক এখন ' + bn(p.stock) + ' পিস। ডেলিভারি তালিকাতেও উঠেছে।';
         el('sf-price').value = ''; el('sf-name').value = '';
